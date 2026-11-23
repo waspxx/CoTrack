@@ -47,6 +47,10 @@
                     <input type="checkbox" id="setting-tab-fondopensione" onchange="window.toggleTabSetting('tab_fondopensione_active', this.checked)" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-color);">
                     {{ _('Pension Fund') }}
                 </label>
+                <label style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; font-size: 0.95em;">
+                    <input type="checkbox" id="setting-tab-partitaiva" onchange="window.toggleTabSetting('tab_partitaiva_active', this.checked)" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-color);">
+                    {{ _('VAT & Activities') }}
+                </label>
             </div>
         </div>
 
@@ -70,6 +74,7 @@
                     <option value="tab-prestiti">{{ _('Loans') }}</option>
                     <option value="tab-stipendi">{{ _('Salaries') }}</option>
                     <option value="tab-fondopensione">{{ _('Pension Fund') }}</option>
+                    <option value="tab-partitaiva">{{ _('VAT & Activities') }}</option>
                 </select>
                 <p style="font-size: 0.8em; color: var(--text-muted); margin: 4px 0 0;">{{ _('Choose which tab is displayed by default when you open CoTrack.') }}</p>
             </div>
@@ -368,6 +373,7 @@
                                 <option value="waste">🗑️ {{ _('Waste (TARI)') }}</option>
                                 <option value="ssp">☀️ {{ _('Solar GSE - SSP') }}</option>
                                 <option value="conto_energia">⚡ {{ _('Solar GSE - Conto Energia') }}</option>
+                                <option value="rid">📈 {{ _('Solar GSE - Ritiro Dedicato (RID)') }}</option>
                             </select>
                         </div>
                     </div>

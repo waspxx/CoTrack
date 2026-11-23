@@ -239,6 +239,24 @@ window.switchLoanSubTab = function(tabName, event) {
 }
 
 // --- DYNAMIC CALCULATOR (FRENCH AMORTIZATION SCHEDULING) ---
+function isRegularPayment(p) {
+    if (!p) return false;
+    const t = (p.type || '').toLowerCase();
+    return t === 'regular' || t === 'rata' || t === 'ordinario' || t === '';
+}
+
+function isExtraPayment(p) {
+    if (!p) return false;
+    const t = (p.type || '').toLowerCase();
+    return t === 'extra' || t === 'straordinario';
+}
+
+function isRateChangePayment(p) {
+    if (!p) return false;
+    const t = (p.type || '').toLowerCase();
+    return t === 'rate_change' || t === 'tasso';
+}
+
 function addMonths(dateStr, months) {
     if (!dateStr) return '';
     const parts = dateStr.split('-');
@@ -565,7 +583,7 @@ function refreshLoanUI() {
     const loan = loanState.loans.find(l => l.id === loanState.activeLoanId);
     if (!loan) return;
     
-    const rateChanges = loanState.payments.filter(p => p.type === 'rate_change');
+    const rateChanges = loanState.payments.filter(isRateChangePayment);
     let displayRate = loan.interest_rate;
     if (rateChanges.length > 0) {
         const sorted = [...rateChanges].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -579,7 +597,7 @@ function refreshLoanUI() {
     
     // Calculations
     const originalSchedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, [], rateChanges, loan.additional_charges, loan.payment_day);
-    const actualSchedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, loanState.payments.filter(p => p.type === 'extra'), rateChanges, loan.additional_charges, loan.payment_day);
+    const actualSchedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, loanState.payments.filter(isExtraPayment), rateChanges, loan.additional_charges, loan.payment_day);
     
     if (loanState.activeSubTab === 'dashboard') {
         renderLoanDashboard(loan, originalSchedule, actualSchedule);
@@ -627,66 +645,59 @@ function renderLoanDashboard(loan, originalSchedule, actualSchedule) {
     const gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
     
     const isAllTime = (loanState.dateFilter || 'all-time') === 'all-time';
-    const filteredPayments = getFilteredPayments();
-    const extraPaymentsInPeriod = filteredPayments.filter(p => p.type === 'extra');
-    const filteredSchedule = getFilteredSchedule(actualSchedule);
-    
+    const allRegularPayments = loanState.payments.filter(isRegularPayment).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const allExtraPayments = loanState.payments.filter(isExtraPayment);
+    const actualTotalInterest = actualSchedule.reduce((sum, s) => sum + s.interest, 0);
+
     let totalPaidPrincipal = 0;
     let totalPaidInterest = 0;
     let remainingPrincipal = loan.principal;
-    
+    let remainingInterest = actualTotalInterest;
+
     if (isAllTime) {
-        const regularPayments = loanState.payments.filter(p => p.type === 'regular');
-        const extraPayments = loanState.payments.filter(p => p.type === 'extra');
-        const monthsElapsed = Math.min(actualSchedule.length, regularPayments.length);
-        
+        const monthsElapsed = Math.min(actualSchedule.length, allRegularPayments.length);
         if (actualSchedule.length > 0) {
-            if (monthsElapsed > 0) {
-                const paidRegularPrincipal = actualSchedule.slice(0, monthsElapsed).reduce((sum, s) => sum + s.principal, 0);
-                const paidExtraPrincipal = extraPayments.reduce((sum, p) => sum + p.amount, 0);
-                
-                totalPaidPrincipal = paidRegularPrincipal + paidExtraPrincipal;
-                totalPaidInterest = actualSchedule.slice(0, monthsElapsed).reduce((sum, s) => sum + s.interest, 0);
-                remainingPrincipal = Math.max(0, loan.principal - totalPaidPrincipal);
-            } else {
-                const paidExtraPrincipal = extraPayments.reduce((sum, p) => sum + p.amount, 0);
-                totalPaidPrincipal = paidExtraPrincipal;
-                remainingPrincipal = Math.max(0, loan.principal - totalPaidPrincipal);
-            }
+            const paidRegularPrincipal = actualSchedule.slice(0, monthsElapsed).reduce((sum, s) => sum + s.principal, 0);
+            const paidExtraPrincipal = allExtraPayments.reduce((sum, p) => sum + p.amount, 0);
             
-            if (totalPaidPrincipal > loan.principal) {
-                totalPaidPrincipal = loan.principal;
-            }
+            totalPaidPrincipal = Math.min(loan.principal, paidRegularPrincipal + paidExtraPrincipal);
+            totalPaidInterest = actualSchedule.slice(0, monthsElapsed).reduce((sum, s) => sum + s.interest, 0);
+            remainingPrincipal = Math.max(0, loan.principal - totalPaidPrincipal);
+            remainingInterest = Math.max(0, actualTotalInterest - totalPaidInterest);
         }
     } else {
-        totalPaidPrincipal = filteredSchedule.reduce((sum, s) => sum + s.principal, 0) + extraPaymentsInPeriod.reduce((sum, p) => sum + p.amount, 0);
-        totalPaidInterest = filteredSchedule.reduce((sum, s) => sum + s.interest, 0);
-        
-        if (filteredSchedule.length > 0) {
-            remainingPrincipal = filteredSchedule[filteredSchedule.length - 1].remaining;
-        } else {
-            const filterRange = getPeriodDateRangeLocal(loanState.dateFilter, loanState.customDateFrom, loanState.customDateTo);
-            if (filterRange.startDate && filterRange.startDate > loan.start_date) {
-                remainingPrincipal = actualSchedule.length > 0 ? actualSchedule[actualSchedule.length - 1].remaining : 0;
-            } else {
-                remainingPrincipal = loan.principal;
+        const { startDate, endDate } = getPeriodDateRangeLocal(loanState.dateFilter, loanState.customDateFrom, loanState.customDateTo);
+        const filteredPayments = getFilteredPayments();
+        const regularInPeriod = filteredPayments.filter(isRegularPayment);
+        const extraInPeriod = filteredPayments.filter(isExtraPayment);
+
+        // Somma quota capitale e interessi per le rate effettivamente pagate nel periodo selezionato
+        regularInPeriod.forEach(p => {
+            const idx = allRegularPayments.indexOf(p);
+            if (idx >= 0 && idx < actualSchedule.length) {
+                totalPaidPrincipal += actualSchedule[idx].principal;
+                totalPaidInterest += actualSchedule[idx].interest;
             }
-        }
+        });
+        totalPaidPrincipal += extraInPeriod.reduce((sum, p) => sum + p.amount, 0);
+
+        // Capitale residuo e interessi residui alla fine del periodo selezionato
+        const paymentsUpTo = loanState.payments.filter(p => !endDate || (p.date && p.date <= endDate));
+        const regUpTo = paymentsUpTo.filter(isRegularPayment).length;
+        const extraUpTo = paymentsUpTo.filter(isExtraPayment).reduce((sum, p) => sum + p.amount, 0);
+        const paidRegUpTo = actualSchedule.slice(0, Math.min(actualSchedule.length, regUpTo)).reduce((sum, s) => sum + s.principal, 0);
+        const paidInterestUpTo = actualSchedule.slice(0, Math.min(actualSchedule.length, regUpTo)).reduce((sum, s) => sum + s.interest, 0);
+
+        remainingPrincipal = Math.max(0, loan.principal - (paidRegUpTo + extraUpTo));
+        remainingInterest = Math.max(0, actualTotalInterest - paidInterestUpTo);
     }
     
     // Total interest savings achieved
     const origTotalInterest = originalSchedule.reduce((sum, s) => sum + s.interest, 0);
-    const actualTotalInterest = actualSchedule.reduce((sum, s) => sum + s.interest, 0);
     const savings = Math.max(0, origTotalInterest - actualTotalInterest);
     
     // Progress
     const progressPercent = loan.principal > 0 ? (totalPaidPrincipal / loan.principal) * 100 : 0;
-    
-    let remainingInterest = Math.max(0, actualTotalInterest - totalPaidInterest);
-    if (!isAllTime && filteredSchedule.length > 0) {
-        const lastDateInPeriod = filteredSchedule[filteredSchedule.length - 1].date;
-        remainingInterest = actualSchedule.filter(s => s.date > lastDateInPeriod).reduce((sum, s) => sum + s.interest, 0);
-    }
     
     // Update KPIs
     document.getElementById('kpi-loan-remaining').textContent = formatEuro(remainingPrincipal);
@@ -697,9 +708,9 @@ function renderLoanDashboard(loan, originalSchedule, actualSchedule) {
     document.getElementById('kpi-loan-savings').textContent = formatEuro(savings);
 
     // Remaining months KPI
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const futureInstallments = actualSchedule.filter(s => s.date >= todayStr);
-    const monthsLeft = futureInstallments.length;
+    const totalReg = allRegularPayments.length;
+    const monthsElapsed = Math.min(actualSchedule.length, totalReg);
+    const monthsLeft = Math.max(0, actualSchedule.length - monthsElapsed);
     const elMonthsRem = document.getElementById('kpi-loan-months-remaining');
     const elEndLabel = document.getElementById('kpi-loan-end-date-label');
     if (elMonthsRem) {
@@ -711,14 +722,14 @@ function renderLoanDashboard(loan, originalSchedule, actualSchedule) {
             elMonthsRem.textContent = `${monthsLeft} mes${monthsLeft === 1 ? 'e' : 'i'}`;
             elMonthsRem.style.color = monthsLeft <= 12 ? '#e65100' : 'var(--primary-color)';
             if (elEndLabel) {
-                const lastDate = futureInstallments.length > 0 ? futureInstallments[futureInstallments.length - 1].date : (actualSchedule.length > 0 ? actualSchedule[actualSchedule.length - 1].date : null);
+                const lastDate = actualSchedule.length > 0 ? actualSchedule[actualSchedule.length - 1].date : null;
                 elEndLabel.textContent = lastDate ? `Fine: ${lastDate}` : '';
             }
         }
     }
 
     // Summary conditions
-    const rateChanges = loanState.payments.filter(p => p.type === 'rate_change');
+    const rateChanges = loanState.payments.filter(isRateChangePayment);
     let displayRate = loan.interest_rate;
     if (rateChanges.length > 0) {
         const sorted = [...rateChanges].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -732,7 +743,7 @@ function renderLoanDashboard(loan, originalSchedule, actualSchedule) {
     document.getElementById('summary-loan-term').textContent = `${loan.term_months} mesi`;
     document.getElementById('summary-loan-payment').textContent = formatEuro(loan.monthly_payment || calculatedPayment);
     document.getElementById('summary-loan-start').textContent = loan.start_date;
-    document.getElementById('summary-loan-end').textContent = originalSchedule.length > 0 ? originalSchedule[originalSchedule.length - 1].date : 'N/A';
+    document.getElementById('summary-loan-end').textContent = actualSchedule.length > 0 ? actualSchedule[actualSchedule.length - 1].date : (originalSchedule.length > 0 ? originalSchedule[originalSchedule.length - 1].date : 'N/A');
 
     
     // ---- CHART 1: Donut Stato Rimborso ----
@@ -852,12 +863,12 @@ window.syncInvDurationWithLoan = function() {
     const loan = loanState.loans.find(l => l.id === loanState.activeLoanId);
     if (!loan) return;
     
-    const rateChanges = loanState.payments.filter(p => p.type === 'rate_change');
-    const schedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, loanState.payments.filter(p => p.type === 'extra'), rateChanges, loan.additional_charges, loan.payment_day);
+    const rateChanges = loanState.payments.filter(isRateChangePayment);
+    const schedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, loanState.payments.filter(isExtraPayment), rateChanges, loan.additional_charges, loan.payment_day);
     
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const remainingInstallments = schedule.filter(s => s.date >= todayStr);
-    const monthsLeft = remainingInstallments.length > 0 ? remainingInstallments.length : schedule.length;
+    const totalReg = loanState.payments.filter(isRegularPayment).length;
+    const monthsElapsed = Math.min(schedule.length, totalReg);
+    const monthsLeft = Math.max(0, schedule.length - monthsElapsed);
     const yearsLeft = Math.max(1, Math.round(monthsLeft / 12));
     
     const durationInput = document.getElementById('sim-inv-duration-years');
@@ -886,12 +897,12 @@ window.runSimulation = function() {
     }
     
     // Calculate Actual (which is our base comparator)
-    const rateChanges = loanState.payments.filter(p => p.type === 'rate_change');
-    const baseSchedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, loanState.payments.filter(p => p.type === 'extra'), rateChanges, loan.additional_charges, loan.payment_day);
+    const rateChanges = loanState.payments.filter(isRateChangePayment);
+    const baseSchedule = calculateAmortization(loan.principal, loan.interest_rate, loan.term_months, loan.start_date, loan.monthly_payment, loanState.payments.filter(isExtraPayment), rateChanges, loan.additional_charges, loan.payment_day);
     
     // Calculate simulated schedule
     // Create copy of actual extra payments and append simulated one
-    const simExtras = loanState.payments.filter(p => p.type === 'extra').map(p => ({ date: p.date, amount: p.amount }));
+    const simExtras = loanState.payments.filter(isExtraPayment).map(p => ({ date: p.date, amount: p.amount }));
     if (extraAmount > 0) {
         simExtras.push({ date: extraDate, amount: extraAmount });
     }
@@ -1178,10 +1189,10 @@ function renderPaymentsTable() {
         let typeColor = 'var(--text-primary)';
         let amountText = formatEuro(p.amount);
         
-        if (p.type === 'extra') {
+        if (isExtraPayment(p)) {
             typeText = window.Translations.extraordinaryRepayment || 'Rimborso Straordinario';
             typeColor = '#2e7d32';
-        } else if (p.type === 'rate_change') {
+        } else if (isRateChangePayment(p)) {
             typeText = window.Translations.rateChange || 'Variazione Tasso';
             typeColor = '#ff9800';
             amountText = `${p.amount.toFixed(2)}%`;

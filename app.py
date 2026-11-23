@@ -47,6 +47,10 @@ from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, WALLET_TAXONOMY, MACRO_CATEGORIES, get_taxonomy_hierarchy
 from scraping.scrape_engine import check_vin_recall
 from annual_report import get_annual_report_data, render_annual_report_html, send_annual_report_email
+from partitaiva import (
+    PARAM_DEFS, PAYMENT_TYPES, REGIMES,
+    coerce_params, compute_summary, default_params, generate_deadlines, params_for_year,
+)
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') # Obbligatoria per i form con Flask-WTF
@@ -581,9 +585,21 @@ def init_db():
             water_unit TEXT DEFAULT 'm³',
             electricity_unit TEXT DEFAULT 'kWh',
             gas_unit TEXT DEFAULT 'Smc',
+            show_electricity INTEGER DEFAULT 1,
+            show_gas INTEGER DEFAULT 1,
+            show_water INTEGER DEFAULT 1,
+            show_waste INTEGER DEFAULT 1,
+            show_conto_energia INTEGER DEFAULT 1,
+            show_scambio_posto INTEGER DEFAULT 1,
+            show_rid INTEGER DEFAULT 1,
             FOREIGN KEY (bills_id) REFERENCES bills_profiles (id)
         )
     ''')
+    for col in ['show_electricity', 'show_gas', 'show_water', 'show_waste', 'show_conto_energia', 'show_scambio_posto', 'show_rid']:
+        try:
+            conn.execute(f"ALTER TABLE bills_config ADD COLUMN {col} INTEGER DEFAULT 1")
+        except sqlite3.OperationalError:
+            pass
     conn.execute('''
         CREATE TABLE IF NOT EXISTS bills_solar_incentives (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -921,6 +937,130 @@ def init_db():
         )
     ''')
     conn.execute("CREATE INDEX IF NOT EXISTS idx_salary_events_group ON salary_events(salary_group_id)")
+
+    # ── PARTITA IVA ───────────────────────────────────────────────────────
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_groups (
+            id      INTEGER PRIMARY KEY AUTOINCREMENT,
+            name    TEXT    NOT NULL,
+            user_id INTEGER NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+        )
+    ''')
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_activities (
+            id              TEXT PRIMARY KEY,
+            piva_group_id   INTEGER NOT NULL,
+            name            TEXT NOT NULL,
+            holder          TEXT,
+            regime          TEXT NOT NULL DEFAULT 'forfettario',
+            ateco_code      TEXT,
+            opened_on       TEXT,
+            active          INTEGER NOT NULL DEFAULT 1,
+            notes           TEXT,
+            FOREIGN KEY (piva_group_id) REFERENCES piva_groups (id) ON DELETE CASCADE
+        )
+    ''')
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_params (
+            id          TEXT PRIMARY KEY,
+            activity_id TEXT NOT NULL,
+            year        INTEGER NOT NULL,
+            params_json TEXT NOT NULL DEFAULT '{}',
+            UNIQUE (activity_id, year),
+            FOREIGN KEY (activity_id) REFERENCES piva_activities (id) ON DELETE CASCADE
+        )
+    ''')
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_invoices (
+            id              TEXT PRIMARY KEY,
+            activity_id     TEXT NOT NULL,
+            numero          TEXT,
+            data_emissione  TEXT,
+            cliente         TEXT,
+            imponibile      REAL NOT NULL DEFAULT 0,
+            rivalsa         REAL NOT NULL DEFAULT 0,
+            bollo           REAL NOT NULL DEFAULT 0,
+            iva             REAL NOT NULL DEFAULT 0,
+            totale          REAL NOT NULL DEFAULT 0,
+            data_incasso    TEXT,
+            stato           TEXT NOT NULL DEFAULT 'emessa',
+            categoria       TEXT,
+            notes           TEXT,
+            FOREIGN KEY (activity_id) REFERENCES piva_activities (id) ON DELETE CASCADE
+        )
+    ''')
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_expenses (
+            id             TEXT PRIMARY KEY,
+            activity_id    TEXT NOT NULL,
+            data           TEXT,
+            importo        REAL NOT NULL DEFAULT 0,
+            fornitore      TEXT,
+            categoria      TEXT,
+            deducibile_pct REAL NOT NULL DEFAULT 0,
+            ricorrente     TEXT,
+            notes          TEXT,
+            FOREIGN KEY (activity_id) REFERENCES piva_activities (id) ON DELETE CASCADE
+        )
+    ''')
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_payments (
+            id          TEXT PRIMARY KEY,
+            activity_id TEXT NOT NULL,
+            data        TEXT,
+            importo     REAL NOT NULL DEFAULT 0,
+            tipo        TEXT NOT NULL DEFAULT 'altro',
+            periodo     TEXT,
+            stato       TEXT NOT NULL DEFAULT 'da_pagare',
+            notes       TEXT,
+            FOREIGN KEY (activity_id) REFERENCES piva_activities (id) ON DELETE CASCADE
+        )
+    ''')
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_accruals (
+            id          TEXT PRIMARY KEY,
+            activity_id TEXT NOT NULL,
+            data        TEXT,
+            importo     REAL NOT NULL DEFAULT 0,
+            destination TEXT,
+            notes       TEXT,
+            FOREIGN KEY (activity_id) REFERENCES piva_activities (id) ON DELETE CASCADE
+        )
+    ''')
+
+    # ``generated`` distingue le scadenze derivate dai parametri da quelle inserite a mano,
+    # così la rigenerazione non tocca le righe manuali.
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS piva_deadlines (
+            id          TEXT PRIMARY KEY,
+            activity_id TEXT NOT NULL,
+            data        TEXT,
+            descrizione TEXT,
+            importo     REAL NOT NULL DEFAULT 0,
+            stato       TEXT NOT NULL DEFAULT 'da_pagare',
+            reminder    TEXT,
+            generated   INTEGER NOT NULL DEFAULT 0,
+            FOREIGN KEY (activity_id) REFERENCES piva_activities (id) ON DELETE CASCADE
+        )
+    ''')
+
+    try:
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_activities_group ON piva_activities(piva_group_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_params_activity ON piva_params(activity_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_invoices_activity ON piva_invoices(activity_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_expenses_activity ON piva_expenses(activity_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_payments_activity ON piva_payments(activity_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_accruals_activity ON piva_accruals(activity_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_piva_deadlines_activity ON piva_deadlines(activity_id)")
+    except sqlite3.OperationalError:
+        pass
 
     # ── PENSION FUNDS ─────────────────────────────────────────────────────
     conn.execute('''
@@ -1438,12 +1578,26 @@ AI_SQL_TABLES = {
     'drivvo_activities', 'drivvo_vehicles', 'garages', 'loan_groups', 'loan_payments', 'loans',
     'pension_contributions', 'pension_fund_compartments', 'pension_fund_groups', 'pension_fund_prices',
     'pension_funds', 'portfolios', 'price_history', 'salaries', 'salary_events', 'salary_groups', 'saldi_conto',
+    'piva_accruals', 'piva_activities', 'piva_deadlines', 'piva_expenses', 'piva_groups', 'piva_invoices',
+    'piva_params', 'piva_payments',
     'transactions', 'vehicle_activities', 'vehicles', 'wallet_account_config', 'wallet_events', 'wallet_transactions',
     'wallet_triggers', 'wallets',
 }
 
 AI_SQL_MAX_ROWS = 200
 AI_SQL_MAX_ITERATIONS = 4
+
+# Tabelle P.IVA: l'AI deve aggregare sulle righe di piva_params e non su valori
+# fiscali fissi, altrimenti ogni confronto va riallineato a mano all'anno giusto.
+PIVA_SQL_NOTE = """
+TABELLE PARTITA IVA (piva_*)
+- piva_activities.id e' il collegamento di tutte le tabelle figlie (activity_id); piva_groups raggruppa le attivita'.
+- piva_invoices.totale e' il totale documento (imponibile + rivalsa + iva + bollo);
+  data_incasso vuota o NULL significa fattura non ancora incassata. stato: 'emessa', 'incassata', 'parziale', 'insoluta'.
+- piva_params.params_json e' un oggetto JSON con aliquote, soglie e coefficienti validi per quell'anno:
+  per il reddito forfettario usa ricavi incassati * profitability_coefficient / 100.
+- piva_payments.tipo: 'imposta_sostitutiva', 'irpef', 'inps', 'cassa', 'iva', 'bollo', 'altro'; stato: 'da_pagare', 'pagato'.
+"""
 
 # Le colonne tipo/categoria usano valori con maiuscole/minuscole incoerenti nel DB
 # (es. wallet_transactions.type = 'Expense', non 'EXPENSE'): senza normalizzare, un filtro
@@ -1517,7 +1671,7 @@ def build_ai_sql_system_prompt():
     return (
         "Sei un generatore di query SQLite in sola lettura per il database personale CoTrack.\n"
         "Data una domanda dell'utente, produci UNA sola query SELECT che risponda esattamente.\n\n"
-        + AI_SQL_DOMAIN_CARD +
+        + AI_SQL_DOMAIN_CARD + PIVA_SQL_NOTE +
         "\nSCHEMA DEL DATABASE (usa SOLO queste tabelle e queste colonne, con i nomi esatti):\n"
         + build_ai_sql_schema() +
         "\n\nRispondi SOLO con un oggetto JSON: {\"sql\": \"<query>\"}\n"
@@ -1772,7 +1926,8 @@ Portfolio Data:
 def get_user_active_tabs(conn, user_id):
     tabs_keys = [
         'tab_investimenti_active', 'tab_wallet_active', 'tab_bollette_active',
-        'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active'
+        'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active',
+        'tab_partitaiva_active'
     ]
     active_tabs = {}
     for key in tabs_keys:
@@ -3540,7 +3695,8 @@ def settings_tabs():
     conn = get_db_connection()
     tabs_keys = [
         'tab_investimenti_active', 'tab_wallet_active', 'tab_bollette_active',
-        'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active'
+        'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active',
+        'tab_partitaiva_active'
     ]
     if request.method == 'POST':
         data = request.json or {}
@@ -3730,6 +3886,8 @@ def build_ai_tab_context(conn, user_id, tab):
         tab_key = 'salaries'
     elif tab_norm in ('fondopensione', 'pension', 'pensione'):
         tab_key = 'pension'
+    elif tab_norm in ('partitaiva', 'piva', 'partita_iva', 'vat'):
+        tab_key = 'piva'
     else:
         tab_key = 'all'
 
@@ -4038,6 +4196,41 @@ def build_ai_tab_context(conn, user_id, tab):
                     deductible = (c['worker'] or 0.0) + (c['employer'] or 0.0)
                     fp_text.append(f"    - Anno {c['y']}: Versato Totale = {c['tot'] or 0:,.2f} € (TFR: {c['tfr'] or 0:,.2f} €, Aderente: {c['worker'] or 0:,.2f} €, Azienda: {c['employer'] or 0:,.2f} € | Deducibile: {deductible:,.2f} € / 5.164,57 €)")
             sections.append('\n'.join(fp_text))
+
+    # --- PARTITA IVA ---
+    if tab_key in ('piva', 'all'):
+        piva_activities = conn.execute(
+            "SELECT a.id, a.name, a.regime FROM piva_activities a "
+            "JOIN piva_groups g ON a.piva_group_id = g.id WHERE g.user_id = ? AND a.active = 1",
+            (user_id,)
+        ).fetchall()
+        if piva_activities:
+            piva_text = ["=== DATI SEZIONE PARTITA IVA ==="]
+            for pa in piva_activities:
+                params_by_year = _piva_params_by_year(conn, pa['id'])
+                bundle = _piva_bundle(conn, pa['id'])
+                total = _piva_summary_for_year(pa, params_by_year, bundle, curr_year)
+                previous = _piva_summary_for_year(pa, params_by_year, bundle, prev_year)
+                piva_text.append(
+                    f"• Attività '{pa['name']}' ({pa['regime'] or 'n/d'}):\n"
+                    f"    {curr_year}: ricavi incassati = {total['revenue']['collected']:,.2f} € "
+                    f"(emessi {total['revenue']['issued']:,.2f} €), imposta = {total['income']['tax_due']:,.2f} €, "
+                    f"contributi = {total['contributions']['due']:,.2f} €, netto = {total['net']['net']:,.2f} €\n"
+                    f"    {curr_year}: avanzamento soglia = {total['thresholds']['progress_pct']:.1f}% "
+                    f"(soglia {total['thresholds']['threshold']:,.2f} €, residuo {total['thresholds']['remaining']:,.2f} €), "
+                    f"proiezione fine anno = {total['thresholds']['projection']:,.2f} €\n"
+                    f"    {curr_year}: accantonato = {total['accrual']['accrued']:,.2f} €, "
+                    f"gap = {total['accrual']['gap']:,.2f} €, aliquota di carico = {total['accrual']['effective_rate_pct']:.1f}%\n"
+                    f"    {prev_year}: ricavi incassati = {previous['revenue']['collected']:,.2f} €, "
+                    f"netto = {previous['net']['net']:,.2f} €"
+                )
+            family = _piva_family_summary(conn, user_id, curr_year)
+            piva_text.append(
+                f"Totali familiari {curr_year}: stipendi netti = {family['salaries_net']:,.2f} €, "
+                f"netto P.IVA = {family['activities_net']:,.2f} €, totale = {family['total_net']:,.2f} € "
+                f"(quota variabile {family['variable_share_pct']:.1f}%, stima mensile prudenziale {family['prudential_monthly']:,.2f} €)"
+            )
+            sections.append('\n'.join(piva_text))
 
     # --- INVESTIMENTI ---
     if tab_key in ('investments', 'all'):
@@ -6612,11 +6805,18 @@ def manage_bills_config():
     conn = get_db_connection()
     
     if request.method == 'POST':
-        data = request.json
+        data = request.json or {}
         bills_id = data.get('bills_id')
         water_unit = data.get('water_unit', 'm³')
         electricity_unit = data.get('electricity_unit', 'kWh')
         gas_unit = data.get('gas_unit', 'Smc')
+        show_electricity = 1 if data.get('show_electricity', True) in [True, 1, '1', 'true'] else 0
+        show_gas = 1 if data.get('show_gas', True) in [True, 1, '1', 'true'] else 0
+        show_water = 1 if data.get('show_water', True) in [True, 1, '1', 'true'] else 0
+        show_waste = 1 if data.get('show_waste', True) in [True, 1, '1', 'true'] else 0
+        show_conto_energia = 1 if data.get('show_conto_energia', True) in [True, 1, '1', 'true'] else 0
+        show_scambio_posto = 1 if data.get('show_scambio_posto', True) in [True, 1, '1', 'true'] else 0
+        show_rid = 1 if data.get('show_rid', True) in [True, 1, '1', 'true'] else 0
         
         if not bills_id:
             conn.close()
@@ -6629,13 +6829,24 @@ def manage_bills_config():
             
         try:
             conn.execute('''
-                INSERT INTO bills_config (bills_id, water_unit, electricity_unit, gas_unit)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO bills_config (bills_id, water_unit, electricity_unit, gas_unit,
+                                         show_electricity, show_gas, show_water, show_waste,
+                                         show_conto_energia, show_scambio_posto, show_rid)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(bills_id) DO UPDATE SET
                     water_unit=excluded.water_unit,
                     electricity_unit=excluded.electricity_unit,
-                    gas_unit=excluded.gas_unit
-            ''', (bills_id, water_unit, electricity_unit, gas_unit))
+                    gas_unit=excluded.gas_unit,
+                    show_electricity=excluded.show_electricity,
+                    show_gas=excluded.show_gas,
+                    show_water=excluded.show_water,
+                    show_waste=excluded.show_waste,
+                    show_conto_energia=excluded.show_conto_energia,
+                    show_scambio_posto=excluded.show_scambio_posto,
+                    show_rid=excluded.show_rid
+            ''', (bills_id, water_unit, electricity_unit, gas_unit,
+                  show_electricity, show_gas, show_water, show_waste,
+                  show_conto_energia, show_scambio_posto, show_rid))
             conn.commit()
             return jsonify({"messaggio": _("Config saved successfully")}), 200
         except Exception as e:
@@ -6659,14 +6870,29 @@ def manage_bills_config():
     conn.close()
     
     if row:
-        return jsonify(dict(row))
+        cfg = dict(row)
+        if cfg.get('show_electricity') is None: cfg['show_electricity'] = 1
+        if cfg.get('show_gas') is None: cfg['show_gas'] = 1
+        if cfg.get('show_water') is None: cfg['show_water'] = 1
+        if cfg.get('show_waste') is None: cfg['show_waste'] = 1
+        if cfg.get('show_conto_energia') is None: cfg['show_conto_energia'] = 1
+        if cfg.get('show_scambio_posto') is None: cfg['show_scambio_posto'] = 1
+        if cfg.get('show_rid') is None: cfg['show_rid'] = 1
+        return jsonify(cfg)
     else:
         # Default configuration
         return jsonify({
             "bills_id": int(bills_id),
             "water_unit": "m³",
             "electricity_unit": "kWh",
-            "gas_unit": "Smc"
+            "gas_unit": "Smc",
+            "show_electricity": 1,
+            "show_gas": 1,
+            "show_water": 1,
+            "show_waste": 1,
+            "show_conto_energia": 1,
+            "show_scambio_posto": 1,
+            "show_rid": 1
         })
 
 
@@ -6679,7 +6905,7 @@ def manage_bills_solar_incentives():
     if request.method == 'POST':
         data = request.json or {}
         bills_id = data.get('bills_id')
-        inc_type = data.get('type')  # 'conto_energia' or 'scambio_posto'
+        inc_type = data.get('type')  # 'conto_energia', 'scambio_posto', or 'rid'
         description = (data.get('description') or '').strip()
         amount = data.get('amount')
         payment_date = (data.get('payment_date') or '').strip()
@@ -6735,6 +6961,8 @@ def manage_bills_solar_incentives():
     count_conto_energia = 0
     total_scambio_posto = 0.0
     count_scambio_posto = 0
+    total_rid = 0.0
+    count_rid = 0
     
     items = []
     for r in rows:
@@ -6747,6 +6975,9 @@ def manage_bills_solar_incentives():
         elif t == 'scambio_posto':
             total_scambio_posto += amt
             count_scambio_posto += 1
+        elif t == 'rid':
+            total_rid += amt
+            count_rid += 1
         items.append(d)
         
     conn.close()
@@ -6757,7 +6988,9 @@ def manage_bills_solar_incentives():
             "count_conto_energia": count_conto_energia,
             "total_scambio_posto": total_scambio_posto,
             "count_scambio_posto": count_scambio_posto,
-            "total_overall": total_conto_energia + total_scambio_posto,
+            "total_rid": total_rid,
+            "count_rid": count_rid,
+            "total_overall": total_conto_energia + total_scambio_posto + total_rid,
             "count_overall": len(items)
         }
     })
@@ -10105,6 +10338,585 @@ def clear_group_salaries(group_id):
     conn.commit()
     conn.close()
     return jsonify({"success": True})
+
+# ── PARTITA IVA ───────────────────────────────────────────────────────────────
+# I nomi delle tabelle collegate vengono solo da questo dizionario interno, mai da
+# input dell'utente; i valori restano parametrizzati con i segnaposto "?".
+PIVA_TABLES = {
+    'invoices': 'piva_invoices',
+    'expenses': 'piva_expenses',
+    'payments': 'piva_payments',
+    'accruals': 'piva_accruals',
+    'deadlines': 'piva_deadlines',
+}
+
+PIVA_FIELDS = {
+    'invoices': ('numero', 'data_emissione', 'cliente', 'imponibile', 'rivalsa', 'bollo',
+                 'iva', 'totale', 'data_incasso', 'stato', 'categoria', 'notes'),
+    'expenses': ('data', 'importo', 'fornitore', 'categoria', 'deducibile_pct', 'ricorrente', 'notes'),
+    'payments': ('data', 'importo', 'tipo', 'periodo', 'stato', 'notes'),
+    'accruals': ('data', 'importo', 'destination', 'notes'),
+    'deadlines': ('data', 'descrizione', 'importo', 'stato', 'reminder'),
+}
+
+PIVA_ORDER_BY = {
+    'invoices': 'data_emissione', 'expenses': 'data', 'payments': 'data',
+    'accruals': 'data', 'deadlines': 'data',
+}
+
+PIVA_NUMERIC_FIELDS = ('imponibile', 'rivalsa', 'bollo', 'iva', 'totale', 'importo', 'deducibile_pct')
+
+
+def _piva_activity_for_user(conn, activity_id, user_id):
+    return conn.execute(
+        "SELECT a.* FROM piva_activities a JOIN piva_groups g ON a.piva_group_id = g.id "
+        "WHERE a.id = ? AND g.user_id = ?",
+        (activity_id, user_id)
+    ).fetchone()
+
+
+def _piva_year_of(value):
+    text = str(value or '').strip()
+    if len(text) < 4:
+        return None
+    try:
+        return int(text[:4])
+    except ValueError:
+        return None
+
+
+def _piva_params_by_year(conn, activity_id):
+    by_year = {}
+    rows = conn.execute("SELECT year, params_json FROM piva_params WHERE activity_id = ?", (activity_id,)).fetchall()
+    for r in rows:
+        try:
+            parsed = json.loads(r['params_json'] or '{}')
+        except (ValueError, TypeError):
+            parsed = {}
+        by_year[r['year']] = coerce_params(parsed)
+    return by_year
+
+
+def _piva_bundle(conn, activity_id):
+    bundle = {}
+    for key, table in PIVA_TABLES.items():
+        bundle[key] = [dict(r) for r in conn.execute(
+            f"SELECT * FROM {table} WHERE activity_id = ?", (activity_id,)
+        ).fetchall()]
+    return bundle
+
+
+def _piva_has_data(bundle, year):
+    """L'anno è considerato coperto se esiste almeno un documento o una spesa registrata."""
+    for key, date_field in (('invoices', 'data_incasso'), ('invoices', 'data_emissione'),
+                            ('expenses', 'data'), ('accruals', 'data')):
+        if any(_piva_year_of(row.get(date_field)) == year for row in bundle[key]):
+            return True
+    return False
+
+
+def _piva_summary_for_year(activity, params_by_year, bundle, year):
+    """Riepilogo dell'anno; gli acconti usano il dovuto dell'anno precedente (metodo storico)."""
+    prior = None
+    if any(_piva_year_of(row.get('data_incasso')) == year - 1 for row in bundle['invoices']):
+        prior_summary = compute_summary(
+            dict(activity), params_for_year(params_by_year, year - 1), bundle['invoices'],
+            bundle['expenses'], bundle['payments'], bundle['accruals'], year - 1
+        )
+        prior = {'tax_due': prior_summary['income']['tax_due'],
+                 'contributions_due': prior_summary['contributions']['due']}
+    return compute_summary(dict(activity), params_for_year(params_by_year, year), bundle['invoices'],
+                           bundle['expenses'], bundle['payments'], bundle['accruals'], year,
+                           prior_year_totals=prior)
+
+
+def _piva_payload(data, kind):
+    payload = {}
+    for field in PIVA_FIELDS[kind]:
+        if field not in data:
+            continue
+        value = data[field]
+        if field in PIVA_NUMERIC_FIELDS:
+            try:
+                value = float(value or 0)
+            except (TypeError, ValueError):
+                value = 0.0
+        elif value is not None:
+            value = str(value).strip()
+        payload[field] = value
+    return payload
+
+
+def _piva_invoice_total(values):
+    return round(float(values.get('imponibile') or 0) + float(values.get('rivalsa') or 0)
+                 + float(values.get('iva') or 0) + float(values.get('bollo') or 0), 2)
+
+
+def _piva_family_summary(conn, user_id, year):
+    """Totali familiari: stipendi netti + netto di ciascuna attività (sezione 3.8)."""
+    salaries_net = conn.execute(
+        "SELECT COALESCE(SUM(s.net), 0) AS net FROM salaries s "
+        "JOIN salary_groups g ON s.salary_group_id = g.id "
+        "WHERE g.user_id = ? AND SUBSTR(s.month, 1, 4) = ?",
+        (user_id, str(year))
+    ).fetchone()['net'] or 0.0
+
+    activities = conn.execute(
+        "SELECT a.* FROM piva_activities a JOIN piva_groups g ON a.piva_group_id = g.id "
+        "WHERE g.user_id = ? AND a.active = 1", (user_id,)
+    ).fetchall()
+
+    activities_net = 0.0
+    prudent_monthly = 0.0
+    details = []
+    for activity in activities:
+        params_by_year = _piva_params_by_year(conn, activity['id'])
+        bundle = _piva_bundle(conn, activity['id'])
+        params = params_for_year(params_by_year, year)
+        summary = _piva_summary_for_year(activity, params_by_year, bundle, year)
+        net = summary['net']['net']
+        activities_net += net
+
+        # Stima prudenziale: il minimo fra la media degli ultimi N mesi dell'anno corrente
+        # e il netto mensile medio degli anni precedenti che hanno dati.
+        months = min(int(params.get('prudent_months') or 3) or 3, summary['thresholds']['months_elapsed'] or 12)
+        monthly_values = [net / max(1, months)]
+        for prior_year in (year - 1, year - 2):
+            if _piva_has_data(bundle, prior_year):
+                monthly_values.append(_piva_summary_for_year(activity, params_by_year, bundle, prior_year)['net']['net'] / 12)
+        prudent_monthly += min(monthly_values)
+        details.append({'activity': activity['name'], 'net': net})
+
+    salaries_monthly = conn.execute(
+        "SELECT COALESCE(SUM(s.net), 0) AS net, COUNT(DISTINCT s.month) AS months FROM salaries s "
+        "JOIN salary_groups g ON s.salary_group_id = g.id WHERE g.user_id = ? AND SUBSTR(s.month, 1, 4) = ?",
+        (user_id, str(year))
+    ).fetchone()
+    salary_monthly_avg = (salaries_monthly['net'] / salaries_monthly['months']) if salaries_monthly['months'] else 0.0
+
+    total = salaries_net + activities_net
+    return {
+        'year': year,
+        'salaries_net': round(salaries_net, 2),
+        'activities_net': round(activities_net, 2),
+        'total_net': round(total, 2),
+        'variable_share_pct': round(activities_net / total * 100.0, 2) if total else 0.0,
+        'prudential_monthly': round(salary_monthly_avg + prudent_monthly, 2),
+        'activities': details,
+    }
+
+
+def _piva_dataset_rows(summary):
+    """Righe piatte (sezione, voce, valore) per l'export CSV del riepilogo annuale."""
+    return [
+        (_('Revenue'), _('Collected'), summary['revenue']['collected']),
+        (_('Revenue'), _('Invoiced'), summary['revenue']['issued']),
+        (_('Revenue'), _('Relevant'), summary['revenue']['relevant']),
+        (_('Revenue'), _('Open receivables'), summary['revenue']['open_receivables_total']),
+        (_('Thresholds'), _('Threshold'), summary['thresholds']['threshold']),
+        (_('Thresholds'), _('Progress %'), summary['thresholds']['progress_pct']),
+        (_('Thresholds'), _('Projection'), summary['thresholds']['projection']),
+        (_('Income'), _('Gross income'), summary['income']['gross_income']),
+        (_('Income'), _('Tax base'), summary['income']['tax_base']),
+        (_('Income'), _('Tax due'), summary['income']['tax_due']),
+        (_('Contributions'), _('Due'), summary['contributions']['due']),
+        (_('Contributions'), _('Paid'), summary['contributions']['paid']),
+        (_('Contributions'), _('Remaining'), summary['contributions']['remaining']),
+        (_('Advances'), _('Advances due'), summary['advances']['due']),
+        (_('Advances'), _('Balance due'), summary['advances']['balance_due']),
+        (_('Accrual'), _('Fiscal load'), summary['accrual']['fiscal_load']),
+        (_('Accrual'), _('Effective rate %'), summary['accrual']['effective_rate_pct']),
+        (_('Accrual'), _('Accrued'), summary['accrual']['accrued']),
+        (_('Accrual'), _('Gap'), summary['accrual']['gap']),
+        (_('Net'), _('Net'), summary['net']['net']),
+        (_('Net'), _('Net monthly'), summary['net']['net_monthly']),
+        (_('Net'), _('Margin %'), summary['net']['margin_pct']),
+    ]
+
+
+@app.route('/api/piva/groups', methods=['GET', 'POST'])
+def piva_groups_route():
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    if request.method == 'POST':
+        name = ((request.json or {}).get('name') or '').strip()
+        if not name:
+            conn.close()
+            return jsonify({"errore": _("Name is required")}), 400
+        cur = conn.execute("INSERT INTO piva_groups (name, user_id) VALUES (?, ?)", (name, session['user_id']))
+        conn.commit()
+        row = conn.execute("SELECT * FROM piva_groups WHERE id = ?", (cur.lastrowid,)).fetchone()
+        conn.close()
+        return jsonify(dict(row)), 201
+    rows = conn.execute("SELECT * FROM piva_groups WHERE user_id = ? ORDER BY name", (session['user_id'],)).fetchall()
+    conn.close()
+    return jsonify([dict(r) for r in rows])
+
+
+@app.route('/api/piva/groups/<int:group_id>', methods=['PUT', 'DELETE'])
+def piva_group_detail(group_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    group = conn.execute("SELECT id FROM piva_groups WHERE id = ? AND user_id = ?", (group_id, session['user_id'])).fetchone()
+    if not group:
+        conn.close()
+        return jsonify({"errore": _("Group not found")}), 404
+    if request.method == 'DELETE':
+        activity_ids = [r['id'] for r in conn.execute(
+            "SELECT id FROM piva_activities WHERE piva_group_id = ?", (group_id,)
+        ).fetchall()]
+        for activity_id in activity_ids:
+            for table in PIVA_TABLES.values():
+                conn.execute(f"DELETE FROM {table} WHERE activity_id = ?", (activity_id,))
+            conn.execute("DELETE FROM piva_params WHERE activity_id = ?", (activity_id,))
+        conn.execute("DELETE FROM piva_activities WHERE piva_group_id = ?", (group_id,))
+        conn.execute("DELETE FROM piva_groups WHERE id = ?", (group_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"ok": True})
+    name = ((request.json or {}).get('name') or '').strip()
+    if not name:
+        conn.close()
+        return jsonify({"errore": _("Name is required")}), 400
+    conn.execute("UPDATE piva_groups SET name = ? WHERE id = ?", (name, group_id))
+    conn.commit()
+    row = conn.execute("SELECT * FROM piva_groups WHERE id = ?", (group_id,)).fetchone()
+    conn.close()
+    return jsonify(dict(row))
+
+
+@app.route('/api/piva/groups/<int:group_id>/activities', methods=['GET', 'POST'])
+def piva_activities_route(group_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    group = conn.execute("SELECT id FROM piva_groups WHERE id = ? AND user_id = ?", (group_id, session['user_id'])).fetchone()
+    if not group:
+        conn.close()
+        return jsonify({"errore": _("Group not found")}), 404
+    if request.method == 'POST':
+        data = request.json or {}
+        name = (data.get('name') or '').strip()
+        if not name:
+            conn.close()
+            return jsonify({"errore": _("Name is required")}), 400
+        regime = data.get('regime') if data.get('regime') in REGIMES else 'forfettario'
+        aid = f"piva-{int(time.time() * 1000)}"
+        conn.execute(
+            """INSERT INTO piva_activities (id, piva_group_id, name, holder, regime, ateco_code, opened_on, active, notes)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            (aid, group_id, name, (data.get('holder') or '').strip(), regime,
+             (data.get('ateco_code') or '').strip(), (data.get('opened_on') or '').strip(),
+             1 if data.get('active', True) else 0, (data.get('notes') or '').strip())
+        )
+        year = int(data.get('year') or datetime.now().year)
+        conn.execute(
+            "INSERT OR REPLACE INTO piva_params (id, activity_id, year, params_json) VALUES (?,?,?,?)",
+            (f"pivap-{aid}-{year}", aid, year, json.dumps(default_params()))
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM piva_activities WHERE id = ?", (aid,)).fetchone()
+        conn.close()
+        return jsonify(dict(row)), 201
+    rows = conn.execute("SELECT * FROM piva_activities WHERE piva_group_id = ? ORDER BY name", (group_id,)).fetchall()
+    conn.close()
+    return jsonify([dict(r) for r in rows])
+
+
+@app.route('/api/piva/activities/<activity_id>', methods=['PUT', 'DELETE'])
+def piva_activity_detail(activity_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    activity = _piva_activity_for_user(conn, activity_id, session['user_id'])
+    if not activity:
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    if request.method == 'DELETE':
+        for table in PIVA_TABLES.values():
+            conn.execute(f"DELETE FROM {table} WHERE activity_id = ?", (activity_id,))
+        conn.execute("DELETE FROM piva_params WHERE activity_id = ?", (activity_id,))
+        conn.execute("DELETE FROM piva_activities WHERE id = ?", (activity_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"ok": True})
+    data = request.json or {}
+    conn.execute(
+        """UPDATE piva_activities SET name = ?, holder = ?, regime = ?, ateco_code = ?, opened_on = ?, active = ?, notes = ?
+           WHERE id = ?""",
+        ((data.get('name') or activity['name']).strip(),
+         (data.get('holder') if data.get('holder') is not None else activity['holder'] or '').strip(),
+         data.get('regime') if data.get('regime') in REGIMES else activity['regime'],
+         (data.get('ateco_code') if data.get('ateco_code') is not None else activity['ateco_code'] or '').strip(),
+         (data.get('opened_on') if data.get('opened_on') is not None else activity['opened_on'] or '').strip(),
+         1 if data.get('active', bool(activity['active'])) else 0,
+         (data.get('notes') if data.get('notes') is not None else activity['notes'] or '').strip(),
+         activity_id)
+    )
+    conn.commit()
+    row = conn.execute("SELECT * FROM piva_activities WHERE id = ?", (activity_id,)).fetchone()
+    conn.close()
+    return jsonify(dict(row))
+
+
+@app.route('/api/piva/activities/<activity_id>/data', methods=['GET'])
+def piva_activity_data(activity_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    activity = _piva_activity_for_user(conn, activity_id, session['user_id'])
+    if not activity:
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    result = _piva_bundle(conn, activity_id)
+    result['activity'] = dict(activity)
+    result['params'] = _piva_params_by_year(conn, activity_id)
+    conn.close()
+    return jsonify(result)
+
+
+@app.route('/api/piva/activities/<activity_id>/params', methods=['GET', 'PUT'])
+def piva_activity_params(activity_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    if not _piva_activity_for_user(conn, activity_id, session['user_id']):
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    if request.method == 'PUT':
+        data = request.json or {}
+        try:
+            year = int(data.get('year') or datetime.now().year)
+        except (TypeError, ValueError):
+            conn.close()
+            return jsonify({"errore": _("Invalid year")}), 400
+        incoming = data.get('params')
+        params = coerce_params(incoming if isinstance(incoming, dict) else {})
+        conn.execute(
+            "INSERT OR REPLACE INTO piva_params (id, activity_id, year, params_json) VALUES (?,?,?,?)",
+            (f"pivap-{activity_id}-{year}", activity_id, year, json.dumps(params))
+        )
+        conn.commit()
+        conn.close()
+        return jsonify(params)
+    year = request.args.get('year', type=int) or datetime.now().year
+    params = params_for_year(_piva_params_by_year(conn, activity_id), year)
+    conn.close()
+    return jsonify(params)
+
+
+def _piva_register_collection(kind):
+    """Registra GET/POST per una collezione collegata a un'attività."""
+    table = PIVA_TABLES[kind]
+    order_by = PIVA_ORDER_BY[kind]
+
+    def handler(activity_id):
+        if 'user_id' not in session:
+            return jsonify({"errore": _("Not authenticated")}), 401
+        conn = get_db_connection()
+        if not _piva_activity_for_user(conn, activity_id, session['user_id']):
+            conn.close()
+            return jsonify({"errore": _("Activity not found")}), 404
+        if request.method == 'GET':
+            rows = conn.execute(
+                f"SELECT * FROM {table} WHERE activity_id = ? ORDER BY {order_by} DESC, id DESC",
+                (activity_id,)
+            ).fetchall()
+            conn.close()
+            return jsonify([dict(r) for r in rows])
+        payload = _piva_payload(request.json or {}, kind)
+        if kind == 'invoices' and not payload.get('totale'):
+            payload['totale'] = _piva_invoice_total(payload)
+        row_id = f"piva_{kind}-{int(time.time() * 1000)}"
+        columns = ['id', 'activity_id'] + list(payload.keys())
+        conn.execute(
+            f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' for _ in columns)})",
+            [row_id, activity_id] + list(payload.values())
+        )
+        conn.commit()
+        row = conn.execute(f"SELECT * FROM {table} WHERE id = ?", (row_id,)).fetchone()
+        conn.close()
+        return jsonify(dict(row)), 201
+
+    handler.__name__ = f'piva_{kind}_route'
+    app.add_url_rule(f'/api/piva/activities/<activity_id>/{kind}', view_func=handler, methods=['GET', 'POST'])
+
+
+for _piva_kind in PIVA_TABLES:
+    _piva_register_collection(_piva_kind)
+
+
+@app.route('/api/piva/records/<kind>/<record_id>', methods=['PUT', 'DELETE'])
+def piva_record_detail(kind, record_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    table = PIVA_TABLES.get(kind)
+    if not table:
+        return jsonify({"errore": _("Unknown dataset")}), 404
+    conn = get_db_connection()
+    row = conn.execute(f"SELECT * FROM {table} WHERE id = ?", (record_id,)).fetchone()
+    if not row or not _piva_activity_for_user(conn, row['activity_id'], session['user_id']):
+        conn.close()
+        return jsonify({"errore": _("Record not found")}), 404
+    if request.method == 'DELETE':
+        conn.execute(f"DELETE FROM {table} WHERE id = ?", (record_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"ok": True})
+    payload = _piva_payload(request.json or {}, kind)
+    if kind == 'invoices' and not payload.get('totale'):
+        payload['totale'] = _piva_invoice_total({**dict(row), **payload})
+    if payload:
+        assignments = ', '.join(f"{col} = ?" for col in payload)
+        conn.execute(f"UPDATE {table} SET {assignments} WHERE id = ?", list(payload.values()) + [record_id])
+        conn.commit()
+    updated = conn.execute(f"SELECT * FROM {table} WHERE id = ?", (record_id,)).fetchone()
+    conn.close()
+    return jsonify(dict(updated))
+
+
+@app.route('/api/piva/activities/<activity_id>/summary', methods=['GET'])
+def piva_activity_summary(activity_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    activity = _piva_activity_for_user(conn, activity_id, session['user_id'])
+    if not activity:
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    year = request.args.get('year', type=int) or datetime.now().year
+    bundle = _piva_bundle(conn, activity_id)
+    params_by_year = _piva_params_by_year(conn, activity_id)
+    summary = _piva_summary_for_year(activity, params_by_year, bundle, year)
+    years = {datetime.now().year} | set(params_by_year.keys())
+    for row in bundle['invoices']:
+        years.add(_piva_year_of(row.get('data_emissione')))
+        years.add(_piva_year_of(row.get('data_incasso')))
+    for key in ('expenses', 'payments', 'accruals'):
+        for row in bundle[key]:
+            years.add(_piva_year_of(row.get('data')))
+    conn.close()
+    return jsonify({
+        'summary': summary,
+        'params': params_for_year(params_by_year, year),
+        'years': sorted(y for y in years if y),
+    })
+
+
+@app.route('/api/piva/activities/<activity_id>/generate_deadlines', methods=['POST'])
+def piva_generate_deadlines(activity_id):
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    activity = _piva_activity_for_user(conn, activity_id, session['user_id'])
+    if not activity:
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    year = int((request.json or {}).get('year') or datetime.now().year)
+    bundle = _piva_bundle(conn, activity_id)
+    params_by_year = _piva_params_by_year(conn, activity_id)
+    summary = _piva_summary_for_year(activity, params_by_year, bundle, year)
+
+    conn.execute("DELETE FROM piva_deadlines WHERE activity_id = ? AND generated = 1", (activity_id,))
+    created = 0
+    for index, item in enumerate(generate_deadlines(
+            params_for_year(params_by_year, year), year,
+            summary['advances']['due'], summary['advances']['balance_due'])):
+        description = _("Advance installment %(n)s", n=item['installment']) if item['tipo'] == 'acconto' else _("Balance")
+        conn.execute(
+            """INSERT INTO piva_deadlines (id, activity_id, data, descrizione, importo, stato, reminder, generated)
+               VALUES (?,?,?,?,?,?,?,1)""",
+            (f"piva_dl-{int(time.time() * 1000)}-{index}", activity_id, item['data'],
+             description, item['importo'], 'da_pagare', '')
+        )
+        created += 1
+    conn.commit()
+    rows = conn.execute("SELECT * FROM piva_deadlines WHERE activity_id = ? ORDER BY data", (activity_id,)).fetchall()
+    conn.close()
+    return jsonify({'created': created, 'deadlines': [dict(r) for r in rows]})
+
+
+@app.route('/api/piva/activities/<activity_id>/simulate', methods=['POST'])
+def piva_activity_simulate(activity_id):
+    """Scenario 'cosa succede se': aggiunge un ricavo ipotetico e restituisce il riepilogo risultante."""
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    activity = _piva_activity_for_user(conn, activity_id, session['user_id'])
+    if not activity:
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    data = request.json or {}
+    year = int(data.get('year') or datetime.now().year)
+    try:
+        amount = float(data.get('amount') or 0)
+    except (TypeError, ValueError):
+        conn.close()
+        return jsonify({"errore": _("Invalid amount")}), 400
+    bundle = _piva_bundle(conn, activity_id)
+    params_by_year = _piva_params_by_year(conn, activity_id)
+    today = datetime.now().strftime('%Y-%m-%d')
+    bundle['invoices'] = bundle['invoices'] + [{
+        'id': 'simulation', 'numero': '', 'data_emissione': data.get('data_emissione') or today,
+        'data_incasso': data.get('data_incasso') or today,
+        'cliente': (data.get('cliente') or '').strip(), 'categoria': '',
+        'imponibile': amount, 'rivalsa': 0, 'bollo': 0, 'iva': 0, 'totale': amount,
+        'stato': 'incassata',
+    }]
+    summary = _piva_summary_for_year(activity, params_by_year, bundle, year)
+    conn.close()
+    return jsonify(summary)
+
+
+@app.route('/api/piva/activities/<activity_id>/export', methods=['GET'])
+def piva_activity_export(activity_id):
+    """Export CSV per il commercialista: riepilogo annuale, fatture, spese o pagamenti."""
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    activity = _piva_activity_for_user(conn, activity_id, session['user_id'])
+    if not activity:
+        conn.close()
+        return jsonify({"errore": _("Activity not found")}), 404
+    dataset = request.args.get('dataset', 'summary')
+    year = request.args.get('year', type=int) or datetime.now().year
+    bundle = _piva_bundle(conn, activity_id)
+    params_by_year = _piva_params_by_year(conn, activity_id)
+    summary = _piva_summary_for_year(activity, params_by_year, bundle, year)
+    conn.close()
+
+    si = StringIO()
+    writer = csv.writer(si, delimiter=';')
+    if dataset in ('invoices', 'expenses', 'payments'):
+        fields = PIVA_FIELDS[dataset]
+        writer.writerow(list(fields))
+        date_field = 'data_emissione' if dataset == 'invoices' else 'data'
+        for row in bundle[dataset]:
+            if _piva_year_of(row.get(date_field)) == year:
+                writer.writerow([row.get(f) if row.get(f) is not None else '' for f in fields])
+    else:
+        writer.writerow([_('Section'), _('Item'), _('Value')])
+        for section, item, value in _piva_dataset_rows(summary):
+            writer.writerow([section, item, value])
+
+    output = make_response(si.getvalue())
+    output.headers['Content-Type'] = 'text/csv; charset=utf-8'
+    output.headers['Content-Disposition'] = f'attachment; filename=piva_{dataset}_{year}.csv'
+    return output
+
+
+@app.route('/api/piva/family_summary', methods=['GET'])
+def piva_family_summary_route():
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    year = request.args.get('year', type=int) or datetime.now().year
+    result = _piva_family_summary(conn, session['user_id'], year)
+    conn.close()
+    return jsonify(result)
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', debug=True, port=5001)

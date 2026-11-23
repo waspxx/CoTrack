@@ -55,22 +55,22 @@
 
     <!-- Summary KPI cards -->
     <div class="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-bottom: 25px;">
-        <div class="kpi-card" style="border-left: 5px solid #0ea5e9;">
+        <div class="kpi-card" id="kpi-card-water" style="border-left: 5px solid #0ea5e9;">
             <div class="kpi-titolo" style="color: #0ea5e9;">💧 {{ _('Water') }}</div>
             <div class="kpi-valore" id="kpi-acqua-costo">-</div>
             <div style="font-size: 0.8em; color: #6c757d; margin-top: 5px;" id="kpi-acqua-consumo">-</div>
         </div>
-        <div class="kpi-card" style="border-left: 5px solid #f59e0b;">
+        <div class="kpi-card" id="kpi-card-electricity" style="border-left: 5px solid #f59e0b;">
             <div class="kpi-titolo" style="color: #f59e0b;">⚡ {{ _('Electricity (Grid)') }}</div>
             <div class="kpi-valore" id="kpi-luce-costo">-</div>
             <div style="font-size: 0.8em; color: #6c757d; margin-top: 5px;" id="kpi-luce-consumo">-</div>
         </div>
-        <div class="kpi-card" style="border-left: 5px solid #a855f7;">
+        <div class="kpi-card" id="kpi-card-gas" style="border-left: 5px solid #a855f7;">
             <div class="kpi-titolo" style="color: #a855f7;">🔥 {{ _('Gas') }}</div>
             <div class="kpi-valore" id="kpi-gas-costo">-</div>
             <div style="font-size: 0.8em; color: #6c757d; margin-top: 5px;" id="kpi-gas-consumo">-</div>
         </div>
-        <div class="kpi-card" style="border-left: 5px solid #64748b;">
+        <div class="kpi-card" id="kpi-card-waste" style="border-left: 5px solid #64748b;">
             <div class="kpi-titolo" style="color: #64748b;">🗑️ {{ _('Waste / TARI') }}</div>
             <div class="kpi-valore" id="kpi-waste-costo">-</div>
             <div style="font-size: 0.8em; color: #6c757d; margin-top: 5px;" id="kpi-waste-desc">{{ _('Cost only') }}</div>
@@ -211,22 +211,23 @@
         </div>
     </div>
 
-    <!-- SECTION: CONTO ENERGIA & SCAMBIO SUL POSTO (GSE) -->
-    <div class="sezione-solar-incentives" style="background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 25px; border: 1px solid #e9ecef;">
+    <!-- SECTION: CONTO ENERGIA, SCAMBIO SUL POSTO & RITIRO DEDICATO (GSE) -->
+    <div class="sezione-solar-incentives" id="sezione-gse-solar-incentives" style="background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 25px; border: 1px solid #e9ecef;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
             <div>
                 <div style="font-size: 1.2em; font-weight: bold; color: #2c3e50; display: flex; align-items: center; gap: 8px;">
-                    <span>☀️</span> {{ _('Conto Energia & Scambio sul Posto (GSE)') }}
+                    <span>☀️</span> {{ _('Conto Energia, Scambio sul Posto (SSP) & Ritiro Dedicato (RID)') }}
                 </div>
                 <div style="font-size: 0.85em; color: #6c757d; margin-top: 3px;">
-                    {{ _('Traccia acconti, conguagli, incentivi e corrispettivi incassati dal GSE per la produzione e scambio di energia.') }}
+                    {{ _('Traccia acconti, conguagli, incentivi e corrispettivi incassati dal GSE per produzione, scambio e ritiro dedicato di energia.') }}
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <div class="filter-buttons" style="display: flex; gap: 4px;">
+                <div class="filter-buttons" style="display: flex; gap: 4px; flex-wrap: wrap;">
                     <button id="btn-incentives-filter-all" class="btn-filter active" onclick="filtraTabellaIncentivi('all')">{{ _('Tutti') }}</button>
                     <button id="btn-incentives-filter-ce" class="btn-filter" onclick="filtraTabellaIncentivi('conto_energia')">☀️ {{ _('Conto Energia') }}</button>
                     <button id="btn-incentives-filter-ssp" class="btn-filter" onclick="filtraTabellaIncentivi('scambio_posto')">🔄 {{ _('Scambio sul Posto') }}</button>
+                    <button id="btn-incentives-filter-rid" class="btn-filter" onclick="filtraTabellaIncentivi('rid')">📈 {{ _('Ritiro Dedicato (RID)') }}</button>
                 </div>
                 <button onclick="apriModalSolarIncentive()" class="btn-filter" style="background-color: #10b981; color: white; display: flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 6px; font-weight: 600;">
                     ➕ {{ _('Nuovo Pagamento') }}
@@ -235,8 +236,8 @@
         </div>
 
         <!-- KPI Mini Cards -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
-            <div style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #f59e0b;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+            <div id="kpi-card-ce" style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #f59e0b;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-size: 0.82em; font-weight: 600; color: #64748b; text-transform: uppercase;">☀️ {{ _('Conto Energia') }}</span>
                     <span id="kpi-ce-count" style="font-size: 0.75em; background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 12px; font-weight: bold;">0 pagamenti</span>
@@ -244,7 +245,7 @@
                 <div id="kpi-ce-total" style="font-size: 1.45em; font-weight: bold; color: #0f172a; margin-top: 6px;">0,00 €</div>
             </div>
 
-            <div style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #06b6d4;">
+            <div id="kpi-card-ssp" style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #06b6d4;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-size: 0.82em; font-weight: 600; color: #64748b; text-transform: uppercase;">🔄 {{ _('Scambio sul Posto (SSP)') }}</span>
                     <span id="kpi-ssp-count" style="font-size: 0.75em; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-weight: bold;">0 pagamenti</span>
@@ -252,7 +253,15 @@
                 <div id="kpi-ssp-total" style="font-size: 1.45em; font-weight: bold; color: #0f172a; margin-top: 6px;">0,00 €</div>
             </div>
 
-            <div style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #10b981;">
+            <div id="kpi-card-rid" style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #8b5cf6;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.82em; font-weight: 600; color: #64748b; text-transform: uppercase;">📈 {{ _('Ritiro Dedicato (RID)') }}</span>
+                    <span id="kpi-rid-count" style="font-size: 0.75em; background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 12px; font-weight: bold;">0 pagamenti</span>
+                </div>
+                <div id="kpi-rid-total" style="font-size: 1.45em; font-weight: bold; color: #0f172a; margin-top: 6px;">0,00 €</div>
+            </div>
+
+            <div id="kpi-card-gse-total" style="background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; border-left-width: 4px; border-left-color: #10b981;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-size: 0.82em; font-weight: 600; color: #64748b; text-transform: uppercase;">💰 {{ _('Totale Incassato GSE') }}</span>
                     <span id="kpi-gse-total-count" style="font-size: 0.75em; background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 12px; font-weight: bold;">0 pagamenti</span>
@@ -291,10 +300,10 @@
                 <thead>
                     <tr>
                         <th>{{ _('Month/Year') }}</th>
-                        <th>💧 {{ _('Water') }}</th>
-                        <th>⚡ {{ _('Electricity (Grid)') }}</th>
-                        <th>🔥 {{ _('Gas') }}</th>
-                        <th>🗑️ {{ _('Waste / TARI') }}</th>
+                        <th id="th-bollette-water">💧 {{ _('Water') }}</th>
+                        <th id="th-bollette-electricity">⚡ {{ _('Electricity (Grid)') }}</th>
+                        <th id="th-bollette-gas">🔥 {{ _('Gas') }}</th>
+                        <th id="th-bollette-waste">🗑️ {{ _('Waste / TARI') }}</th>
                         <th>☀️ {{ _('Solar & Energy') }}</th>
                         <th>🔌 {{ _('Appliances') }}</th>
                         <th>💰 {{ _('Total Cost') }}</th>
@@ -353,7 +362,7 @@
                 </div>
 
                 <!-- 💧 Acqua -->
-                <div style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
+                <div id="sec-bolletta-water" style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
                     <h4 style="margin: 0 0 8px 0; color: #0ea5e9; font-size: 0.95em;">💧 {{ _('Water') }}</h4>
                     <div class="form-row" style="display: flex; gap: 12px;">
                         <div class="form-group" style="flex: 1;">
@@ -368,7 +377,7 @@
                 </div>
 
                 <!-- ⚡ Elettricità (Rete) -->
-                <div style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
+                <div id="sec-bolletta-electricity" style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
                     <h4 style="margin: 0 0 8px 0; color: #f59e0b; font-size: 0.95em;">⚡ {{ _('Electricity (Grid Withdrawal / Prelievo)') }}</h4>
                     <div class="form-row" style="display: flex; gap: 12px;">
                         <div class="form-group" style="flex: 1;">
@@ -383,7 +392,7 @@
                 </div>
 
                 <!-- 🔥 Gas -->
-                <div style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
+                <div id="sec-bolletta-gas" style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
                     <h4 style="margin: 0 0 8px 0; color: #a855f7; font-size: 0.95em;">🔥 {{ _('Gas') }}</h4>
                     <div class="form-row" style="display: flex; gap: 12px;">
                         <div class="form-group" style="flex: 1;">
@@ -398,7 +407,7 @@
                 </div>
 
                 <!-- 🗑️ Spazzatura / TARI -->
-                <div style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
+                <div id="sec-bolletta-waste" style="border-top: 1px solid #eee; padding-top: 12px; margin-top: 10px;">
                     <h4 style="margin: 0 0 8px 0; color: #64748b; font-size: 0.95em;">🗑️ {{ _('Waste / TARI') }}</h4>
                     <div class="form-row" style="display: flex; gap: 12px;">
                         <div class="form-group" style="flex: 1;">
@@ -551,27 +560,86 @@
 
     <!-- Modal settings bollette -->
     <div id="modal-settings-bollette" class="modal" style="display: none; position: fixed; z-index: 1050; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center; backdrop-filter: blur(2px);">
-        <div style="background-color: white; padding: 25px; border-radius: 12px; max-width: 400px; width: 90%; box-shadow: 0 6px 25px rgba(0,0,0,0.2); position: relative; margin: auto;">
+        <div style="background-color: white; padding: 25px; border-radius: 12px; max-width: 440px; width: 90%; box-shadow: 0 6px 25px rgba(0,0,0,0.2); position: relative; margin: auto;">
             <span onclick="chiudiModalSettingsBollette()" style="position: absolute; right: 20px; top: 15px; font-size: 1.5em; cursor: pointer; color: #aaa;">&times;</span>
-            <h3 style="margin-top: 0; margin-bottom: 20px; color: #2c3e50;">{{ _('Bills Units Settings') }}</h3>
+            <h3 style="margin-top: 0; margin-bottom: 20px; color: #2c3e50;">{{ _('Bills Settings') }}</h3>
             
             <form id="form-settings-bollette" onsubmit="salvaSettingsBollette(event)">
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label class="filter-label" for="setting-water-unit">{{ _('Water Consumption Unit') }}</label>
-                    <input type="text" id="setting-water-unit" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" default="m³" required>
-                </div>
-                
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label class="filter-label" for="setting-electricity-unit">{{ _('Electricity Consumption Unit') }}</label>
-                    <input type="text" id="setting-electricity-unit" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" default="kWh" required>
-                </div>
-                
-                <div class="form-group" style="margin-bottom: 20px;">
-                    <label class="filter-label" for="setting-gas-unit">{{ _('Gas Consumption Unit') }}</label>
-                    <input type="text" id="setting-gas-unit" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" default="Smc" required>
+                <!-- Visibility Section -->
+                <div style="margin-bottom: 20px; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <label class="filter-label" style="font-weight: 700; color: #1e293b; margin-bottom: 6px; display: block;">
+                        {{ _('Active Categories') }}
+                    </label>
+                    <p style="font-size: 0.8em; color: #64748b; margin-top: 0; margin-bottom: 12px;">
+                        {{ _('Choose which categories to display in the dashboard, charts and tables.') }}
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-electricity" onchange="toggleUnitGroupVisibility()" style="width: 17px; height: 17px; cursor: pointer; accent-color: #f59e0b;">
+                            ⚡ {{ _('Electricity') }}
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-gas" onchange="toggleUnitGroupVisibility()" style="width: 17px; height: 17px; cursor: pointer; accent-color: #a855f7;">
+                            🔥 {{ _('Gas') }}
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-water" onchange="toggleUnitGroupVisibility()" style="width: 17px; height: 17px; cursor: pointer; accent-color: #0ea5e9;">
+                            💧 {{ _('Water') }}
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-waste" onchange="toggleUnitGroupVisibility()" style="width: 17px; height: 17px; cursor: pointer; accent-color: #64748b;">
+                            🗑️ {{ _('Waste / TARI') }}
+                        </label>
+                    </div>
                 </div>
 
-                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <!-- Fotovoltaico / GSE Visibility Section -->
+                <div style="margin-bottom: 20px; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <label class="filter-label" style="font-weight: 700; color: #1e293b; margin-bottom: 6px; display: block;">
+                        ☀️ {{ _('Fotovoltaico & Pagamenti GSE') }}
+                    </label>
+                    <p style="font-size: 0.8em; color: #64748b; margin-top: 0; margin-bottom: 12px;">
+                        {{ _('Seleziona quali incentivi o corrispettivi GSE visualizzare nella sezione fotovoltaico.') }}
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-conto-energia" style="width: 17px; height: 17px; cursor: pointer; accent-color: #f59e0b;">
+                            ☀️ {{ _('Conto Energia (CE)') }}
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-scambio-posto" style="width: 17px; height: 17px; cursor: pointer; accent-color: #06b6d4;">
+                            🔄 {{ _('Scambio sul Posto (SSP)') }}
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #334155; cursor: pointer; font-size: 0.9em;">
+                            <input type="checkbox" id="setting-show-rid" style="width: 17px; height: 17px; cursor: pointer; accent-color: #8b5cf6;">
+                            📈 {{ _('Ritiro Dedicato (RID)') }}
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Units section -->
+                <div style="margin-bottom: 15px;">
+                    <label class="filter-label" style="font-weight: 700; color: #1e293b; margin-bottom: 8px; display: block;">
+                        {{ _('Units of Measurement') }}
+                    </label>
+                    
+                    <div id="setting-group-electricity" class="form-group" style="margin-bottom: 12px;">
+                        <label class="filter-label" for="setting-electricity-unit">⚡ {{ _('Electricity Consumption Unit') }}</label>
+                        <input type="text" id="setting-electricity-unit" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" default="kWh" required>
+                    </div>
+
+                    <div id="setting-group-gas" class="form-group" style="margin-bottom: 12px;">
+                        <label class="filter-label" for="setting-gas-unit">🔥 {{ _('Gas Consumption Unit') }}</label>
+                        <input type="text" id="setting-gas-unit" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" default="Smc" required>
+                    </div>
+
+                    <div id="setting-group-water" class="form-group" style="margin-bottom: 12px;">
+                        <label class="filter-label" for="setting-water-unit">💧 {{ _('Water Consumption Unit') }}</label>
+                        <input type="text" id="setting-water-unit" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" default="m³" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
                     <button type="button" onclick="chiudiModalSettingsBollette()" class="btn-filter" style="background-color: #6c757d; color: white; border-radius: 6px;">{{ _('Cancel') }}</button>
                     <button type="submit" class="btn-filter" style="background-color: #0d6efd; color: white; border-radius: 6px;">{{ _('Save') }}</button>
                 </div>
@@ -593,6 +661,7 @@
                     <select id="solar-incentive-type" class="input-form" style="width: 100%; border: 1px solid #ced4da; border-radius: 6px; padding: 8px;" required>
                         <option value="conto_energia">☀️ {{ _('Conto Energia (Incentivo Fotovoltaico)') }}</option>
                         <option value="scambio_posto">🔄 {{ _('Scambio sul Posto (SSP - Contributo / Conguaglio / Eccedenze)') }}</option>
+                        <option value="rid">📈 {{ _('Ritiro Dedicato (RID - Vendita energia immessa)') }}</option>
                     </select>
                 </div>
 

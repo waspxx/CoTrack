@@ -259,8 +259,9 @@ class BudgetBakersSyncService:
                 INSERT INTO wallet_transactions (wallet_id, account, category, currency, amount, date, note, type, macro_category)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', nuove_transazioni)
-            execute_wallet_triggers(conn, user_id, nuove_transazioni)
+            trg_actions = execute_wallet_triggers(conn, user_id, nuove_transazioni)
             conn.commit()
+            logger.info(f"Sincronizzate {len(nuove_transazioni)} nuove transazioni. Eseguite {trg_actions} azioni di trigger.")
 
         return {
             "success": True,
@@ -282,6 +283,7 @@ def execute_wallet_triggers(conn, user_id, records):
 
     import re
     import time
+    import random
     from datetime import datetime
 
     # Recupera i trigger configurati per l'utente
@@ -326,8 +328,18 @@ def execute_wallet_triggers(conn, user_id, records):
             category = r.get('category') or ''
             account = r.get('account') or ''
             tx_type = r.get('type') or ''
+        elif hasattr(r, 'keys'):
+            keys = set(r.keys())
+            date_val = (r['date'] if 'date' in keys else (r['data_operazione'] if 'data_operazione' in keys else '')) or ''
+            amount = r['amount'] if 'amount' in keys else 0
+            note = (r['note'] if 'note' in keys else (r['notes'] if 'notes' in keys else '')) or ''
+            category = (r['category'] if 'category' in keys else '') or ''
+            account = (r['account'] if 'account' in keys else '') or ''
+            tx_type = (r['type'] if 'type' in keys else '') or ''
         elif isinstance(r, (list, tuple)):
-            if len(r) == 8:
+            if len(r) >= 9:
+                _, account, category, _, amount, date_val, note, tx_type = r[:8]
+            elif len(r) == 8:
                 _, account, category, _, amount, date_val, note, tx_type = r
             elif len(r) == 7:
                 account, category, _, amount, date_val, note, tx_type = r
@@ -436,7 +448,7 @@ def execute_wallet_triggers(conn, user_id, records):
                         (amount_val, amount_val, sal_notes, sal_id)
                     )
                 else:
-                    sid = f"sal-{int(time.time()*1000)}-{month_str}"
+                    sid = f"sal-{int(time.time()*1000)}-{random.randint(1000, 9999)}-{month_str}"
                     conn.execute(
                         """INSERT INTO salaries 
                            (id, salary_group_id, person_name, month, gross, net, notes,
@@ -445,6 +457,7 @@ def execute_wallet_triggers(conn, user_id, records):
                            VALUES (?, ?, ?, ?, ?, ?, ?, 0.0, 0.0, 0.0, 0.0, 0.0, 0)""",
                         (sid, target_group_id, person_name, month_str, amount_val, amount_val, sal_notes)
                     )
+                logger.info(f"Trigger Wallet '{trg_name}' eseguito: stipendi ({person_name}) per importo {amount_val} mese {month_str}")
                 total_actions += 1
 
             # 2. TAB PRESTITI
@@ -461,12 +474,14 @@ def execute_wallet_triggers(conn, user_id, records):
                         (loan_id, iso_date, amount_val)
                     ).fetchone()
                     if not exist_pmt:
-                        pmt_id = f"lp-{int(time.time()*1000)}"
-                        pmt_type = t_cfg.get('payment_type', 'Rata')
+                        pmt_id = f"lp-{int(time.time()*1000)}-{random.randint(1000, 9999)}"
+                        raw_pmt_type = str(t_cfg.get('payment_type', 'regular')).strip()
+                        pmt_type = 'regular' if raw_pmt_type.lower() in ['rata', 'regular', 'ordinario'] else raw_pmt_type
                         conn.execute(
                             "INSERT INTO loan_payments (id, loan_id, date, amount, type, notes) VALUES (?, ?, ?, ?, ?, ?)",
                             (pmt_id, loan_id, iso_date, amount_val, pmt_type, note_str or trg_name)
                         )
+                        logger.info(f"Trigger Wallet '{trg_name}' eseguito: rata prestito {loan_id} per importo {amount_val} data {iso_date}")
                         total_actions += 1
 
             # 3. TAB BOLLETTE
@@ -479,18 +494,20 @@ def execute_wallet_triggers(conn, user_id, records):
 
                 if bills_id:
                     cat = t_cfg.get('category', 'electricity')
-                    if cat in ['ssp', 'conto_energia']:
+                    if cat in ['ssp', 'conto_energia', 'rid']:
                         exist_inc = conn.execute(
                             "SELECT id FROM bills_solar_incentives WHERE bills_id = ? AND payment_date = ? AND amount = ?",
                             (bills_id, iso_date, amount_val)
                         ).fetchone()
                         if not exist_inc:
-                            inc_type = 'SSP' if cat == 'ssp' else 'Conto Energia'
+                            inc_type_map = {'ssp': 'scambio_posto', 'conto_energia': 'conto_energia', 'rid': 'rid'}
+                            inc_type = inc_type_map.get(cat, 'scambio_posto')
                             conn.execute(
                                 """INSERT INTO bills_solar_incentives (bills_id, type, description, amount, payment_date, notes)
                                    VALUES (?, ?, ?, ?, ?, ?)""",
                                 (bills_id, inc_type, note_str or trg_name, amount_val, iso_date, trg_name)
                             )
+                            logger.info(f"Trigger Wallet '{trg_name}' eseguito: incentivo solare {inc_type} per importo {amount_val} data {iso_date}")
                             total_actions += 1
                     else:
                         col_map = {
@@ -514,6 +531,7 @@ def execute_wallet_triggers(conn, user_id, records):
                                 f"INSERT INTO bills (bills_id, year, month, {col_name}) VALUES (?, ?, ?, ?)",
                                 (bills_id, year_int, month_int, amount_val)
                             )
+                        logger.info(f"Trigger Wallet '{trg_name}' eseguito: bolletta {cat} per importo {amount_val} mese {year_int}-{month_int:02d}")
                         total_actions += 1
 
             # 4. TAB VEICOLI
@@ -533,12 +551,13 @@ def execute_wallet_triggers(conn, user_id, records):
                         (vehicle_id, iso_date, amount_val)
                     ).fetchone()
                     if not exist_act:
-                        act_id = f"act-{int(time.time()*1000)}"
+                        act_id = f"act-{int(time.time()*1000)}-{random.randint(1000, 9999)}"
                         act_type = t_cfg.get('activity_type', 'expense')
                         conn.execute(
                             "INSERT INTO vehicle_activities (id, vehicleId, type, date, totalCost, notes) VALUES (?, ?, ?, ?, ?, ?)",
                             (act_id, vehicle_id, act_type, iso_date, amount_val, note_str or trg_name)
                         )
+                        logger.info(f"Trigger Wallet '{trg_name}' eseguito: attività veicolo {vehicle_id} per importo {amount_val} data {iso_date}")
                         total_actions += 1
 
             # 5. TAB FONDO PENSIONE
@@ -567,7 +586,7 @@ def execute_wallet_triggers(conn, user_id, records):
                         else:
                             conn.execute("UPDATE pension_contributions SET worker_contrib = ?, total_value = ? + employer_contrib + tfr WHERE id = ?", (amount_val, amount_val, cid))
                     else:
-                        cid = f"pc-{int(time.time()*1000)}"
+                        cid = f"pc-{int(time.time()*1000)}-{random.randint(1000, 9999)}"
                         w_amt = amount_val if contrib_type == 'worker_contrib' else 0.0
                         e_amt = amount_val if contrib_type == 'employer_contrib' else 0.0
                         tfr_amt = amount_val if contrib_type == 'tfr' else 0.0
@@ -576,6 +595,7 @@ def execute_wallet_triggers(conn, user_id, records):
                                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                             (cid, fund_id, month_str, w_amt, e_amt, tfr_amt, amount_val, note_str or trg_name)
                         )
+                    logger.info(f"Trigger Wallet '{trg_name}' eseguito: contribuzione fondo pensione {fund_id} per importo {amount_val} mese {month_str}")
                     total_actions += 1
 
     return total_actions

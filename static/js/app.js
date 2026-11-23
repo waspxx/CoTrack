@@ -98,6 +98,7 @@ function ottieniTabIdDaHash(hash) {
     if (h === 'prestiti' || h === 'loans' || h === 'tab-prestiti') return 'tab-prestiti';
     if (h === 'stipendi' || h === 'salaries' || h === 'tab-stipendi') return 'tab-stipendi';
     if (h === 'fondopensione' || h === 'pension' || h === 'tab-fondopensione') return 'tab-fondopensione';
+    if (h === 'partitaiva' || h === 'vat' || h === 'piva' || h === 'tab-partitaiva') return 'tab-partitaiva';
     if (h === 'settings' || h === 'tab-settings') return 'tab-settings';
     return null;
 }
@@ -160,7 +161,7 @@ window.onload = () => {
     if (!isTabActive && activeTab !== 'tab-settings') {
         // Fall back to default tab if enabled, or first active tab
         const tabs = [
-            'tab-investimenti', 'tab-wallet', 'tab-bollette', 'tab-veicoli', 'tab-prestiti', 'tab-stipendi', 'tab-fondopensione'
+            'tab-investimenti', 'tab-wallet', 'tab-bollette', 'tab-veicoli', 'tab-prestiti', 'tab-stipendi', 'tab-fondopensione', 'tab-partitaiva'
         ];
         const firstActive = tabs.find(t => localStorage.getItem(t.replace('tab-', 'tab_') + '_active') !== 'false') || 'tab-settings';
         activeTab = firstActive;
@@ -2547,6 +2548,7 @@ function switchTab(tabId, btnElement) {
             'tab-prestiti': 'loans',
             'tab-stipendi': 'salaries',
             'tab-fondopensione': 'pension',
+            'tab-partitaiva': 'vat',
             'tab-settings': 'settings'
         };
         let cleanHash = hashMapping[tabId] || tabId.replace('tab-', '');
@@ -2573,6 +2575,10 @@ function switchTab(tabId, btnElement) {
     } else if (tabId === 'tab-fondopensione') {
         if (typeof window.caricaDatiFP === 'function') {
             window.caricaDatiFP();
+        }
+    } else if (tabId === 'tab-partitaiva') {
+        if (typeof window.caricaDatiPiva === 'function') {
+            window.caricaDatiPiva();
         }
     } else if (tabId === 'tab-settings') {
         if (typeof window.caricaDatiSettings === 'function') {
@@ -4696,10 +4702,118 @@ function renderTabellaInvestimenti() {
 
 // --- LOGICA BOLLETTE, ENERGIA & FOTOVOLTAICO ---
 let bolletteGlobal = [];
-let bolletteConfigGlobal = { water_unit: 'm³', electricity_unit: 'kWh', gas_unit: 'Smc' };
+let bolletteConfigGlobal = {
+    water_unit: 'm³',
+    electricity_unit: 'kWh',
+    gas_unit: 'Smc',
+    show_electricity: 1,
+    show_gas: 1,
+    show_water: 1,
+    show_waste: 1,
+    show_conto_energia: 1,
+    show_scambio_posto: 1,
+    show_rid: 1
+};
+
+function applicaVisibilitaCategorieBollette() {
+    const showWater = bolletteConfigGlobal.show_water !== 0 && bolletteConfigGlobal.show_water !== false;
+    const showElectricity = bolletteConfigGlobal.show_electricity !== 0 && bolletteConfigGlobal.show_electricity !== false;
+    const showGas = bolletteConfigGlobal.show_gas !== 0 && bolletteConfigGlobal.show_gas !== false;
+    const showWaste = bolletteConfigGlobal.show_waste !== 0 && bolletteConfigGlobal.show_waste !== false;
+
+    // KPI cards
+    const cardWater = document.getElementById('kpi-card-water');
+    if (cardWater) cardWater.style.display = showWater ? '' : 'none';
+    const cardElec = document.getElementById('kpi-card-electricity');
+    if (cardElec) cardElec.style.display = showElectricity ? '' : 'none';
+    const cardGas = document.getElementById('kpi-card-gas');
+    if (cardGas) cardGas.style.display = showGas ? '' : 'none';
+    const cardWaste = document.getElementById('kpi-card-waste');
+    if (cardWaste) cardWaste.style.display = showWaste ? '' : 'none';
+
+    // Table header columns
+    const thWater = document.getElementById('th-bollette-water');
+    if (thWater) thWater.style.display = showWater ? '' : 'none';
+    const thElec = document.getElementById('th-bollette-electricity');
+    if (thElec) thElec.style.display = showElectricity ? '' : 'none';
+    const thGas = document.getElementById('th-bollette-gas');
+    if (thGas) thGas.style.display = showGas ? '' : 'none';
+    const thWaste = document.getElementById('th-bollette-waste');
+    if (thWaste) thWaste.style.display = showWaste ? '' : 'none';
+
+    // Modal bolletta input sections
+    const secWater = document.getElementById('sec-bolletta-water');
+    if (secWater) secWater.style.display = showWater ? '' : 'none';
+    const secElec = document.getElementById('sec-bolletta-electricity');
+    if (secElec) secElec.style.display = showElectricity ? '' : 'none';
+    const secGas = document.getElementById('sec-bolletta-gas');
+    if (secGas) secGas.style.display = showGas ? '' : 'none';
+    const secWaste = document.getElementById('sec-bolletta-waste');
+    if (secWaste) secWaste.style.display = showWaste ? '' : 'none';
+
+    // Fotovoltaico / GSE Incentives Visibility
+    const showCE = bolletteConfigGlobal.show_conto_energia !== 0 && bolletteConfigGlobal.show_conto_energia !== false;
+    const showSSP = bolletteConfigGlobal.show_scambio_posto !== 0 && bolletteConfigGlobal.show_scambio_posto !== false;
+    const showRID = bolletteConfigGlobal.show_rid !== 0 && bolletteConfigGlobal.show_rid !== false;
+
+    // GSE Section - hide entirely if all 3 are disabled
+    const secGSE = document.getElementById('sezione-gse-solar-incentives');
+    if (secGSE) secGSE.style.display = (showCE || showSSP || showRID) ? '' : 'none';
+
+    // GSE KPI Mini Cards
+    const cardCE = document.getElementById('kpi-card-ce');
+    if (cardCE) cardCE.style.display = showCE ? '' : 'none';
+    const cardSSP = document.getElementById('kpi-card-ssp');
+    if (cardSSP) cardSSP.style.display = showSSP ? '' : 'none';
+    const cardRID = document.getElementById('kpi-card-rid');
+    if (cardRID) cardRID.style.display = showRID ? '' : 'none';
+
+    // GSE Filter Buttons
+    const btnCE = document.getElementById('btn-incentives-filter-ce');
+    if (btnCE) btnCE.style.display = showCE ? '' : 'none';
+    const btnSSP = document.getElementById('btn-incentives-filter-ssp');
+    if (btnSSP) btnSSP.style.display = showSSP ? '' : 'none';
+    const btnRID = document.getElementById('btn-incentives-filter-rid');
+    if (btnRID) btnRID.style.display = showRID ? '' : 'none';
+
+    // Solar incentive modal dropdown options
+    const optCE = document.querySelector('#solar-incentive-type option[value="conto_energia"]');
+    if (optCE) optCE.hidden = !showCE;
+    const optSSP = document.querySelector('#solar-incentive-type option[value="scambio_posto"]');
+    if (optSSP) optSSP.hidden = !showSSP;
+    const optRID = document.querySelector('#solar-incentive-type option[value="rid"]');
+    if (optRID) optRID.hidden = !showRID;
+}
+
+function toggleUnitGroupVisibility() {
+    const showWater = document.getElementById('setting-show-water')?.checked ?? true;
+    const showElec = document.getElementById('setting-show-electricity')?.checked ?? true;
+    const showGas = document.getElementById('setting-show-gas')?.checked ?? true;
+
+    const grpWater = document.getElementById('setting-group-water');
+    const inputWater = document.getElementById('setting-water-unit');
+    if (grpWater) {
+        grpWater.style.display = showWater ? '' : 'none';
+        if (inputWater) inputWater.required = showWater;
+    }
+
+    const grpElec = document.getElementById('setting-group-electricity');
+    const inputElec = document.getElementById('setting-electricity-unit');
+    if (grpElec) {
+        grpElec.style.display = showElec ? '' : 'none';
+        if (inputElec) inputElec.required = showElec;
+    }
+
+    const grpGas = document.getElementById('setting-group-gas');
+    const inputGas = document.getElementById('setting-gas-unit');
+    if (grpGas) {
+        grpGas.style.display = showGas ? '' : 'none';
+        if (inputGas) inputGas.required = showGas;
+    }
+}
 let bolletteAppliancesGlobal = [];
 let bolletteSolarIncentivesGlobal = [];
-let activeSolarIncentivesFilter = 'all'; // 'all', 'conto_energia', 'scambio_posto'
+let activeSolarIncentivesFilter = 'all'; // 'all', 'conto_energia', 'scambio_posto', 'rid'
 let graficoBolletteObj = null;
 let activeVisualizzazioneBollette = 'price';
 let activeBolletteAppliancePeriodKey = null; // "YYYY_M"
@@ -4799,6 +4913,7 @@ function initBollettePeriodFilterListeners() {
 }
 
 function aggiornaTuttoTabBollette() {
+    applicaVisibilitaCategorieBollette();
     const filteredBills = getFilteredBollette();
     aggiornaKPIBollette(filteredBills);
     aggiornaBilancioEnergetico(filteredBills);
@@ -4821,11 +4936,12 @@ function cambiaVisualizzazioneBollette(tipo) {
 async function caricaDatiBollette() {
     if (!activeBillsId) return;
     try {
-        // Carica impostazioni unità
+        // Carica impostazioni unità e visibilità
         let resConfig = await fetch(`/api/bills/config?bills_id=${activeBillsId}`);
         if (resConfig.ok) {
             bolletteConfigGlobal = await resConfig.json();
         }
+        applicaVisibilitaCategorieBollette();
         
         // Aggiorna le etichette nei modal e form
         document.querySelectorAll('.unit-water-lbl').forEach(el => el.innerText = bolletteConfigGlobal.water_unit || 'm³');
@@ -5088,71 +5204,92 @@ function disegnaGraficoBollette(bills = null) {
         const labelGas = window.Translations?.gas || 'Gas';
         const labelWaste = window.Translations?.waste || 'Spazzatura / TARI';
 
-        datasets = [
-            {
+        const showWater = bolletteConfigGlobal.show_water !== 0 && bolletteConfigGlobal.show_water !== false;
+        const showElectricity = bolletteConfigGlobal.show_electricity !== 0 && bolletteConfigGlobal.show_electricity !== false;
+        const showGas = bolletteConfigGlobal.show_gas !== 0 && bolletteConfigGlobal.show_gas !== false;
+        const showWaste = bolletteConfigGlobal.show_waste !== 0 && bolletteConfigGlobal.show_waste !== false;
+
+        datasets = [];
+        if (showWater) {
+            datasets.push({
                 label: `${labelWater} (€)`,
                 data: billsSorted.map(b => b.water_price || 0),
                 backgroundColor: 'rgba(14, 165, 233, 0.7)',
                 borderColor: 'rgb(14, 165, 233)',
                 borderWidth: 1,
                 borderRadius: 4
-            },
-            {
+            });
+        }
+        if (showElectricity) {
+            datasets.push({
                 label: `${labelElectricity} (€)`,
                 data: billsSorted.map(b => b.electricity_price || 0),
                 backgroundColor: 'rgba(245, 158, 11, 0.7)',
                 borderColor: 'rgb(245, 158, 11)',
                 borderWidth: 1,
                 borderRadius: 4
-            },
-            {
+            });
+        }
+        if (showGas) {
+            datasets.push({
                 label: `${labelGas} (€)`,
                 data: billsSorted.map(b => b.gas_price || 0),
                 backgroundColor: 'rgba(168, 85, 247, 0.7)',
                 borderColor: 'rgb(168, 85, 247)',
                 borderWidth: 1,
                 borderRadius: 4
-            },
-            {
+            });
+        }
+        if (showWaste) {
+            datasets.push({
                 label: `${labelWaste} (€)`,
                 data: billsSorted.map(b => b.waste_price || 0),
                 backgroundColor: 'rgba(100, 116, 139, 0.7)',
                 borderColor: 'rgb(100, 116, 139)',
                 borderWidth: 1,
                 borderRadius: 4
-            }
-        ];
+            });
+        }
     } else if (activeVisualizzazioneBollette === 'consumption') {
         const labelWater = window.Translations?.water || 'Acqua';
         const labelElectricity = window.Translations?.electricity || 'Prelievo Luce';
         const labelGas = window.Translations?.gas || 'Gas';
 
-        datasets = [
-            {
+        const showWater = bolletteConfigGlobal.show_water !== 0 && bolletteConfigGlobal.show_water !== false;
+        const showElectricity = bolletteConfigGlobal.show_electricity !== 0 && bolletteConfigGlobal.show_electricity !== false;
+        const showGas = bolletteConfigGlobal.show_gas !== 0 && bolletteConfigGlobal.show_gas !== false;
+
+        datasets = [];
+        if (showWater) {
+            datasets.push({
                 label: `${labelWater} (${bolletteConfigGlobal.water_unit})`,
                 data: billsSorted.map(b => b.water_consumption || 0),
                 backgroundColor: 'rgba(14, 165, 233, 0.7)',
                 borderColor: 'rgb(14, 165, 233)',
                 borderWidth: 1,
                 borderRadius: 4
-            },
-            {
+            });
+        }
+        if (showElectricity) {
+            datasets.push({
                 label: `${labelElectricity} (${bolletteConfigGlobal.electricity_unit})`,
                 data: billsSorted.map(b => b.electricity_consumption || 0),
                 backgroundColor: 'rgba(245, 158, 11, 0.7)',
                 borderColor: 'rgb(245, 158, 11)',
                 borderWidth: 1,
                 borderRadius: 4
-            },
-            {
+            });
+        }
+        if (showGas) {
+            datasets.push({
                 label: `${labelGas} (${bolletteConfigGlobal.gas_unit})`,
                 data: billsSorted.map(b => b.gas_consumption || 0),
                 backgroundColor: 'rgba(168, 85, 247, 0.7)',
                 borderColor: 'rgb(168, 85, 247)',
                 borderWidth: 1,
                 borderRadius: 4
-            }
-        ];
+            });
+        }
     } else if (activeVisualizzazioneBollette === 'energy') {
         // Bilancio energetico & FV
         datasets = [
@@ -5286,8 +5423,23 @@ function popolaTabellaBollette(bills = null) {
     
     const targetBills = bills !== null ? bills : getFilteredBollette();
 
+    const showWater = bolletteConfigGlobal.show_water !== 0 && bolletteConfigGlobal.show_water !== false;
+    const showElectricity = bolletteConfigGlobal.show_electricity !== 0 && bolletteConfigGlobal.show_electricity !== false;
+    const showGas = bolletteConfigGlobal.show_gas !== 0 && bolletteConfigGlobal.show_gas !== false;
+    const showWaste = bolletteConfigGlobal.show_waste !== 0 && bolletteConfigGlobal.show_waste !== false;
+
+    const visibleCols = 1 // Month/Year
+        + (showWater ? 1 : 0)
+        + (showElectricity ? 1 : 0)
+        + (showGas ? 1 : 0)
+        + (showWaste ? 1 : 0)
+        + 1 // Solar
+        + 1 // Appliances
+        + 1 // Total
+        + 1; // Actions
+
     if (!targetBills || targetBills.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: #6c757d;">${window.Translations?.noBills || "Nessuna bolletta registrata per il periodo selezionato."}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${visibleCols}" style="text-align: center; color: #6c757d;">${window.Translations?.noBills || "Nessuna bolletta registrata per il periodo selezionato."}</td></tr>`;
         return;
     }
     
@@ -5296,7 +5448,11 @@ function popolaTabellaBollette(bills = null) {
 
     billsSortedDesc.forEach(b => {
         const dataStr = `${meseNomi[b.month - 1]} ${b.year}`;
-        const totCosto = (b.water_price || 0) + (b.electricity_price || 0) + (b.gas_price || 0) + (b.waste_price || 0);
+        let totCosto = 0;
+        if (showWater) totCosto += (b.water_price || 0);
+        if (showElectricity) totCosto += (b.electricity_price || 0);
+        if (showGas) totCosto += (b.gas_price || 0);
+        if (showWaste) totCosto += (b.waste_price || 0);
         
         const fvProd = b.solar_production || 0;
         const gridFeed = b.grid_feed_in || 0;
@@ -5322,24 +5478,39 @@ function popolaTabellaBollette(bills = null) {
             `;
         }
 
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td style="font-weight: 600;">${dataStr}</td>
-            <td>
-                <div style="font-weight: bold; color: #2c3e50;">${formatEuro(b.water_price)}</div>
-                <div style="font-size: 0.8em; color: #6c757d;">${b.water_consumption || 0} ${bolletteConfigGlobal.water_unit}</div>
-            </td>
-            <td>
-                <div style="font-weight: bold; color: #2c3e50;">${formatEuro(b.electricity_price)}</div>
-                <div style="font-size: 0.8em; color: #6c757d;">${b.electricity_consumption || 0} ${bolletteConfigGlobal.electricity_unit}</div>
-            </td>
-            <td>
-                <div style="font-weight: bold; color: #2c3e50;">${formatEuro(b.gas_price)}</div>
-                <div style="font-size: 0.8em; color: #6c757d;">${b.gas_consumption || 0} ${bolletteConfigGlobal.gas_unit}</div>
-            </td>
-            <td>
-                <div style="font-weight: bold; color: #2c3e50;">${(b.waste_price || 0) > 0 ? formatEuro(b.waste_price) : '<span style="color: #94a3b8;">-</span>'}</div>
-            </td>
+        let rowHtml = `<td style="font-weight: 600;">${dataStr}</td>`;
+        if (showWater) {
+            rowHtml += `
+                <td>
+                    <div style="font-weight: bold; color: #2c3e50;">${formatEuro(b.water_price)}</div>
+                    <div style="font-size: 0.8em; color: #6c757d;">${b.water_consumption || 0} ${bolletteConfigGlobal.water_unit}</div>
+                </td>
+            `;
+        }
+        if (showElectricity) {
+            rowHtml += `
+                <td>
+                    <div style="font-weight: bold; color: #2c3e50;">${formatEuro(b.electricity_price)}</div>
+                    <div style="font-size: 0.8em; color: #6c757d;">${b.electricity_consumption || 0} ${bolletteConfigGlobal.electricity_unit}</div>
+                </td>
+            `;
+        }
+        if (showGas) {
+            rowHtml += `
+                <td>
+                    <div style="font-weight: bold; color: #2c3e50;">${formatEuro(b.gas_price)}</div>
+                    <div style="font-size: 0.8em; color: #6c757d;">${b.gas_consumption || 0} ${bolletteConfigGlobal.gas_unit}</div>
+                </td>
+            `;
+        }
+        if (showWaste) {
+            rowHtml += `
+                <td>
+                    <div style="font-weight: bold; color: #2c3e50;">${(b.waste_price || 0) > 0 ? formatEuro(b.waste_price) : '<span style="color: #94a3b8;">-</span>'}</div>
+                </td>
+            `;
+        }
+        rowHtml += `
             <td>${solarHtml}</td>
             <td>${appliancesHtml}</td>
             <td style="font-weight: bold; color: #2c3e50; font-size: 1.05em;">${formatEuro(totCosto)}</td>
@@ -5348,6 +5519,9 @@ function popolaTabellaBollette(bills = null) {
                 <button onclick="eliminaBolletta(${b.id})" class="btn-filter" style="padding: 4px 8px; font-size: 0.8em; background-color: #dc3545; color: white; cursor: pointer;">🗑️</button>
             </td>
         `;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = rowHtml;
         tbody.appendChild(tr);
     });
 }
@@ -6096,6 +6270,19 @@ function apriModalSettingsBollette() {
     document.getElementById('setting-electricity-unit').value = bolletteConfigGlobal.electricity_unit || 'kWh';
     document.getElementById('setting-gas-unit').value = bolletteConfigGlobal.gas_unit || 'Smc';
     
+    document.getElementById('setting-show-electricity').checked = bolletteConfigGlobal.show_electricity !== 0 && bolletteConfigGlobal.show_electricity !== false;
+    document.getElementById('setting-show-gas').checked = bolletteConfigGlobal.show_gas !== 0 && bolletteConfigGlobal.show_gas !== false;
+    document.getElementById('setting-show-water').checked = bolletteConfigGlobal.show_water !== 0 && bolletteConfigGlobal.show_water !== false;
+    document.getElementById('setting-show-waste').checked = bolletteConfigGlobal.show_waste !== 0 && bolletteConfigGlobal.show_waste !== false;
+
+    const elCE = document.getElementById('setting-show-conto-energia');
+    if (elCE) elCE.checked = bolletteConfigGlobal.show_conto_energia !== 0 && bolletteConfigGlobal.show_conto_energia !== false;
+    const elSSP = document.getElementById('setting-show-scambio-posto');
+    if (elSSP) elSSP.checked = bolletteConfigGlobal.show_scambio_posto !== 0 && bolletteConfigGlobal.show_scambio_posto !== false;
+    const elRID = document.getElementById('setting-show-rid');
+    if (elRID) elRID.checked = bolletteConfigGlobal.show_rid !== 0 && bolletteConfigGlobal.show_rid !== false;
+
+    toggleUnitGroupVisibility();
     document.getElementById('modal-settings-bollette').style.display = 'flex';
 }
 
@@ -6107,11 +6294,32 @@ async function salvaSettingsBollette(event) {
     event.preventDefault();
     if (!activeBillsId) return;
     
+    const showElec = document.getElementById('setting-show-electricity').checked;
+    const showGas = document.getElementById('setting-show-gas').checked;
+    const showWater = document.getElementById('setting-show-water').checked;
+    const showWaste = document.getElementById('setting-show-waste').checked;
+
+    if (!showElec && !showGas && !showWater && !showWaste) {
+        alert("Devi selezionare almeno una categoria attiva!");
+        return;
+    }
+
+    const showCE = document.getElementById('setting-show-conto-energia')?.checked ?? true;
+    const showSSP = document.getElementById('setting-show-scambio-posto')?.checked ?? true;
+    const showRID = document.getElementById('setting-show-rid')?.checked ?? true;
+
     const payload = {
         bills_id: parseInt(activeBillsId),
         water_unit: document.getElementById('setting-water-unit').value,
         electricity_unit: document.getElementById('setting-electricity-unit').value,
-        gas_unit: document.getElementById('setting-gas-unit').value
+        gas_unit: document.getElementById('setting-gas-unit').value,
+        show_electricity: showElec ? 1 : 0,
+        show_gas: showGas ? 1 : 0,
+        show_water: showWater ? 1 : 0,
+        show_waste: showWaste ? 1 : 0,
+        show_conto_energia: showCE ? 1 : 0,
+        show_scambio_posto: showSSP ? 1 : 0,
+        show_rid: showRID ? 1 : 0
     };
     
     try {
@@ -6134,13 +6342,15 @@ async function salvaSettingsBollette(event) {
     }
 }
 
-// ── GSE SOLAR INCENTIVES & SCAMBIO SUL POSTO ─────────────────────────────────
+// ── GSE SOLAR INCENTIVES & SCAMBIO SUL POSTO & RID ───────────────────────────
 function aggiornaSezioneSolarIncentives() {
     const tbody = document.getElementById('lista-solar-incentives-body');
     const ceTotalEl = document.getElementById('kpi-ce-total');
     const ceCountEl = document.getElementById('kpi-ce-count');
     const sspTotalEl = document.getElementById('kpi-ssp-total');
     const sspCountEl = document.getElementById('kpi-ssp-count');
+    const ridTotalEl = document.getElementById('kpi-rid-total');
+    const ridCountEl = document.getElementById('kpi-rid-count');
     const gseTotalEl = document.getElementById('kpi-gse-total-amount');
     const gseCountEl = document.getElementById('kpi-gse-total-count');
 
@@ -6150,6 +6360,8 @@ function aggiornaSezioneSolarIncentives() {
     let countCE = 0;
     let totSSP = 0;
     let countSSP = 0;
+    let totRID = 0;
+    let countRID = 0;
 
     bolletteSolarIncentivesGlobal.forEach(inc => {
         const amt = parseFloat(inc.amount || 0);
@@ -6159,20 +6371,51 @@ function aggiornaSezioneSolarIncentives() {
         } else if (inc.type === 'scambio_posto') {
             totSSP += amt;
             countSSP++;
+        } else if (inc.type === 'rid') {
+            totRID += amt;
+            countRID++;
         }
     });
+
+    const showCE = bolletteConfigGlobal.show_conto_energia !== 0 && bolletteConfigGlobal.show_conto_energia !== false;
+    const showSSP = bolletteConfigGlobal.show_scambio_posto !== 0 && bolletteConfigGlobal.show_scambio_posto !== false;
+    const showRID = bolletteConfigGlobal.show_rid !== 0 && bolletteConfigGlobal.show_rid !== false;
+
+    let totOverall = 0;
+    let countOverall = 0;
+    if (showCE) { totOverall += totCE; countOverall += countCE; }
+    if (showSSP) { totOverall += totSSP; countOverall += countSSP; }
+    if (showRID) { totOverall += totRID; countOverall += countRID; }
 
     if (ceTotalEl) ceTotalEl.innerText = formatEuro(totCE);
     if (ceCountEl) ceCountEl.innerText = `${countCE} ${countCE === 1 ? 'pagamento' : 'pagamenti'}`;
     if (sspTotalEl) sspTotalEl.innerText = formatEuro(totSSP);
     if (sspCountEl) sspCountEl.innerText = `${countSSP} ${countSSP === 1 ? 'pagamento' : 'pagamenti'}`;
-    if (gseTotalEl) gseTotalEl.innerText = formatEuro(totCE + totSSP);
-    if (gseCountEl) gseCountEl.innerText = `${countCE + countSSP} ${countCE + countSSP === 1 ? 'pagamento' : 'pagamenti'}`;
+    if (ridTotalEl) ridTotalEl.innerText = formatEuro(totRID);
+    if (ridCountEl) ridCountEl.innerText = `${countRID} ${countRID === 1 ? 'pagamento' : 'pagamenti'}`;
+    if (gseTotalEl) gseTotalEl.innerText = formatEuro(totOverall);
+    if (gseCountEl) gseCountEl.innerText = `${countOverall} ${countOverall === 1 ? 'pagamento' : 'pagamenti'}`;
 
-    // Filter items according to activeSolarIncentivesFilter
+    // Reset filter if current filter is hidden
+    if ((activeSolarIncentivesFilter === 'conto_energia' && !showCE) ||
+        (activeSolarIncentivesFilter === 'scambio_posto' && !showSSP) ||
+        (activeSolarIncentivesFilter === 'rid' && !showRID)) {
+        activeSolarIncentivesFilter = 'all';
+        ['all', 'ce', 'ssp', 'rid'].forEach(t => {
+            const btn = document.getElementById(`btn-incentives-filter-${t}`);
+            if (btn) btn.classList.toggle('active', t === 'all');
+        });
+    }
+
+    // Filter items according to activeSolarIncentivesFilter and visible types
     const filtered = bolletteSolarIncentivesGlobal.filter(inc => {
+        if (inc.type === 'conto_energia' && !showCE) return false;
+        if (inc.type === 'scambio_posto' && !showSSP) return false;
+        if (inc.type === 'rid' && !showRID) return false;
+
         if (activeSolarIncentivesFilter === 'conto_energia') return inc.type === 'conto_energia';
         if (activeSolarIncentivesFilter === 'scambio_posto') return inc.type === 'scambio_posto';
+        if (activeSolarIncentivesFilter === 'rid') return inc.type === 'rid';
         return true;
     });
 
@@ -6191,8 +6434,12 @@ function aggiornaSezioneSolarIncentives() {
         let badgeHtml = '';
         if (inc.type === 'conto_energia') {
             badgeHtml = `<span style="display: inline-flex; align-items: center; gap: 4px; background: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.82em; padding: 3px 8px; border-radius: 6px;">☀️ Conto Energia</span>`;
-        } else {
+        } else if (inc.type === 'scambio_posto') {
             badgeHtml = `<span style="display: inline-flex; align-items: center; gap: 4px; background: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 0.82em; padding: 3px 8px; border-radius: 6px;">🔄 Scambio sul Posto</span>`;
+        } else if (inc.type === 'rid') {
+            badgeHtml = `<span style="display: inline-flex; align-items: center; gap: 4px; background: #ede9fe; color: #6d28d9; font-weight: 600; font-size: 0.82em; padding: 3px 8px; border-radius: 6px;">📈 Ritiro Dedicato (RID)</span>`;
+        } else {
+            badgeHtml = `<span style="display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.82em; padding: 3px 8px; border-radius: 6px;">⚡ ${escapeHtml(inc.type)}</span>`;
         }
 
         const dateParts = (inc.payment_date || '').split('-');
@@ -6218,10 +6465,13 @@ function aggiornaSezioneSolarIncentives() {
 
 function filtraTabellaIncentivi(tipo) {
     activeSolarIncentivesFilter = tipo;
-    ['all', 'ce', 'ssp'].forEach(t => {
+    ['all', 'ce', 'ssp', 'rid'].forEach(t => {
         const btn = document.getElementById(`btn-incentives-filter-${t}`);
         if (btn) {
-            const isMatch = (t === 'all' && tipo === 'all') || (t === 'ce' && tipo === 'conto_energia') || (t === 'ssp' && tipo === 'scambio_posto');
+            const isMatch = (t === 'all' && tipo === 'all') || 
+                            (t === 'ce' && tipo === 'conto_energia') || 
+                            (t === 'ssp' && tipo === 'scambio_posto') ||
+                            (t === 'rid' && tipo === 'rid');
             btn.classList.toggle('active', isMatch);
         }
     });
@@ -6255,6 +6505,15 @@ function apriModalSolarIncentive(id = null) {
         if (titleEl) titleEl.innerText = "Nuovo Pagamento GSE";
         idInput.value = "";
         dateInput.value = new Date().toISOString().split('T')[0];
+
+        const showCE = bolletteConfigGlobal.show_conto_energia !== 0 && bolletteConfigGlobal.show_conto_energia !== false;
+        const showSSP = bolletteConfigGlobal.show_scambio_posto !== 0 && bolletteConfigGlobal.show_scambio_posto !== false;
+        const showRID = bolletteConfigGlobal.show_rid !== 0 && bolletteConfigGlobal.show_rid !== false;
+        if (typeSelect) {
+            if (showCE) typeSelect.value = 'conto_energia';
+            else if (showSSP) typeSelect.value = 'scambio_posto';
+            else if (showRID) typeSelect.value = 'rid';
+        }
     }
 
     document.getElementById('modal-solar-incentive').style.display = 'flex';
@@ -6380,7 +6639,8 @@ window.applyTabVisibility = function() {
         { id: 'tab-veicoli', btnId: 'btn-tab-veicoli', storageKey: 'tab_veicoli_active' },
         { id: 'tab-prestiti', btnId: 'btn-tab-prestiti', storageKey: 'tab_prestiti_active' },
         { id: 'tab-stipendi', btnId: 'btn-tab-stipendi', storageKey: 'tab_stipendi_active' },
-        { id: 'tab-fondopensione', btnId: 'btn-tab-fondopensione', storageKey: 'tab_fondopensione_active' }
+        { id: 'tab-fondopensione', btnId: 'btn-tab-fondopensione', storageKey: 'tab_fondopensione_active' },
+        { id: 'tab-partitaiva', btnId: 'btn-tab-partitaiva', storageKey: 'tab_partitaiva_active' }
     ];
 
     tabs.forEach(t => {
@@ -6417,7 +6677,8 @@ window.toggleTabSetting = function(storageKey, isChecked) {
     // Prevent disabling ALL tabs
     const tabs = [
         'tab_investimenti_active', 'tab_wallet_active', 'tab_bollette_active',
-        'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active'
+        'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active',
+        'tab_partitaiva_active'
     ];
     
     if (!isChecked) {
@@ -6457,7 +6718,8 @@ window.caricaDatiSettings = function() {
         { id: 'setting-tab-veicoli', storageKey: 'tab_veicoli_active' },
         { id: 'setting-tab-prestiti', storageKey: 'tab_prestiti_active' },
         { id: 'setting-tab-stipendi', storageKey: 'tab_stipendi_active' },
-        { id: 'setting-tab-fondopensione', storageKey: 'tab_fondopensione_active' }
+        { id: 'setting-tab-fondopensione', storageKey: 'tab_fondopensione_active' },
+        { id: 'setting-tab-partitaiva', storageKey: 'tab_partitaiva_active' }
     ];
 
     tabs.forEach(t => {
@@ -6908,7 +7170,8 @@ async function caricaWalletTriggers() {
                     water: isIt ? 'Acqua' : 'Water',
                     waste: isIt ? 'Spazzatura (TARI)' : 'Waste',
                     ssp: 'GSE SSP',
-                    conto_energia: 'GSE Conto Energia'
+                    conto_energia: 'GSE Conto Energia',
+                    rid: 'GSE RID'
                 };
                 targetDetail = `${isIt ? 'Categoria' : 'Category'}: <strong>${catLabels[cfg.category] || cfg.category || (isIt ? 'Luce' : 'Electricity')}</strong>`;
             } else if (trg.target_tab === 'veicoli') {
@@ -7075,7 +7338,7 @@ async function salvaWalletTrigger(event) {
         targetConfig.person_name = document.getElementById('trigger-stip-person').value.trim() || 'Assegno Unico';
     } else if (targetTab === 'prestiti') {
         targetConfig.loan_id = document.getElementById('trigger-loan-id').value;
-        targetConfig.payment_type = 'Rata';
+        targetConfig.payment_type = 'regular';
     } else if (targetTab === 'bollette') {
         targetConfig.bills_id = document.getElementById('trigger-bills-profile').value;
         targetConfig.category = document.getElementById('trigger-bills-category').value;
@@ -7420,6 +7683,12 @@ const AI_SUGGESTIONS_MAP = {
         "Qual è la suddivisione tra quota lavoratore, azienda e TFR?",
         "Qual è il controvalore totale maturato?"
     ],
+    partitaiva: [
+        "A che punto sono rispetto alla soglia dei ricavi?",
+        "Quanto ho incassato quest'anno e quanto resta da incassare?",
+        "Qual è la stima di imposta e contributi per quest'anno?",
+        "Quanto dovrei ancora accantonare per coprire il carico fiscale?"
+    ],
     all: [
         "Fammi una sintesi della mia situazione finanziaria complessiva",
         "Quanto ho speso complessivamente nell'ultimo mese tra tutte le categorie?",
@@ -7527,6 +7796,7 @@ window.apriModalAiChat = function(tabName) {
     else if (targetTab === 'tab-prestiti' || targetTab === 'loans') targetTab = 'loans';
     else if (targetTab === 'tab-stipendi' || targetTab === 'salaries') targetTab = 'salaries';
     else if (targetTab === 'tab-fondopensione' || targetTab === 'pension') targetTab = 'pension';
+    else if (targetTab === 'tab-partitaiva' || targetTab === 'partitaiva' || targetTab === 'piva') targetTab = 'partitaiva';
     else targetTab = 'all';
 
     window.AiChatState.activeContext = targetTab;

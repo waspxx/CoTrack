@@ -1,0 +1,657 @@
+<div id="tab-partitaiva" class="tab-content">
+
+    <!-- SELETTORE GRUPPO PARTITA IVA -->
+    <div class="garage-selector-container" id="piva-group-selector-bar">
+        <span style="font-size:0.9em;font-weight:600;color:var(--text-primary);">{{ _('Group:') }}</span>
+        <select id="select-piva-group" onchange="window.cambiaGruppoPiva()" style="border:1px solid var(--border-color);border-radius:6px;padding:5px 10px;font-weight:bold;color:var(--primary-color);background:var(--bg-card);cursor:pointer;outline:none;"></select>
+        <button onclick="window.nuovoGruppoPiva()" style="background:#d1fae5;border:1px solid #6ee7b7;font-size:1em;cursor:pointer;color:#065f46;padding:5px 10px;border-radius:6px;font-weight:bold;">+</button>
+        <button onclick="window.rinominaGruppoPiva()" style="background:#f5f5f5;border:1px solid #e0e0e0;font-size:1em;cursor:pointer;color:#616161;padding:5px 10px;border-radius:6px;">✏️ {{ _('Rename') }}</button>
+        <button onclick="window.eliminaGruppoPiva()" style="background:#ffebee;border:1px solid #ffcdd2;font-size:1em;cursor:pointer;color:#c62828;padding:5px 10px;border-radius:6px;">🗑️ {{ _('Delete') }}</button>
+        <div style="margin-left: auto;">
+            <button type="button" onclick="window.apriModalAiChat('partitaiva')" class="btn-ask-ai" title="{{ _('Ask AI about your VAT activities') }}">
+                ✨ {{ _("Chiedi all'AI") }}
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg class="logo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <span class="brand-name">{{ _('VAT & Activities') }}</span>
+            </div>
+
+            <!-- Selettore attività -->
+            <div class="vehicle-selector-wrapper">
+                <label class="nav-label" for="active-piva-activity-select">{{ _('Active Activity') }}</label>
+                <div class="custom-select-container">
+                    <select class="vehicle-select" id="active-piva-activity-select" onchange="window.handlePivaActivityChange(event)"></select>
+                    <button class="icon-btn-small" onclick="window.openPivaActivityModal()" title="{{ _('Add activity') }}">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Anno di riferimento -->
+            <div class="period-filter-container" style="margin-top: 16px; width: 100%;">
+                <label class="nav-label" for="piva-year-select">{{ _('Reference Year') }}</label>
+                <div class="custom-select-container" style="margin-top: 8px;">
+                    <select class="vehicle-select" id="piva-year-select" onchange="window.handlePivaYearChange(event)" style="width: 100%;"></select>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="nav-label">{{ _('Menu') }}</span>
+                <a class="nav-link active" data-piva-tab="cruscotto" href="#" onclick="window.switchPivaSubTab('cruscotto',event)">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>{{ _('Dashboard') }}</span>
+                </a>
+                <a class="nav-link" data-piva-tab="ricavi" href="#" onclick="window.switchPivaSubTab('ricavi',event)">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>{{ _('Income Documents') }}</span>
+                </a>
+                <a class="nav-link" data-piva-tab="spese" href="#" onclick="window.switchPivaSubTab('spese',event)">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+                    <span>{{ _('Expenses') }}</span>
+                </a>
+                <a class="nav-link" data-piva-tab="fiscale" href="#" onclick="window.switchPivaSubTab('fiscale',event)">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>{{ _('Tax & Contributions') }}</span>
+                </a>
+                <a class="nav-link" data-piva-tab="scadenze" href="#" onclick="window.switchPivaSubTab('scadenze',event)">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>{{ _('Deadlines') }}</span>
+                </a>
+                <a class="nav-link" data-piva-tab="scenari" href="#" onclick="window.switchPivaSubTab('scenari',event)">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>{{ _('Scenarios & Export') }}</span>
+                </a>
+            </nav>
+
+            <div style="margin-top: 16px; padding: 12px 4px 4px; border-top: 1px solid var(--border-color);">
+                <label class="nav-label" style="padding: 4px 8px;">{{ _('Other Activities') }}</label>
+                <div id="piva-family-summary-mini" class="piva-muted" style="padding: 0 12px;"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- 1. CRUSCOTTO -->
+            <section class="piva-tab-content active" id="piva-tab-cruscotto">
+                <div class="dashboard-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+                    <div>
+                        <h1 id="piva-dashboard-title">{{ _('Activity Dashboard') }}</h1>
+                        <p class="description">{{ _('Threshold progress, collected revenue, estimated load and accrual gap for the selected year.') }}</p>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary" onclick="window.openPivaActivityModal(pivaState.activeActivityId)">
+                            ✏️ {{ _('Edit Activity') }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card piva-revenue">
+                        <div class="stat-content">
+                            <span class="stat-label" id="piva-kpi-revenue-label">{{ _('Revenue collected') }}</span>
+                            <h3 class="stat-value" id="kpi-piva-revenue">€ 0,00</h3>
+                            <span class="piva-muted" id="kpi-piva-revenue-sub"></span>
+                        </div>
+                    </div>
+                    <div class="stat-card piva-threshold">
+                        <div class="stat-content">
+                            <span class="stat-label">{{ _('Threshold progress') }}</span>
+                            <h3 class="stat-value" id="kpi-piva-threshold">0%</h3>
+                            <span class="piva-muted" id="kpi-piva-threshold-sub"></span>
+                        </div>
+                    </div>
+                    <div class="stat-card piva-load">
+                        <div class="stat-content">
+                            <span class="stat-label">{{ _('Estimated tax load') }}</span>
+                            <h3 class="stat-value" id="kpi-piva-load">€ 0,00</h3>
+                            <span class="piva-muted" id="kpi-piva-load-sub"></span>
+                        </div>
+                    </div>
+                    <div class="stat-card piva-gap">
+                        <div class="stat-content">
+                            <span class="stat-label">{{ _('Accrual gap') }}</span>
+                            <h3 class="stat-value" id="kpi-piva-gap">€ 0,00</h3>
+                            <span class="piva-muted" id="kpi-piva-gap-sub"></span>
+                        </div>
+                    </div>
+                    <div class="stat-card piva-net">
+                        <div class="stat-content">
+                            <span class="stat-label">{{ _('Estimated net') }}</span>
+                            <h3 class="stat-value" id="kpi-piva-net">€ 0,00</h3>
+                            <span class="piva-muted" id="kpi-piva-net-sub"></span>
+                        </div>
+                    </div>
+                    <div class="stat-card piva-cash">
+                        <div class="stat-content">
+                            <span class="stat-label">{{ _('Real available cash') }}</span>
+                            <h3 class="stat-value" id="kpi-piva-cash">€ 0,00</h3>
+                            <span class="piva-muted" id="kpi-piva-cash-sub"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:20px;margin-bottom:24px;">
+                    <div class="card-header-actions" style="margin-bottom:12px;">
+                        <h3>{{ _('Threshold Monitoring') }}</h3>
+                        <span class="piva-muted" id="piva-threshold-target"></span>
+                    </div>
+                    <div class="piva-progress-track"><div class="piva-progress-fill" id="piva-threshold-bar" style="width:0%"></div></div>
+                    <div class="piva-inline-grid" style="margin-top:16px;">
+                        <div><span class="piva-muted">{{ _('Remaining to threshold') }}</span><div id="piva-threshold-remaining" style="font-weight:700;">€ 0,00</div></div>
+                        <div><span class="piva-muted">{{ _('Average monthly (last 3 months)') }}</span><div id="piva-threshold-avg3" style="font-weight:700;">€ 0,00</div></div>
+                        <div><span class="piva-muted">{{ _('Required monthly to stay under') }}</span><div id="piva-threshold-required" style="font-weight:700;">€ 0,00</div></div>
+                        <div><span class="piva-muted">{{ _('End-of-year projection') }}</span><div id="piva-threshold-projection" style="font-weight:700;">€ 0,00</div></div>
+                    </div>
+                    <div class="piva-alert-chips" id="piva-threshold-alerts" style="margin-top:16px;"></div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="card report-card">
+                        <h3>{{ _('Monthly Trend (Collected, Expenses, Net)') }}</h3>
+                        <div class="chart-container" style="height:260px;"><canvas id="chart-piva-monthly"></canvas></div>
+                    </div>
+                    <div class="card report-card">
+                        <h3>{{ _('Revenue by Client') }}</h3>
+                        <div class="chart-container" style="height:260px;"><canvas id="chart-piva-clients"></canvas></div>
+                    </div>
+                    <div class="card report-card">
+                        <h3>{{ _('Revenue by Category') }}</h3>
+                        <div class="chart-container" style="height:260px;"><canvas id="chart-piva-categories"></canvas></div>
+                    </div>
+                    <div class="card report-card">
+                        <h3>{{ _('Family Totals') }}</h3>
+                        <div class="chart-container" style="height:260px;"><canvas id="chart-piva-family"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:20px;">
+                    <h3>{{ _('Next Deadlines') }}</h3>
+                    <div style="overflow-x:auto;margin-top:12px;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>{{ _('Date') }}</th>
+                                    <th>{{ _('Description') }}</th>
+                                    <th style="text-align:right;">{{ _('Estimated Amount') }}</th>
+                                    <th>{{ _('Status') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="piva-dashboard-deadlines-body">
+                                <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">{{ _('No deadlines.') }}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. RICAVI -->
+            <section class="piva-tab-content" id="piva-tab-ricavi">
+                <div class="dashboard-header">
+                    <h1>{{ _('Income Documents') }}</h1>
+                    <p class="description">{{ _('Invoices and receipts. The collection date drives the cash-based revenue used for thresholds and taxes.') }}</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;">
+                    <div class="card" style="padding:20px;">
+                        <h3 id="piva-invoice-form-title">{{ _('New Document') }}</h3>
+                        <form id="piva-invoice-form" onsubmit="window.handlePivaInvoiceSubmit(event)" style="margin-top:15px;display:flex;flex-direction:column;gap:12px;">
+                            <input type="hidden" id="piva-invoice-id" value="">
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-invoice-numero">{{ _('Number') }}</label><input type="text" id="piva-invoice-numero" placeholder="1/2026"></div>
+                                <div class="form-group"><label for="piva-invoice-emissione">{{ _('Issue Date') }}</label><input type="date" id="piva-invoice-emissione"></div>
+                            </div>
+                            <div class="form-group"><label for="piva-invoice-cliente">{{ _('Customer') }}</label><input type="text" id="piva-invoice-cliente"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-invoice-imponibile">{{ _('Taxable Amount (€)') }}</label><input type="number" step="0.01" id="piva-invoice-imponibile" value="0" oninput="window.updatePivaInvoiceTotalPreview()"></div>
+                                <div class="form-group"><label for="piva-invoice-rivalsa">{{ _('Social Security Surcharge (€)') }}</label><input type="number" step="0.01" id="piva-invoice-rivalsa" value="0" oninput="window.updatePivaInvoiceTotalPreview()"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-invoice-iva">{{ _('VAT (€)') }}</label><input type="number" step="0.01" id="piva-invoice-iva" value="0" oninput="window.updatePivaInvoiceTotalPreview()"></div>
+                                <div class="form-group"><label for="piva-invoice-bollo">{{ _('Stamp Duty (€)') }}</label><input type="number" step="0.01" id="piva-invoice-bollo" value="0" oninput="window.updatePivaInvoiceTotalPreview()"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-invoice-incasso">{{ _('Collection Date') }}</label><input type="date" id="piva-invoice-incasso" onchange="window.syncPivaInvoiceStatus()"></div>
+                                <div class="form-group"><label for="piva-invoice-stato">{{ _('Status') }}</label>
+                                    <select id="piva-invoice-stato">
+                                        <option value="emessa">{{ _('Issued') }}</option>
+                                        <option value="incassata">{{ _('Collected') }}</option>
+                                        <option value="parziale">{{ _('Partial') }}</option>
+                                        <option value="insoluta">{{ _('Unpaid') }}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group"><label for="piva-invoice-categoria">{{ _('Category / Tag') }}</label><input type="text" id="piva-invoice-categoria"></div>
+                            <div class="form-group"><label for="piva-invoice-notes">{{ _('Notes') }}</label><input type="text" id="piva-invoice-notes"></div>
+                            <div class="piva-muted">{{ _('Document total') }}: <strong id="piva-invoice-total-preview">€ 0,00</strong></div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="window.resetPivaInvoiceForm()">{{ _('Cancel') }}</button>
+                                <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:20px;">
+                        <div class="card" style="padding:20px;">
+                            <div class="card-header-actions" style="margin-bottom:12px;">
+                                <h3>{{ _('Documents') }}</h3>
+                                <button class="btn btn-secondary" onclick="window.exportPivaDataset('invoices')">⬇️ {{ _('Export CSV') }}</button>
+                            </div>
+                            <div style="overflow-x:auto;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>{{ _('Number') }}</th>
+                                            <th>{{ _('Issue Date') }}</th>
+                                            <th>{{ _('Customer') }}</th>
+                                            <th style="text-align:right;">{{ _('Total') }}</th>
+                                            <th>{{ _('Collection Date') }}</th>
+                                            <th>{{ _('Status') }}</th>
+                                            <th style="text-align:center;">{{ _('Actions') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="piva-invoices-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card" style="padding:20px;">
+                            <h3>{{ _('Open Receivables') }}</h3>
+                            <div style="overflow-x:auto;margin-top:12px;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>{{ _('Number') }}</th>
+                                            <th>{{ _('Customer') }}</th>
+                                            <th>{{ _('Issue Date') }}</th>
+                                            <th style="text-align:right;">{{ _('Total') }}</th>
+                                            <th style="text-align:right;">{{ _('Days overdue') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="piva-receivables-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. SPESE -->
+            <section class="piva-tab-content" id="piva-tab-spese">
+                <div class="dashboard-header">
+                    <h1>{{ _('Expenses') }}</h1>
+                    <p class="description">{{ _('Costs of the activity. In the flat-rate regime they do not reduce the tax base but they matter for real profitability.') }}</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;">
+                    <div class="card" style="padding:20px;">
+                        <h3 id="piva-expense-form-title">{{ _('New Expense') }}</h3>
+                        <form id="piva-expense-form" onsubmit="window.handlePivaExpenseSubmit(event)" style="margin-top:15px;display:flex;flex-direction:column;gap:12px;">
+                            <input type="hidden" id="piva-expense-id" value="">
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-expense-data">{{ _('Date') }}</label><input type="date" id="piva-expense-data"></div>
+                                <div class="form-group"><label for="piva-expense-importo">{{ _('Amount (€)') }}</label><input type="number" step="0.01" id="piva-expense-importo" value="0" required></div>
+                            </div>
+                            <div class="form-group"><label for="piva-expense-fornitore">{{ _('Supplier') }}</label><input type="text" id="piva-expense-fornitore"></div>
+                            <div class="form-group"><label for="piva-expense-categoria">{{ _('Category') }}</label><input type="text" id="piva-expense-categoria"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-expense-deducibile">{{ _('Deductible %%') }}</label><input type="number" step="1" min="0" max="100" id="piva-expense-deducibile" value="0"></div>
+                                <div class="form-group"><label for="piva-expense-ricorrente">{{ _('Recurrence') }}</label>
+                                    <select id="piva-expense-ricorrente">
+                                        <option value="">{{ _('One-off') }}</option>
+                                        <option value="mensile">{{ _('Monthly') }}</option>
+                                        <option value="trimestrale">{{ _('Quarterly') }}</option>
+                                        <option value="annuale">{{ _('Yearly') }}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group"><label for="piva-expense-notes">{{ _('Notes') }}</label><input type="text" id="piva-expense-notes"></div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="window.resetPivaExpenseForm()">{{ _('Cancel') }}</button>
+                                <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card" style="padding:20px;">
+                        <div class="card-header-actions" style="margin-bottom:12px;">
+                            <h3>{{ _('Expense List') }}</h3>
+                            <button class="btn btn-secondary" onclick="window.exportPivaDataset('expenses')">⬇️ {{ _('Export CSV') }}</button>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>{{ _('Date') }}</th>
+                                        <th>{{ _('Supplier') }}</th>
+                                        <th>{{ _('Category') }}</th>
+                                        <th style="text-align:right;">{{ _('Amount') }}</th>
+                                        <th style="text-align:right;">{{ _('Deductible %%') }}</th>
+                                        <th>{{ _('Recurrence') }}</th>
+                                        <th style="text-align:center;">{{ _('Actions') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="piva-expenses-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. FISCALE -->
+            <section class="piva-tab-content" id="piva-tab-fiscale">
+                <div class="dashboard-header">
+                    <h1>{{ _('Tax & Contributions') }}</h1>
+                    <p class="description">{{ _('Parameters are valid per year: changing a rule never alters historical data.') }}</p>
+                </div>
+
+                <div class="card" style="padding:20px;margin-bottom:24px;">
+                    <div class="card-header-actions" style="margin-bottom:12px;">
+                        <h3>{{ _('Parameters for the Selected Year') }}</h3>
+                        <button class="btn btn-primary" onclick="window.savePivaParams()">💾 {{ _('Save Parameters') }}</button>
+                    </div>
+                    <p class="piva-muted" id="piva-params-year-label"></p>
+
+                    <h4 style="margin:16px 0 8px;font-size:0.9em;">{{ _('Thresholds') }}</h4>
+                    <div class="piva-inline-grid">
+                        <div class="form-group"><label for="piva-param-revenue_threshold">{{ _('Revenue threshold (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-revenue_threshold"></div>
+                        <div class="form-group"><label for="piva-param-immediate_exit_threshold">{{ _('Immediate exit threshold (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-immediate_exit_threshold"></div>
+                        <div class="form-group"><label for="piva-param-alert_levels">{{ _('Alert levels (%%)') }}</label><input type="text" class="piva-param" data-kind="text" id="piva-param-alert_levels" placeholder="70,85,95"></div>
+                    </div>
+
+                    <h4 style="margin:16px 0 8px;font-size:0.9em;">{{ _('Income & Tax') }}</h4>
+                    <div class="piva-inline-grid">
+                        <div class="form-group"><label for="piva-param-profitability_coefficient">{{ _('Profitability coefficient (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-profitability_coefficient"></div>
+                        <div class="form-group"><label for="piva-param-substitute_tax_rate">{{ _('Substitute tax rate (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-substitute_tax_rate"></div>
+                        <div class="form-group"><label for="piva-param-tax_brackets">{{ _('IRPEF brackets (limit:rate,...)') }}</label><input type="text" class="piva-param" data-kind="text" id="piva-param-tax_brackets" placeholder="28000:23,50000:35,0:43"></div>
+                        <div class="form-group"><label for="piva-param-prior_losses">{{ _('Prior losses (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-prior_losses"></div>
+                    </div>
+
+                    <h4 style="margin:16px 0 8px;font-size:0.9em;">{{ _('Contributions') }}</h4>
+                    <div class="piva-inline-grid">
+                        <div class="form-group"><label for="piva-param-contributions_type">{{ _('Contribution scheme') }}</label>
+                            <select class="piva-param" data-kind="text" id="piva-param-contributions_type">
+                                <option value="gestione_separata">{{ _('Separate management') }}</option>
+                                <option value="artigiani_commercianti">{{ _('Craftsmen / Traders') }}</option>
+                                <option value="cassa_professionale">{{ _('Professional fund') }}</option>
+                                <option value="nessuna">{{ _('None') }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="piva-param-contributions_rate">{{ _('Contribution rate (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-contributions_rate"></div>
+                        <div class="form-group"><label for="piva-param-contributions_fixed">{{ _('Fixed contribution (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-contributions_fixed"></div>
+                        <div class="form-group"><label for="piva-param-contributions_max_base">{{ _('Contribution cap (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-contributions_max_base"></div>
+                        <div class="form-group"><label for="piva-param-contributions_reduction">{{ _('Contribution reduction (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-contributions_reduction"></div>
+                    </div>
+
+                    <h4 style="margin:16px 0 8px;font-size:0.9em;">{{ _('Stamp Duty, Advances & Accrual') }}</h4>
+                    <div class="piva-inline-grid">
+                        <div class="form-group"><label for="piva-param-stamp_duty_amount">{{ _('Stamp duty amount (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-stamp_duty_amount"></div>
+                        <div class="form-group"><label for="piva-param-stamp_duty_threshold">{{ _('Stamp duty threshold (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-stamp_duty_threshold"></div>
+                        <div class="form-group"><label for="piva-param-advances_installments">{{ _('Advance installments') }}</label><input type="number" step="1" min="1" class="piva-param" data-kind="number" id="piva-param-advances_installments"></div>
+                        <div class="form-group"><label for="piva-param-advances_percent">{{ _('Advances on prior year (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-advances_percent"></div>
+                        <div class="form-group"><label for="piva-param-advances_min_threshold">{{ _('Minimum for advances (€)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-advances_min_threshold"></div>
+                        <div class="form-group"><label for="piva-param-advance_due_dates">{{ _('Advance due dates (MM-DD,MM-DD)') }}</label><input type="text" class="piva-param" data-kind="text" id="piva-param-advance_due_dates" placeholder="06-30,11-30"></div>
+                        <div class="form-group"><label for="piva-param-accrual_suggested_percent">{{ _('Suggested accrual (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-accrual_suggested_percent"></div>
+                        <div class="form-group"><label for="piva-param-prudent_months">{{ _('Prudential average months') }}</label><input type="number" step="1" min="1" class="piva-param" data-kind="number" id="piva-param-prudent_months"></div>
+                        <div class="form-group"><label for="piva-param-accounting_method">{{ _('Accounting method') }}</label>
+                            <select class="piva-param" data-kind="text" id="piva-param-accounting_method">
+                                <option value="cash">{{ _('Cash basis') }}</option>
+                                <option value="accrual">{{ _('Accrual basis') }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="piva-param-vat_rate">{{ _('VAT rate (%%)') }}</label><input type="number" step="0.01" class="piva-param" data-kind="number" id="piva-param-vat_rate"></div>
+                        <div class="form-group"><label for="piva-param-currency">{{ _('Currency') }}</label><input type="text" class="piva-param" data-kind="text" id="piva-param-currency"></div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+                    <div class="card" style="padding:20px;">
+                        <h3 id="piva-payment-form-title">{{ _('New Tax Payment') }}</h3>
+                        <form id="piva-payment-form" onsubmit="window.handlePivaPaymentSubmit(event)" style="margin-top:15px;display:flex;flex-direction:column;gap:12px;">
+                            <input type="hidden" id="piva-payment-id" value="">
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-payment-data">{{ _('Payment Date') }}</label><input type="date" id="piva-payment-data"></div>
+                                <div class="form-group"><label for="piva-payment-importo">{{ _('Amount (€)') }}</label><input type="number" step="0.01" id="piva-payment-importo" value="0" required></div>
+                            </div>
+                            <div class="form-group"><label for="piva-payment-tipo">{{ _('Type') }}</label>
+                                <select id="piva-payment-tipo">
+                                    <option value="imposta_sostitutiva">{{ _('Substitute tax') }}</option>
+                                    <option value="irpef">{{ _('IRPEF') }}</option>
+                                    <option value="inps">{{ _('INPS') }}</option>
+                                    <option value="cassa">{{ _('Professional fund') }}</option>
+                                    <option value="iva">{{ _('VAT') }}</option>
+                                    <option value="bollo">{{ _('Stamp duty') }}</option>
+                                    <option value="altro">{{ _('Other') }}</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-payment-periodo">{{ _('Reference Period') }}</label>
+                                    <select id="piva-payment-periodo">
+                                        <option value="acconto">{{ _('Advance') }}</option>
+                                        <option value="saldo">{{ _('Balance') }}</option>
+                                        <option value="trimestre">{{ _('Quarter') }}</option>
+                                        <option value="anno">{{ _('Year') }}</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label for="piva-payment-stato">{{ _('Status') }}</label>
+                                    <select id="piva-payment-stato">
+                                        <option value="da_pagare">{{ _('To pay') }}</option>
+                                        <option value="pagato">{{ _('Paid') }}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group"><label for="piva-payment-notes">{{ _('Notes') }}</label><input type="text" id="piva-payment-notes"></div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="window.resetPivaPaymentForm()">{{ _('Cancel') }}</button>
+                                <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card" style="padding:20px;">
+                        <h3>{{ _('Accruals') }}</h3>
+                        <form id="piva-accrual-form" onsubmit="window.handlePivaAccrualSubmit(event)" style="margin-top:15px;display:flex;flex-direction:column;gap:12px;">
+                            <input type="hidden" id="piva-accrual-id" value="">
+                            <div class="form-row">
+                                <div class="form-group"><label for="piva-accrual-data">{{ _('Date') }}</label><input type="date" id="piva-accrual-data"></div>
+                                <div class="form-group"><label for="piva-accrual-importo">{{ _('Amount (€)') }}</label><input type="number" step="0.01" id="piva-accrual-importo" value="0" required></div>
+                            </div>
+                            <div class="form-group"><label for="piva-accrual-destination">{{ _('Destination Account') }}</label><input type="text" id="piva-accrual-destination"></div>
+                            <div class="form-group"><label for="piva-accrual-notes">{{ _('Notes') }}</label><input type="text" id="piva-accrual-notes"></div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="window.resetPivaAccrualForm()">{{ _('Cancel') }}</button>
+                                <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+                            </div>
+                        </form>
+                        <div style="overflow-x:auto;margin-top:16px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>{{ _('Date') }}</th>
+                                        <th style="text-align:right;">{{ _('Amount') }}</th>
+                                        <th>{{ _('Destination Account') }}</th>
+                                        <th style="text-align:center;">{{ _('Actions') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="piva-accruals-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:20px;margin-top:24px;">
+                    <div class="card-header-actions" style="margin-bottom:12px;">
+                        <h3>{{ _('Tax and Contribution Payments') }}</h3>
+                        <button class="btn btn-secondary" onclick="window.exportPivaDataset('payments')">⬇️ {{ _('Export CSV') }}</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>{{ _('Payment Date') }}</th>
+                                    <th>{{ _('Type') }}</th>
+                                    <th>{{ _('Reference Period') }}</th>
+                                    <th style="text-align:right;">{{ _('Amount') }}</th>
+                                    <th>{{ _('Status') }}</th>
+                                    <th style="text-align:center;">{{ _('Actions') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="piva-payments-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. SCADENZE -->
+            <section class="piva-tab-content" id="piva-tab-scadenze">
+                <div class="dashboard-header">
+                    <h1>{{ _('Tax Calendar') }}</h1>
+                    <p class="description">{{ _('Deadlines generated from the parameters, plus the manual ones you add.') }}</p>
+                </div>
+                <div class="card" style="padding:20px;margin-bottom:24px;">
+                    <div class="card-header-actions" style="margin-bottom:12px;">
+                        <h3>{{ _('Generate from Parameters') }}</h3>
+                        <button class="btn btn-primary" onclick="window.generatePivaDeadlines()">⚙️ {{ _('Generate Deadlines') }}</button>
+                    </div>
+                    <p class="piva-muted">{{ _('Advance installments and the balance are estimated from the parameters of the selected year. Generated rows replace the previous generated ones; manual deadlines are preserved.') }}</p>
+                </div>
+                <div class="card" style="padding:20px;">
+                    <div class="card-header-actions" style="margin-bottom:12px;">
+                        <h3>{{ _('Deadlines') }}</h3>
+                        <button class="btn btn-secondary" onclick="window.openPivaDeadlineModal()">+ {{ _('Manual Deadline') }}</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>{{ _('Date') }}</th>
+                                    <th>{{ _('Description') }}</th>
+                                    <th style="text-align:right;">{{ _('Amount') }}</th>
+                                    <th>{{ _('Status') }}</th>
+                                    <th>{{ _('Reminder') }}</th>
+                                    <th style="text-align:center;">{{ _('Actions') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="piva-deadlines-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. SCENARI -->
+            <section class="piva-tab-content" id="piva-tab-scenari">
+                <div class="dashboard-header">
+                    <h1>{{ _('Scenarios & Export') }}</h1>
+                    <p class="description">{{ _('Simulate an extra future revenue and see the effect on threshold, taxes and net income.') }}</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;">
+                    <div class="card" style="padding:20px;">
+                        <h3>{{ _('What If') }}</h3>
+                        <form id="piva-simulation-form" onsubmit="window.runPivaSimulation(event)" style="margin-top:15px;display:flex;flex-direction:column;gap:12px;">
+                            <div class="form-group"><label for="piva-sim-amount">{{ _('Extra Revenue (€)') }}</label><input type="number" step="0.01" id="piva-sim-amount" value="0" required></div>
+                            <div class="form-group"><label for="piva-sim-date">{{ _('Collection Date') }}</label><input type="date" id="piva-sim-date"></div>
+                            <button type="submit" class="btn btn-primary">{{ _('Simulate') }}</button>
+                        </form>
+                        <div id="piva-simulation-result" style="margin-top:16px;display:flex;flex-direction:column;gap:6px;"></div>
+                    </div>
+                    <div class="card" style="padding:20px;">
+                        <h3>{{ _('Annual Summary for the Accountant') }}</h3>
+                        <p class="piva-muted">{{ _('Deterministic figures, exportable in CSV.') }}</p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                            <button class="btn btn-primary" onclick="window.exportPivaDataset('summary')">⬇️ {{ _('Export Summary') }}</button>
+                            <button class="btn btn-secondary" onclick="window.exportPivaDataset('invoices')">⬇️ {{ _('Export Documents') }}</button>
+                            <button class="btn btn-secondary" onclick="window.exportPivaDataset('expenses')">⬇️ {{ _('Export Expenses') }}</button>
+                            <button class="btn btn-secondary" onclick="window.exportPivaDataset('payments')">⬇️ {{ _('Export Payments') }}</button>
+                        </div>
+                        <div style="overflow-x:auto;margin-top:16px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>{{ _('Section') }}</th>
+                                        <th>{{ _('Item') }}</th>
+                                        <th style="text-align:right;">{{ _('Value') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="piva-summary-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: Attività -->
+    <div class="modal-overlay" id="piva-activity-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="piva-activity-modal-title">{{ _('New Activity') }}</h2>
+                <button class="modal-close" onclick="window.closePivaActivityModal()">×</button>
+            </div>
+            <form class="modal-form" id="piva-activity-form" onsubmit="window.handlePivaActivitySubmit(event)">
+                <input type="hidden" id="piva-activity-edit-id" value="">
+                <div class="form-group"><label for="piva-activity-name">{{ _('Name *') }}</label><input type="text" id="piva-activity-name" required></div>
+                <div class="form-group"><label for="piva-activity-holder">{{ _('Holder') }}</label><input type="text" id="piva-activity-holder"></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="piva-activity-regime">{{ _('Regime') }}</label>
+                        <select id="piva-activity-regime">
+                            <option value="forfettario">{{ _('Flat rate') }}</option>
+                            <option value="ordinario">{{ _('Ordinary') }}</option>
+                            <option value="altro">{{ _('Other') }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="piva-activity-ateco">{{ _('ATECO Code') }}</label><input type="text" id="piva-activity-ateco"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="piva-activity-opened">{{ _('Opening Date') }}</label><input type="date" id="piva-activity-opened"></div>
+                    <div class="form-group" style="justify-content:flex-end;">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;">
+                            <input type="checkbox" id="piva-activity-active" checked style="width:16px;height:16px;accent-color:var(--primary-color);">
+                            {{ _('Active') }}
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group"><label for="piva-activity-notes">{{ _('Notes') }}</label><textarea id="piva-activity-notes" rows="2"></textarea></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.closePivaActivityModal()">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Scadenza manuale -->
+    <div class="modal-overlay" id="piva-deadline-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="piva-deadline-modal-title">{{ _('Manual Deadline') }}</h2>
+                <button class="modal-close" onclick="window.closePivaDeadlineModal()">×</button>
+            </div>
+            <form class="modal-form" onsubmit="window.handlePivaDeadlineSubmit(event)">
+                <input type="hidden" id="piva-deadline-edit-id" value="">
+                <div class="form-group"><label for="piva-deadline-data">{{ _('Date *') }}</label><input type="date" id="piva-deadline-data" required></div>
+                <div class="form-group"><label for="piva-deadline-descrizione">{{ _('Description *') }}</label><input type="text" id="piva-deadline-descrizione" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="piva-deadline-importo">{{ _('Estimated Amount (€)') }}</label><input type="number" step="0.01" id="piva-deadline-importo" value="0"></div>
+                    <div class="form-group"><label for="piva-deadline-stato">{{ _('Status') }}</label>
+                        <select id="piva-deadline-stato">
+                            <option value="da_pagare">{{ _('To pay') }}</option>
+                            <option value="pagato">{{ _('Paid') }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label for="piva-deadline-reminder">{{ _('Reminder') }}</label><input type="text" id="piva-deadline-reminder" placeholder="{{ _('e.g. 7 days before') }}"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.closePivaDeadlineModal()">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
