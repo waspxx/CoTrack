@@ -295,7 +295,7 @@ CoTrack (*Collaboration Tracking* / *Complete Tracking*) is a self-hosted, priva
 
 ### 3. Google Gemini AI Integrations & Token Optimization
 CoTrack leverages Google Gemini AI via the `google-genai` SDK (`from google import genai`) with a dual-model configuration:
-- **Primary Model**: `gemini-3.8-flash` (defined via `GEMINI_MODEL_PRIMARY`).
+- **Primary Model**: `gemini-4-hydrogen` (defined via `GEMINI_MODEL_PRIMARY`).
 - **Fallback Model**: `gemini-3.5-flash-lite` (defined via `GEMINI_MODEL_FALLBACK`) on rate limits (HTTP 429) or transient errors.
 - **Key AI Capabilities**:
   - **Portfolio Diagnostics (`/api/analyze_portfolio`)**: Reconstructs historical snapshots ($T_0$, 30 days prior) and compares them with current allocations ($T_1$). Enforces compact YAML payload schemas and concise markdown output (<150 words) to save ~50% token overhead.

@@ -56,7 +56,7 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') # Obbligatoria per i form con Flask-WTF
 # Configurazione del database SQLite
 app.config['GEMINI_API_KEY'] = os.environ.get('GEMINI_API_KEY')
-app.config['GEMINI_MODEL_PRIMARY'] = os.environ.get('GEMINI_MODEL_PRIMARY', 'gemini-3.8-flash')
+app.config['GEMINI_MODEL_PRIMARY'] = os.environ.get('GEMINI_MODEL_PRIMARY', 'gemini-4-hydrogen')
 app.config['GEMINI_MODEL_FALLBACK'] = os.environ.get('GEMINI_MODEL_FALLBACK', 'gemini-3.5-flash-lite')
 app.config['AI_PROVIDER'] = os.environ.get('AI_PROVIDER', 'gemini').lower().strip()
 app.config['OPENROUTER_API_KEY'] = os.environ.get('OPENROUTER_API_KEY')
@@ -1518,7 +1518,7 @@ def execute_ai_completion(prompt, user_id=None, system_instruction=None, json_mo
             }
 
         client = genai.Client(api_key=api_key, http_options={'timeout': 60000})
-        primary_model = app.config.get('GEMINI_MODEL_PRIMARY', 'gemini-3.8-flash')
+        primary_model = app.config.get('GEMINI_MODEL_PRIMARY', 'gemini-4-hydrogen')
         fallback_model = app.config.get('GEMINI_MODEL_FALLBACK', 'gemini-3.5-flash-lite')
 
         prompt_parts = []
@@ -3765,8 +3765,8 @@ def get_available_ai_providers():
         providers.append({
             'id': 'gemini',
             'name': 'Google Gemini',
-            'model': app.config.get('GEMINI_MODEL_PRIMARY', 'gemini-3.8-flash'),
-            'description': f"Google AI Studio ({app.config.get('GEMINI_MODEL_PRIMARY', 'gemini-3.8-flash')})"
+            'model': app.config.get('GEMINI_MODEL_PRIMARY', 'gemini-4-hydrogen'),
+            'description': f"Google AI Studio ({app.config.get('GEMINI_MODEL_PRIMARY', 'gemini-4-hydrogen')})"
         })
     if openrouter_key:
         providers.append({
