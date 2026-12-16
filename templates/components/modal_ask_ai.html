@@ -5,9 +5,9 @@
         <div class="ai-modal-header">
             <div class="ai-modal-header-left">
                 <span class="ai-modal-icon">✨</span>
-                <span class="ai-modal-title">{{ _("Chiedi all'AI") }}</span>
+                <span class="ai-modal-title">{{ _('Ask AI') }}</span>
                 <div class="ai-context-selector-wrapper">
-                    <span class="ai-context-label">{{ _('Contesto:') }}</span>
+                    <span class="ai-context-label">{{ _('Context:') }}</span>
                     <select id="ai-chat-context-select" onchange="window.cambiaContestoAiChat(this.value)" class="ai-context-select">
                         <option value="vehicles">🚗 {{ _('Vehicles') }}</option>
                         <option value="wallet">💳 {{ _('Wallet') }}</option>
@@ -17,14 +17,14 @@
                         <option value="salaries">💼 {{ _('Salaries') }}</option>
                         <option value="pension">📊 {{ _('Pension Fund') }}</option>
                         <option value="partitaiva">🧾 {{ _('VAT & Activities') }}</option>
-                        <option value="all">🌐 {{ _('Tutti i dati (Generale)') }}</option>
+                        <option value="all">🌐 {{ _('All data (General)') }}</option>
                     </select>
                 </div>
             </div>
             <div class="ai-modal-header-right">
                 <span id="ai-chat-model-badge" class="ai-chat-badge">⚡ AI</span>
-                <button type="button" onclick="window.svuotaChatAi()" class="ai-modal-btn-icon" title="{{ _('Azzera conversazione') }}">🗑️</button>
-                <button type="button" onclick="window.chiudiModalAiChat()" class="ai-modal-close" title="{{ _('Chiudi') }}">×</button>
+                <button type="button" onclick="window.svuotaChatAi()" class="ai-modal-btn-icon" title="{{ _('Clear conversation') }}">🗑️</button>
+                <button type="button" onclick="window.chiudiModalAiChat()" class="ai-modal-close" title="{{ _('Close') }}">×</button>
             </div>
         </div>
 
@@ -36,8 +36,8 @@
             <div class="ai-welcome-box">
                 <div class="ai-welcome-icon">🤖</div>
                 <div class="ai-welcome-text">
-                    <h4>{{ _('Ciao! Sono il tuo assistente finanziario CoTrack.') }}</h4>
-                    <p>{{ _('Fammi una domanda sui tuoi dati nel contesto selezionato, oppure clicca su uno dei suggerimenti in alto.') }}</p>
+                    <h4>{{ _('Hi! I am your CoTrack financial assistant.') }}</h4>
+                    <p>{{ _('Ask me a question about your data in the selected context, or click one of the suggestions above.') }}</p>
                 </div>
             </div>
         </div>
@@ -47,18 +47,18 @@
             <div class="ai-typing-dots">
                 <span></span><span></span><span></span>
             </div>
-            <span class="ai-typing-text">{{ _("L'assistente sta analizzando i dati...") }}</span>
+            <span class="ai-typing-text">{{ _('The assistant is analyzing your data...') }}</span>
         </div>
 
         <!-- INPUT FOOTER -->
         <div class="ai-modal-footer">
-            <label class="ai-sql-toggle" title="{{ _('Interroga direttamente il database: risposte su qualsiasi periodo o dettaglio') }}">
+            <label class="ai-sql-toggle" title="{{ _('Query the database directly: answers on any period or detail') }}">
                 <input type="checkbox" id="ai-chat-sql-mode" onchange="window.toggleAiSqlMode(this.checked)">
-                <span>{{ _('Modalità libera (SQL)') }}</span>
+                <span>{{ _('Free mode (SQL)') }}</span>
             </label>
             <form id="ai-chat-form" onsubmit="window.inviaDomandaAiForm(event)" class="ai-chat-input-wrapper">
-                <textarea id="ai-chat-input" rows="1" placeholder="{{ _('Scrivi una domanda... (es: quanto ho speso in veicoli lo scorso mese?)') }}" onkeydown="window.gestisciInvioAiChat(event)"></textarea>
-                <button type="submit" id="ai-chat-send-btn" class="ai-send-btn" title="{{ _('Invia') }}">
+                <textarea id="ai-chat-input" rows="1" placeholder="{{ _('Ask a question... (e.g. how much did I spend on vehicles last month?)') }}" onkeydown="window.gestisciInvioAiChat(event)"></textarea>
+                <button type="submit" id="ai-chat-send-btn" class="ai-send-btn" title="{{ _('Send') }}">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13"></line>
                         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>

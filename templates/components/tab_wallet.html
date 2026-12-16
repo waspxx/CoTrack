@@ -9,7 +9,7 @@
         <button onclick="eliminaWallet()" style="background: #ffebee; border: 1px solid #ffcdd2; font-size: 1em; cursor: pointer; color: #c62828; padding: 5px 10px; border-radius: 6px;" title="{{ _('Delete Wallet') }}">🗑️ {{ _('Delete') }}</button>
         <div style="margin-left: auto;">
             <button type="button" onclick="window.apriModalAiChat('wallet')" class="btn-ask-ai" title="{{ _('Ask AI about your wallet') }}">
-                ✨ {{ _("Chiedi all'AI") }}
+                ✨ {{ _('Ask AI') }}
             </button>
         </div>
     </div>
@@ -129,7 +129,7 @@
                     <span>{{ _('Balance Trend') }}</span>
                     <div class="widget-header-actions" style="display:flex; align-items:center; gap:6px;">
                         <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.openWalletEventsListModal()" title="{{ _('Manage wallet events') }}" style="font-size:0.75em; padding:2px 7px; border-radius:4px; font-weight:600; cursor:pointer;">
-                            📌 {{ _('Eventi') }}
+                            📌 {{ _('Events') }}
                         </button>
                         <button type="button" class="btn btn-sm btn-primary" onclick="window.openWalletEventFormModal()" title="{{ _('Add wallet event') }}" style="font-size:0.75em; padding:2px 7px; border-radius:4px; font-weight:600; cursor:pointer;">
                             +
@@ -164,18 +164,18 @@
 
             <!-- Medie Ultimi 12 Mesi -->
             <div class="widget-box">
-                <div class="widget-header">{{ _('Medie Ultimi 12 Mesi') }}</div>
+                <div class="widget-header">{{ _('Last 12 Months Averages') }}</div>
                 <div style="display: flex; flex-direction: column; justify-content: space-around; flex: 1; margin-top: 5px; gap: 8px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f3f5; padding-bottom: 5px;">
-                        <span style="font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Media Entrate') }}</span>
+                        <span style="font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Average Income') }}</span>
                         <span id="wallet-avg-entrate" style="font-size: 1.1em; font-weight: bold; color: #28a745;">€0,00</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f3f5; padding-bottom: 5px;">
-                        <span style="font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Media Uscite') }}</span>
+                        <span style="font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Average Expenses') }}</span>
                         <span id="wallet-avg-uscite" style="font-size: 1.1em; font-weight: bold; color: #dc3545;">€0,00</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 5px;">
-                        <span style="font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Media Risparmio') }}</span>
+                        <span style="font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Average Savings') }}</span>
                         <span id="wallet-avg-risparmio" style="font-size: 1.1em; font-weight: bold; color: #0d6efd;">€0,00</span>
                     </div>
                 </div>
@@ -183,10 +183,10 @@
 
             <!-- Andamento Risparmio Percentuale -->
             <div class="widget-box">
-                <div class="widget-header">{{ _('Andamento Risparmio') }} %</div>
+                <div class="widget-header">{{ _('Savings Trend') }} %</div>
                 <div style="margin-bottom: 5px;">
                     <div style="font-size: 1.4em; font-weight: bold;" id="risparmio-pct-kpi">0%</div>
-                    <div style="color: #6c757d; font-size: 0.8em;">{{ _('Risparmio medio degli ultimi 12 mesi') }}</div>
+                    <div style="color: #6c757d; font-size: 0.8em;">{{ _('Average savings over the last 12 months') }}</div>
                 </div>
                 <div style="height: 110px; position: relative; width: 100%;"><canvas id="graficoRisparmioPercentuale"></canvas></div>
             </div>
@@ -500,36 +500,36 @@
         <div style="background:var(--bg-card, #ffffff); color:var(--text-primary, #212529); padding:24px; border-radius:12px; max-width:680px; width:92%; max-height:85vh; display:flex; flex-direction:column; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color, #dee2e6); padding-bottom:12px; margin-bottom:16px;">
                 <h3 style="margin:0; font-size:1.15em; display:flex; align-items:center; gap:8px;">
-                    📌 {{ _('Eventi Importanti del Wallet') }}
+                    📌 {{ _('Key Wallet Events') }}
                 </h3>
                 <div style="display:flex; align-items:center; gap:8px;">
                     <button type="button" onclick="window.openWalletEventFormModal()" class="btn btn-sm btn-primary" style="padding:4px 10px; font-size:0.85em; font-weight:600;">
-                        + {{ _('Nuovo Evento') }}
+                        + {{ _('New Event') }}
                     </button>
                     <button type="button" onclick="window.closeWalletEventModals()" style="background:none; border:none; font-size:1.3em; cursor:pointer; color:var(--text-muted, #6c757d); line-height:1;">×</button>
                 </div>
             </div>
             <p style="font-size:0.82em; color:var(--text-muted, #6c757d); margin:0 0 12px 0;">
-                {{ _('Gli eventi registrati appariranno come linee verticali con badge sul grafico dell\'andamento del saldo.') }}
+                {{ _('Registered events will appear as vertical lines with badges on the balance trend chart.') }}
             </p>
             <div style="overflow-y:auto; flex:1; max-height:450px;">
                 <table class="table" style="width:100%; border-collapse:collapse; font-size:0.88em;">
                     <thead>
                         <tr style="border-bottom:2px solid var(--border-color, #dee2e6); text-align:left;">
-                            <th style="padding:8px;">{{ _('Data / Mese') }}</th>
-                            <th style="padding:8px;">{{ _('Titolo Evento') }}</th>
-                            <th style="padding:8px;">{{ _('Conto') }}</th>
+                            <th style="padding:8px;">{{ _('Date / Month') }}</th>
+                            <th style="padding:8px;">{{ _('Event Title') }}</th>
+                            <th style="padding:8px;">{{ _('Account') }}</th>
                             <th style="padding:8px;">{{ _('Note') }}</th>
-                            <th style="padding:8px; text-align:right;">{{ _('Azioni') }}</th>
+                            <th style="padding:8px; text-align:right;">{{ _('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody id="wallet-events-table-body">
-                        <tr><td colspan="5" style="text-align:center; padding:20px; color:var(--text-muted, #6c757d);">{{ _('Nessun evento registrato.') }}</td></tr>
+                        <tr><td colspan="5" style="text-align:center; padding:20px; color:var(--text-muted, #6c757d);">{{ _('No events registered.') }}</td></tr>
                     </tbody>
                 </table>
             </div>
             <div style="text-align:right; padding-top:12px; border-top:1px solid var(--border-color, #dee2e6); margin-top:12px;">
-                <button type="button" onclick="window.closeWalletEventModals()" class="btn btn-secondary" style="padding:6px 16px;">{{ _('Chiudi') }}</button>
+                <button type="button" onclick="window.closeWalletEventModals()" class="btn btn-secondary" style="padding:6px 16px;">{{ _('Close') }}</button>
             </div>
         </div>
     </div>
@@ -539,31 +539,31 @@
         <div style="background:var(--bg-card, #ffffff); color:var(--text-primary, #212529); padding:24px; border-radius:12px; max-width:480px; width:90%; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color, #dee2e6); padding-bottom:12px; margin-bottom:16px;">
                 <h3 id="wallet-event-form-title" style="margin:0; font-size:1.15em;">
-                    {{ _('Nuovo Evento Wallet') }}
+                    {{ _('New Wallet Event') }}
                 </h3>
                 <button type="button" onclick="document.getElementById('modal-wallet-event-form').style.display='none'" style="background:none; border:none; font-size:1.3em; cursor:pointer; color:var(--text-muted, #6c757d); line-height:1;">×</button>
             </div>
             <form id="wallet-event-form" onsubmit="window.handleWalletEventSubmit(event)" style="display:flex; flex-direction:column; gap:12px;">
                 <input type="hidden" id="wallet-event-edit-id" value="">
                 <div class="form-group">
-                    <label for="wallet-event-date" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Data / Mese *') }}</label>
+                    <label for="wallet-event-date" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Date / Month *') }}</label>
                     <input type="date" id="wallet-event-date" required style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box;">
                 </div>
                 <div class="form-group">
-                    <label for="wallet-event-title" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Titolo Evento *') }}</label>
-                    <input type="text" id="wallet-event-title" placeholder="{{ _('es. Rogito casa, Acquisto auto, Rimborso tasse') }}" required style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box;">
+                    <label for="wallet-event-title" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Event Title *') }}</label>
+                    <input type="text" id="wallet-event-title" placeholder="{{ _('e.g. House deed, Car purchase, Tax refund') }}" required style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box;">
                 </div>
                 <div class="form-group">
-                    <label for="wallet-event-account" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Conto (Opzionale)') }}</label>
+                    <label for="wallet-event-account" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Account (Optional)') }}</label>
                     <select id="wallet-event-account" style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box;"></select>
                 </div>
                 <div class="form-group">
-                    <label for="wallet-event-notes" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Note (Opzionale)') }}</label>
-                    <textarea id="wallet-event-notes" rows="2" placeholder="{{ _('Dettagli opzionali sull\'evento...') }}" style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box; resize:vertical;"></textarea>
+                    <label for="wallet-event-notes" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Notes (Optional)') }}</label>
+                    <textarea id="wallet-event-notes" rows="2" placeholder="{{ _('Optional details about the event...') }}" style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box; resize:vertical;"></textarea>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
-                    <button type="button" onclick="document.getElementById('modal-wallet-event-form').style.display='none'" class="btn btn-secondary" style="padding:6px 16px;">{{ _('Annulla') }}</button>
-                    <button type="submit" class="btn btn-primary" style="padding:6px 16px;">{{ _('Salva') }}</button>
+                    <button type="button" onclick="document.getElementById('modal-wallet-event-form').style.display='none'" class="btn btn-secondary" style="padding:6px 16px;">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary" style="padding:6px 16px;">{{ _('Save') }}</button>
                 </div>
             </form>
         </div>

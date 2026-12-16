@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 15:49+0100\n"
+"POT-Creation-Date: 2026-12-16 12:35+0100\n"
 "PO-Revision-Date: 2026-04-27 15:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -21,53 +21,53 @@ msgstr ""
 msgid "Too many requests. Please try again later."
 msgstr "Troppe richieste. Riprova più tardi."
 
-#: app.py:3513
+#: app.py:3524
 msgid "Login successful"
 msgstr "Login effettuato"
 
-#: app.py:3514
+#: app.py:3525
 msgid "Invalid credentials"
 msgstr "Credenziali non valide"
 
-#: app.py:3552
+#: app.py:3563
 msgid "Username must be a valid email address"
 msgstr "Il nome utente deve essere un indirizzo email valido"
 
-#: app.py:3554 app.py:3628 app.py:4747 app.py:4815 app.py:5670 app.py:5761
+#: app.py:3565 app.py:3639 app.py:4758 app.py:4826 app.py:5670 app.py:5761
 msgid "Missing data"
 msgstr "Dati mancanti"
 
-#: app.py:3564 app.py:3567
+#: app.py:3575 app.py:3578
 msgid "Registration completed"
 msgstr "Registrazione completata"
 
-#: app.py:3574
+#: app.py:3585
 msgid "Logout successful"
 msgstr "Logout effettuato"
 
-#: app.py:3608
+#: app.py:3619
 msgid "Valid email required"
 msgstr "È richiesta un'email valida"
 
-#: app.py:3621
+#: app.py:3632
 msgid "If the email exists, a reset link has been sent."
 msgstr "Se l'email esiste, è stato inviato un link di ripristino."
 
-#: app.py:3633
+#: app.py:3644
 msgid "Invalid or expired token"
 msgstr "Credenziali non valide"
 
-#: app.py:3638
+#: app.py:3649
 msgid "Password updated successfully"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:3644 app.py:3659 app.py:3670 app.py:3693 app.py:3726 app.py:3825
-#: app.py:4260 app.py:4351 app.py:4362 app.py:4383 app.py:4415 app.py:4432
-#: app.py:4454 app.py:4472 app.py:4487 app.py:4505 app.py:4522 app.py:4553
-#: app.py:4590 app.py:4605 app.py:4623 app.py:4641 app.py:4656 app.py:4674
-#: app.py:4691 app.py:4735 app.py:4797 app.py:4807 app.py:4827 app.py:4860
-#: app.py:4872 app.py:4930 app.py:4972 app.py:5088 app.py:5165 app.py:5191
-#: app.py:5361 app.py:5656 app.py:5664 app.py:5717 app.py:5739 app.py:5802
+#: app.py:3655 app.py:3670 app.py:3681 app.py:3704 app.py:3737 app.py:3836
+#: app.py:4271 app.py:4362 app.py:4373 app.py:4394 app.py:4426 app.py:4443
+#: app.py:4465 app.py:4483 app.py:4498 app.py:4516 app.py:4533 app.py:4564
+#: app.py:4601 app.py:4616 app.py:4634 app.py:4652 app.py:4667 app.py:4685
+#: app.py:4702 app.py:4746 app.py:4808 app.py:4818 app.py:4838 app.py:4871
+#: app.py:4883 app.py:4941 app.py:4983 app.py:5099 app.py:5176 app.py:5202
+#: app.py:5372 app.py:5656 app.py:5664 app.py:5717 app.py:5739 app.py:5802
 #: app.py:5827 app.py:5837 app.py:5861 app.py:5890 app.py:6086 app.py:6219
 #: app.py:6239 app.py:6265 app.py:6308 app.py:6383 app.py:6427 app.py:6452
 #: app.py:6583 app.py:6612 app.py:6675 app.py:6728 app.py:6803 app.py:6902
@@ -82,29 +82,29 @@ msgstr "Tipo asset aggiornato con successo!"
 msgid "Not authenticated"
 msgstr "Non autenticato"
 
-#: app.py:3712
+#: app.py:3723
 msgid "Settings updated successfully"
 msgstr "Impostazioni aggiornate con successo"
 
-#: app.py:3737
+#: app.py:3748
 msgid "Invalid email address format"
 msgstr "Formato indirizzo email non valido"
 
-#: app.py:3744
+#: app.py:3755
 msgid "Email notification settings updated successfully"
 msgstr "Impostazioni notifiche email aggiornate con successo"
 
-#: app.py:3835
+#: app.py:3846
 msgid "Selected AI provider is not available or its API key is not configured."
 msgstr ""
 "Il provider AI selezionato non è disponibile o la relativa chiave API non"
 " è configurata."
 
-#: app.py:3850
+#: app.py:3861
 msgid "AI Provider updated successfully"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:4266
+#: app.py:4277
 msgid ""
 "Nessun provider AI configurato. Configura GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env per utilizzare l'assistente."
@@ -112,195 +112,195 @@ msgstr ""
 "Nessun provider AI configurato. Configura GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env per utilizzare l'assistente."
 
-#: app.py:4276
+#: app.py:4287
 msgid "La domanda non può essere vuota."
 msgstr "La domanda non può essere vuota."
 
-#: app.py:4294 app.py:4336
+#: app.py:4305 app.py:4347
 msgid "Errore durante l'interrogazione dell'assistente AI."
 msgstr "Errore durante l'interrogazione dell'assistente AI."
 
-#: app.py:4419 templates/components/tab_investimenti.html:7
+#: app.py:4430 templates/components/tab_investimenti.html:7
 msgid "New Portfolio"
 msgstr "Nuovo Portafoglio"
 
-#: app.py:4424
+#: app.py:4435
 msgid "Portfolio created"
 msgstr "Portafoglio creato"
 
-#: app.py:4436 app.py:4490 app.py:4608 app.py:4659 app.py:6697
+#: app.py:4447 app.py:4501 app.py:4619 app.py:4670 app.py:6697
 msgid "Name cannot be empty"
 msgstr "Il nome non può essere vuoto"
 
-#: app.py:4447 app.py:4460
+#: app.py:4458 app.py:4471
 msgid "Portfolio not found or unauthorized"
 msgstr "Portafoglio non trovato o non autorizzato"
 
-#: app.py:4450
+#: app.py:4461
 msgid "Portfolio renamed successfully"
 msgstr "Portafoglio rinominato con successo"
 
-#: app.py:4467
+#: app.py:4478
 msgid "Portfolio deleted successfully"
 msgstr "Portafoglio eliminato con successo"
 
-#: app.py:4475 templates/components/tab_wallet.html:7
+#: app.py:4486 templates/components/tab_wallet.html:7
 msgid "New Wallet"
 msgstr "Nuovo Wallet"
 
-#: app.py:4480
+#: app.py:4491
 msgid "Wallet created"
 msgstr "Wallet creato"
 
-#: app.py:4499 app.py:4510 app.py:4527 app.py:6277
+#: app.py:4510 app.py:4521 app.py:4538 app.py:6277
 msgid "Wallet not found or unauthorized"
 msgstr "Wallet non trovato o non autorizzato"
 
-#: app.py:4501
+#: app.py:4512
 msgid "Wallet renamed successfully"
 msgstr "Wallet rinominato con successo"
 
-#: app.py:4517
+#: app.py:4528
 msgid "Wallet deleted successfully"
 msgstr "Wallet eliminato con successo"
 
-#: app.py:4536 app.py:4576 app.py:6464 app.py:6740 app.py:6916 app.py:7037
+#: app.py:4547 app.py:4587 app.py:6464 app.py:6740 app.py:6916 app.py:7037
 #: app.py:9037 app.py:9078
 msgid "Missing required fields"
-msgstr ""
+msgstr "Campi obbligatori mancanti"
 
-#: app.py:4561 app.py:9063
+#: app.py:4572 app.py:9063
 msgid "Event not found"
 msgstr "Evento non trovato"
 
-#: app.py:4593 templates/components/tab_bollette.html:8
+#: app.py:4604 templates/components/tab_bollette.html:8
 msgid "New Bills Group"
 msgstr "Nuovo Gruppo Bollette"
 
-#: app.py:4598
+#: app.py:4609
 msgid "Bills group created"
 msgstr "Gruppo Bollette creato"
 
-#: app.py:4617 app.py:4628 app.py:6470 app.py:6542 app.py:6630 app.py:6665
+#: app.py:4628 app.py:4639 app.py:6470 app.py:6542 app.py:6630 app.py:6665
 #: app.py:6745 app.py:6778 app.py:6828 app.py:6867 app.py:6927 app.py:6952
 #: app.py:7069 app.py:7135
 msgid "Bills group not found or unauthorized"
 msgstr "Gruppo Bollette non trovato o non autorizzato"
 
-#: app.py:4619
+#: app.py:4630
 msgid "Bills group renamed successfully"
 msgstr "Gruppo Bollette rinominato con successo"
 
-#: app.py:4636
+#: app.py:4647
 msgid "Bills group deleted successfully"
 msgstr "Gruppo Bollette eliminato con successo"
 
-#: app.py:4644 templates/components/tab_veicoli.html:6
+#: app.py:4655 templates/components/tab_veicoli.html:6
 msgid "New Garage"
 msgstr "Nuovo Garage"
 
-#: app.py:4649
+#: app.py:4660
 msgid "Garage created"
 msgstr "Garage creato"
 
-#: app.py:4668 app.py:4679 app.py:7703 app.py:8008 app.py:8165 app.py:8335
+#: app.py:4679 app.py:4690 app.py:7703 app.py:8008 app.py:8165 app.py:8335
 #: app.py:8367
 msgid "Garage not found or unauthorized"
 msgstr "Garage non trovato o non autorizzato"
 
-#: app.py:4670
+#: app.py:4681
 msgid "Garage renamed successfully"
 msgstr "Garage rinominato con successo"
 
-#: app.py:4687
+#: app.py:4698
 msgid "Garage deleted successfully"
 msgstr "Garage eliminato con successo"
 
-#: app.py:4725
+#: app.py:4736
 msgid "Transaction saved successfully!"
 msgstr "Transazione salvata con successo!"
 
-#: app.py:4741
+#: app.py:4752
 msgid "Transaction deleted!"
 msgstr "Transazione eliminata!"
 
-#: app.py:4752
+#: app.py:4763
 msgid "Instrument (ISIN) is required"
 msgstr "Lo strumento (ISIN) è obbligatorio"
 
-#: app.py:4768
+#: app.py:4779
 msgid "Invalid numeric values"
 msgstr "Valori numerici non validi"
 
-#: app.py:4784 app.py:5751
+#: app.py:4795 app.py:5751
 msgid "Transaction not found or unauthorized"
 msgstr "Transazione non trovata o non autorizzata"
 
-#: app.py:4793
+#: app.py:4804
 msgid "Transaction updated successfully!"
 msgstr "Transazione aggiornata con successo!"
 
-#: app.py:4803
+#: app.py:4814
 msgid "All transactions deleted!"
 msgstr "Tutte le transazioni eliminate!"
 
-#: app.py:4822
+#: app.py:4833
 msgid "Asset type updated successfully!"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:4863
+#: app.py:4874
 msgid "Database not found"
 msgstr "Database non trovato"
 
-#: app.py:4876 app.py:4933 app.py:4976 app.py:5092 app.py:5168 app.py:5892
+#: app.py:4887 app.py:4944 app.py:4987 app.py:5103 app.py:5179 app.py:5892
 #: app.py:6090 app.py:7127 app.py:8657 app.py:10051 app.py:10076 app.py:10169
 msgid "No file uploaded"
 msgstr "Nessun file caricato"
 
-#: app.py:4882 app.py:4937 app.py:5098 app.py:5172 app.py:5895 app.py:7129
+#: app.py:4893 app.py:4948 app.py:5109 app.py:5183 app.py:5895 app.py:7129
 msgid "No file selected"
 msgstr "Nessun file selezionato"
 
-#: app.py:4921
+#: app.py:4932
 #, python-format
 msgid "CSV format error: %(err)s"
 msgstr "Errore formato CSV: %(err)s"
 
-#: app.py:4924
+#: app.py:4935
 msgid "Import completed successfully!"
 msgstr "Importazione completata con successo!"
 
-#: app.py:4926 app.py:4967 app.py:6082
+#: app.py:4937 app.py:4978 app.py:6082
 msgid "Invalid file format. Expected CSV."
 msgstr "Formato file non valido. Atteso CSV."
 
-#: app.py:4949 app.py:4993 app.py:5903 app.py:6107 app.py:7145 app.py:8680
+#: app.py:4960 app.py:5004 app.py:5903 app.py:6107 app.py:7145 app.py:8680
 #: app.py:10093 app.py:10186
 msgid "The uploaded file is empty."
 msgstr "Il file caricato è vuoto."
 
-#: app.py:4961 app.py:10199
+#: app.py:4972 app.py:10199
 msgid "CSV format error."
 msgstr "Errore formato CSV: %(err)s"
 
-#: app.py:4981 app.py:6095 app.py:8663 app.py:10081 app.py:10174
+#: app.py:4992 app.py:6095 app.py:8663 app.py:10081 app.py:10174
 msgid "Missing column mapping"
 msgstr "Mappatura colonne mancante"
 
-#: app.py:4986 app.py:6100 app.py:8669 app.py:10086 app.py:10179
+#: app.py:4997 app.py:6100 app.py:8669 app.py:10086 app.py:10179
 msgid "Invalid mapping format"
 msgstr "Formato di mappatura non valido"
 
-#: app.py:5081
+#: app.py:5092
 #, python-format
 msgid "Import error: %(err)s"
 msgstr "Errore formato CSV: %(err)s"
 
-#: app.py:5083
+#: app.py:5094
 msgid "Custom import completed successfully!"
 msgstr "Importazione completata con successo!"
 
-#: app.py:5102
+#: app.py:5113
 msgid ""
 "PyPDF2 library not installed. Add it to the server with 'pip install "
 "PyPDF2'."
@@ -308,37 +308,37 @@ msgstr ""
 "Libreria PyPDF2 non installata. Aggiungila al server con 'pip install "
 "PyPDF2'."
 
-#: app.py:5121
+#: app.py:5132
 msgid "ISIN code not found in PDF"
 msgstr "Codice ISIN non trovato nel PDF"
 
-#: app.py:5140
+#: app.py:5151
 msgid "Execution data (quantity, price, total) not found in PDF"
 msgstr "Dati di esecuzione (quantità, prezzo, totale) non trovati nel PDF"
 
-#: app.py:5154
+#: app.py:5165
 #, python-format
 msgid "Transaction for %(name)s imported successfully!"
 msgstr "Transazione per %(name)s importata con successo!"
 
-#: app.py:5156
+#: app.py:5167
 msgid "This transaction has already been imported into the portfolio."
 msgstr "Questa transazione risulta già importata nel portafoglio."
 
-#: app.py:5159 app.py:5185
+#: app.py:5170 app.py:5196
 #, python-format
 msgid "Error reading PDF: %(err)s"
 msgstr "Errore durante la lettura del PDF: %(err)s"
 
-#: app.py:5161 app.py:5187
+#: app.py:5172 app.py:5198
 msgid "Invalid file format. Expected PDF."
 msgstr "Formato file non valido. Atteso PDF."
 
-#: app.py:5176
+#: app.py:5187
 msgid "PyPDF2 library not installed."
-msgstr ""
+msgstr "Libreria PyPDF2 non installata."
 
-#: app.py:5195
+#: app.py:5206
 msgid ""
 "Nessun provider AI configurato. Imposta GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env."
@@ -346,7 +346,7 @@ msgstr ""
 "Nessun provider AI configurato. Imposta GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env."
 
-#: app.py:5254
+#: app.py:5265
 msgid "Errore durante l'analisi"
 msgstr "Errore durante l'analisi"
 
@@ -601,7 +601,7 @@ msgstr "Azioni"
 
 #: app.py:10519 app.py:10520 app.py:10521
 #: templates/components/tab_veicoli.html:273
-#: templates/components/tab_veicoli.html:585
+#: templates/components/tab_veicoli.html:582
 #: templates/components/tab_wallet.html:285
 #: templates/components/tab_wallet.html:410
 msgid "Income"
@@ -671,10 +671,10 @@ msgid "Gap"
 msgstr "Gas"
 
 #: app.py:10531 app.py:10532 app.py:10533
-#: templates/components/tab_stipendi.html:263
-#: templates/components/tab_stipendi.html:398
-#: templates/components/tab_stipendi.html:589
-#: templates/components/tab_stipendi.html:668
+#: templates/components/tab_stipendi.html:262
+#: templates/components/tab_stipendi.html:396
+#: templates/components/tab_stipendi.html:587
+#: templates/components/tab_stipendi.html:666
 msgid "Net"
 msgstr "Netto"
 
@@ -721,7 +721,7 @@ msgid "Section"
 msgstr "Sezione"
 
 #: app.py:10900 templates/components/tab_partitaiva.html:575
-#: templates/components/tab_stipendi.html:526
+#: templates/components/tab_stipendi.html:524
 msgid "Item"
 msgstr "Voce"
 
@@ -771,7 +771,7 @@ msgstr "Liquidità"
 
 #: templates/index.html:53
 msgid "Undefined"
-msgstr ""
+msgstr "Non definito"
 
 #: templates/index.html:54
 msgid "Delete transaction"
@@ -779,7 +779,7 @@ msgstr "Aggiungi Transazione"
 
 #: templates/index.html:55
 msgid "Live update..."
-msgstr ""
+msgstr "Aggiornamento in tempo reale..."
 
 #: templates/index.html:56
 msgid "TOTAL"
@@ -795,11 +795,11 @@ msgstr "Rinomina Portafoglio"
 
 #: templates/index.html:59
 msgid "Error during import."
-msgstr ""
+msgstr "Errore durante l'importazione."
 
 #: templates/index.html:60
 msgid "Network error during Wallet import."
-msgstr ""
+msgstr "Errore di rete durante l'importazione del Wallet."
 
 #: templates/index.html:61
 msgid ""
@@ -808,6 +808,10 @@ msgid ""
 "\n"
 "Do you really want to continue and delete everything?"
 msgstr ""
+"ATTENZIONE! Sei sicuro di voler eliminare TUTTE le transazioni Wallet "
+"importate?\n"
+"\n"
+"Vuoi davvero continuare ed eliminare tutto?"
 
 #: templates/index.html:62
 msgid "All Wallet transactions have been deleted."
@@ -815,28 +819,28 @@ msgstr "Tutte le transazioni Wallet eliminate!"
 
 #: templates/index.html:63
 msgid "Error during deletion."
-msgstr ""
+msgstr "Errore durante l'eliminazione."
 
 #: templates/index.html:64
 msgid "Network error."
-msgstr ""
+msgstr "Errore di rete."
 
 #: templates/components/tab_bollette.html:59
-#: templates/components/tab_bollette.html:303
-#: templates/components/tab_bollette.html:366
-#: templates/components/tab_bollette.html:587 templates/index.html:65
+#: templates/components/tab_bollette.html:297
+#: templates/components/tab_bollette.html:360
+#: templates/components/tab_bollette.html:581 templates/index.html:65
 msgid "Water"
 msgstr "Acqua"
 
-#: templates/components/tab_bollette.html:579 templates/index.html:66
+#: templates/components/tab_bollette.html:573 templates/index.html:66
 msgid "Electricity"
 msgstr "Luce"
 
 #: templates/components/tab_bollette.html:69
-#: templates/components/tab_bollette.html:305
-#: templates/components/tab_bollette.html:396
-#: templates/components/tab_bollette.html:583
-#: templates/components/tab_settings.html:371 templates/index.html:67
+#: templates/components/tab_bollette.html:299
+#: templates/components/tab_bollette.html:390
+#: templates/components/tab_bollette.html:577
+#: templates/components/tab_settings.html:369 templates/index.html:67
 msgid "Gas"
 msgstr "Gas"
 
@@ -848,7 +852,7 @@ msgstr "Nessun dato del portafoglio disponibile."
 msgid "No bills inserted."
 msgstr "Nessuna bolletta ancora inserita."
 
-#: templates/components/tab_fondopensione.html:310 templates/index.html:70
+#: templates/components/tab_fondopensione.html:308 templates/index.html:70
 msgid "No contributions."
 msgstr "Nessun contributo."
 
@@ -864,7 +868,7 @@ msgstr "-- Nessun Prestito --"
 msgid "No Loans"
 msgstr "Nessun Prestito"
 
-#: templates/index.html:74
+#: templates/components/tab_bollette.html:282 templates/index.html:74
 msgid "No payments registered."
 msgstr "Nessun pagamento registrato."
 
@@ -889,19 +893,21 @@ msgid "No payslips."
 msgstr "Nessuna busta paga."
 
 #: templates/index.html:80
-msgid "Tutto il gruppo"
-msgstr "Tutto il periodo"
+msgid "Entire group"
+msgstr "Tutto il gruppo"
 
 #: templates/index.html:81
 msgid "No people. Add a payslip to create a person."
 msgstr "Nessuna persona. Aggiungi una busta paga per creare una persona."
 
-#: templates/components/tab_stipendi.html:449 templates/index.html:82
+#: templates/components/tab_stipendi.html:447
+#: templates/components/tab_wallet.html:527 templates/index.html:82
 msgid "No events registered."
 msgstr "Nessun evento registrato."
 
-#: templates/components/tab_stipendi.html:435
-#: templates/components/tab_stipendi.html:484 templates/index.html:83
+#: templates/components/tab_stipendi.html:433
+#: templates/components/tab_stipendi.html:482
+#: templates/components/tab_wallet.html:507 templates/index.html:83
 msgid "New Event"
 msgstr "Nuovo Evento"
 
@@ -970,7 +976,7 @@ msgid "No data available."
 msgstr "Nessun dato disponibile."
 
 #: templates/index.html:100
-msgid "Media ultimi 12 mesi"
+msgid "12-month average"
 msgstr "Media ultimi 12 mesi"
 
 #: templates/index.html:101
@@ -1005,23 +1011,28 @@ msgstr "Fisso"
 msgid "Variable"
 msgstr "Variabile"
 
-#: templates/components/tab_fondopensione.html:305 templates/index.html:109
-msgid "Spese"
+#: templates/components/tab_fondopensione.html:303
+#: templates/components/tab_partitaiva.html:60
+#: templates/components/tab_partitaiva.html:289
+#: templates/components/tab_veicoli.html:80
+#: templates/components/tab_veicoli.html:293
+#: templates/components/tab_wallet.html:160 templates/index.html:109
+msgid "Expenses"
 msgstr "Spese"
 
 #: templates/components/tab_bollette.html:79
 #: templates/components/tab_bollette.html:107 templates/index.html:110
 msgid "Solar Production"
-msgstr ""
+msgstr "Produzione Fotovoltaica"
 
 #: templates/index.html:111
 msgid "Grid Feed-in"
-msgstr ""
+msgstr "Immissione in Rete"
 
 #: templates/components/tab_bollette.html:132
 #: templates/components/tab_bollette.html:136 templates/index.html:112
 msgid "Grid Withdrawal"
-msgstr ""
+msgstr "Prelievo da Rete"
 
 #: templates/index.html:113
 msgid "Self-Consumption"
@@ -1029,34 +1040,38 @@ msgstr "Consumo"
 
 #: templates/components/tab_bollette.html:123 templates/index.html:114
 msgid "Total Home Consumption"
-msgstr "Consumo"
+msgstr "Consumo Totale Casa"
 
 #: templates/components/tab_bollette.html:131 templates/index.html:115
 msgid "Solar Autonomy"
-msgstr ""
+msgstr "Autonomia Solare"
 
 #: templates/index.html:116
 msgid "solar coverage"
-msgstr ""
+msgstr "copertura solare"
 
 #: templates/components/tab_bollette.html:154
-#: templates/components/tab_bollette.html:308 templates/index.html:117
+#: templates/components/tab_bollette.html:302 templates/index.html:117
 msgid "Appliances"
-msgstr "SALDO"
+msgstr "Elettrodomestici"
 
-#: templates/components/tab_bollette.html:206 templates/index.html:118
+#: templates/components/tab_bollette.html:203 templates/index.html:118
 msgid "No appliances added yet."
-msgstr "Nessuna bolletta ancora inserita."
+msgstr "Nessun elettrodomestico aggiunto."
 
 #: templates/index.html:119
 msgid ""
 "Are you sure you want to delete this appliance and all its recorded "
 "consumptions?"
 msgstr ""
+"Sei sicuro di voler eliminare questo elettrodomestico e tutti i relativi "
+"consumi registrati?"
 
 #: templates/index.html:120
 msgid "Are you sure you want to delete this bill and its associated energy data?"
 msgstr ""
+"Sei sicuro di voler eliminare questa bolletta e i relativi dati "
+"energetici?"
 
 #: templates/index.html:121
 msgid "No AI providers configured in .env"
@@ -1071,8 +1086,8 @@ msgid "Map Pension Fund CSV Columns"
 msgstr "Mappa Colonne CSV Fondo Pensione"
 
 #: templates/components/tab_investimenti.html:467
-#: templates/components/tab_prestiti.html:718
-#: templates/components/tab_stipendi.html:561
+#: templates/components/tab_prestiti.html:717
+#: templates/components/tab_stipendi.html:559
 #: templates/components/tab_wallet.html:436 templates/index.html:129
 msgid ""
 "Select the corresponding column from your CSV file for each required "
@@ -1081,15 +1096,15 @@ msgstr ""
 "Seleziona la colonna corrispondente dal tuo file CSV per ciascun campo "
 "richiesto."
 
-#: templates/components/tab_bollette.html:457
-#: templates/components/tab_bollette.html:510
-#: templates/components/tab_bollette.html:554
-#: templates/components/tab_bollette.html:643
-#: templates/components/tab_bollette.html:689
-#: templates/components/tab_fondopensione.html:258
-#: templates/components/tab_fondopensione.html:380
-#: templates/components/tab_fondopensione.html:415
-#: templates/components/tab_fondopensione.html:495
+#: templates/components/tab_bollette.html:451
+#: templates/components/tab_bollette.html:504
+#: templates/components/tab_bollette.html:548
+#: templates/components/tab_bollette.html:637
+#: templates/components/tab_bollette.html:683
+#: templates/components/tab_fondopensione.html:256
+#: templates/components/tab_fondopensione.html:378
+#: templates/components/tab_fondopensione.html:413
+#: templates/components/tab_fondopensione.html:493
 #: templates/components/tab_investimenti.html:472
 #: templates/components/tab_investimenti.html:554
 #: templates/components/tab_investimenti.html:626
@@ -1100,36 +1115,73 @@ msgstr ""
 #: templates/components/tab_partitaiva.html:621
 #: templates/components/tab_partitaiva.html:650
 #: templates/components/tab_prestiti.html:396
-#: templates/components/tab_prestiti.html:600
-#: templates/components/tab_prestiti.html:634
-#: templates/components/tab_prestiti.html:708
-#: templates/components/tab_prestiti.html:723
-#: templates/components/tab_settings.html:422
-#: templates/components/tab_stipendi.html:359
-#: templates/components/tab_stipendi.html:473
-#: templates/components/tab_stipendi.html:506
-#: templates/components/tab_stipendi.html:566
-#: templates/components/tab_stipendi.html:601
-#: templates/components/tab_stipendi.html:680
-#: templates/components/tab_veicoli.html:873
-#: templates/components/tab_veicoli.html:1017
+#: templates/components/tab_prestiti.html:599
+#: templates/components/tab_prestiti.html:633
+#: templates/components/tab_prestiti.html:707
+#: templates/components/tab_prestiti.html:722
+#: templates/components/tab_settings.html:420
+#: templates/components/tab_stipendi.html:357
+#: templates/components/tab_stipendi.html:471
+#: templates/components/tab_stipendi.html:504
+#: templates/components/tab_stipendi.html:564
+#: templates/components/tab_stipendi.html:599
+#: templates/components/tab_stipendi.html:678
+#: templates/components/tab_veicoli.html:870
+#: templates/components/tab_veicoli.html:1014
 #: templates/components/tab_wallet.html:426
 #: templates/components/tab_wallet.html:441
 #: templates/components/tab_wallet.html:464
-#: templates/components/tab_wallet.html:492 templates/index.html:134
+#: templates/components/tab_wallet.html:492
+#: templates/components/tab_wallet.html:565 templates/index.html:134
 msgid "Cancel"
 msgstr "Annulla"
 
-#: templates/components/tab_fondopensione.html:496
+#: templates/components/tab_fondopensione.html:494
 #: templates/components/tab_investimenti.html:473
 #: templates/components/tab_investimenti.html:555
-#: templates/components/tab_prestiti.html:709
-#: templates/components/tab_prestiti.html:724
-#: templates/components/tab_stipendi.html:567
-#: templates/components/tab_stipendi.html:681
+#: templates/components/tab_prestiti.html:708
+#: templates/components/tab_prestiti.html:723
+#: templates/components/tab_stipendi.html:565
+#: templates/components/tab_stipendi.html:679
 #: templates/components/tab_wallet.html:442 templates/index.html:135
 msgid "Confirm and Import"
 msgstr "Conferma e Importa"
+
+#: templates/components/auth.html:5
+msgid "Login"
+msgstr "Accedi"
+
+#: templates/components/auth.html:6 templates/components/auth.html:18
+msgid "Email"
+msgstr "Email"
+
+#: templates/components/auth.html:8 templates/components/auth.html:20
+msgid "Password"
+msgstr "Password"
+
+#: templates/components/auth.html:11
+msgid "Sign in"
+msgstr "Accedi"
+
+#: templates/components/auth.html:12
+msgid "Don't have an account? Register"
+msgstr "Non hai un account? Registrati"
+
+#: templates/components/auth.html:17
+msgid "Registration"
+msgstr "Registrazione"
+
+#: templates/components/auth.html:24
+msgid "Confirm Password"
+msgstr "Conferma password"
+
+#: templates/components/auth.html:27
+msgid "Register"
+msgstr "Registrati"
+
+#: templates/components/auth.html:28
+msgid "Already have an account? Sign in"
+msgstr "Hai già un account? Accedi"
 
 #: templates/components/header.html:19
 msgid "Make a donation to support the project"
@@ -1137,11 +1189,15 @@ msgstr "Fai una donazione per supportare il progetto"
 
 #: templates/components/header.html:19
 msgid "Support"
-msgstr "Supporta"
+msgstr "Sostieni"
 
 #: templates/components/header.html:29
 msgid "Logout"
 msgstr "Esci"
+
+#: templates/components/header.html:31
+msgid "Reload all data"
+msgstr "Ricarica tutti i dati"
 
 #: templates/components/modal_ask_ai.html:8
 #: templates/components/tab_bollette.html:35
@@ -1152,110 +1208,114 @@ msgstr "Esci"
 #: templates/components/tab_stipendi.html:12
 #: templates/components/tab_veicoli.html:11
 #: templates/components/tab_wallet.html:12
-msgid "Chiedi all'AI"
+msgid "Ask AI"
 msgstr "Chiedi all'AI"
 
 #: templates/components/modal_ask_ai.html:10
-msgid "Contesto:"
-msgstr "Carico"
+msgid "Context:"
+msgstr "Contesto:"
 
 #: templates/components/modal_ask_ai.html:12
-#: templates/components/tab_settings.html:36
-#: templates/components/tab_settings.html:73
+#: templates/components/tab_settings.html:35
+#: templates/components/tab_settings.html:72
 #: templates/components/tab_veicoli.html:22 templates/components/tabs.html:6
 msgid "Vehicles"
 msgstr "Veicoli"
 
 #: templates/components/modal_ask_ai.html:13
+#: templates/components/tab_settings.html:27
+#: templates/components/tab_settings.html:70 templates/components/tabs.html:4
 msgid "Wallet"
-msgstr "Wallet:"
+msgstr "Wallet"
 
 #: templates/components/modal_ask_ai.html:14
-#: templates/components/tab_settings.html:32
-#: templates/components/tab_settings.html:72 templates/components/tabs.html:5
+#: templates/components/tab_settings.html:31
+#: templates/components/tab_settings.html:71 templates/components/tabs.html:5
 msgid "Bills"
 msgstr "Bollette"
 
 #: templates/components/modal_ask_ai.html:15
-#: templates/components/tab_settings.html:24
-#: templates/components/tab_settings.html:70 templates/components/tabs.html:3
+#: templates/components/tab_settings.html:23
+#: templates/components/tab_settings.html:69 templates/components/tabs.html:3
 msgid "Investments"
 msgstr "Investimenti"
 
 #: templates/components/modal_ask_ai.html:16
 #: templates/components/tab_prestiti.html:26
-#: templates/components/tab_settings.html:40
-#: templates/components/tab_settings.html:74 templates/components/tabs.html:7
+#: templates/components/tab_settings.html:39
+#: templates/components/tab_settings.html:73 templates/components/tabs.html:7
 msgid "Loans"
 msgstr "Prestiti"
 
 #: templates/components/modal_ask_ai.html:17
-#: templates/components/tab_settings.html:44
-#: templates/components/tab_settings.html:75
+#: templates/components/tab_settings.html:43
+#: templates/components/tab_settings.html:74
 #: templates/components/tab_stipendi.html:27 templates/components/tabs.html:8
 msgid "Salaries"
 msgstr "Stipendi"
 
 #: templates/components/modal_ask_ai.html:18
 #: templates/components/tab_fondopensione.html:26
-#: templates/components/tab_settings.html:48
-#: templates/components/tab_settings.html:76 templates/components/tabs.html:9
+#: templates/components/tab_settings.html:47
+#: templates/components/tab_settings.html:75 templates/components/tabs.html:9
 msgid "Pension Fund"
 msgstr "Fondo Pensione"
 
 #: templates/components/modal_ask_ai.html:19
 #: templates/components/tab_partitaiva.html:26
-#: templates/components/tab_settings.html:52
-#: templates/components/tab_settings.html:77 templates/components/tabs.html:10
+#: templates/components/tab_settings.html:51
+#: templates/components/tab_settings.html:76 templates/components/tabs.html:10
 msgid "VAT & Activities"
 msgstr "Partita IVA e Attività"
 
 #: templates/components/modal_ask_ai.html:20
-msgid "Tutti i dati (Generale)"
+msgid "All data (General)"
 msgstr "Tutti i dati (Generale)"
 
 #: templates/components/modal_ask_ai.html:26
-msgid "Azzera conversazione"
-msgstr "Consumo"
+msgid "Clear conversation"
+msgstr "Azzera conversazione"
 
 #: templates/components/modal_ask_ai.html:27
-#: templates/components/tab_veicoli.html:1055
+#: templates/components/tab_investimenti.html:458
+#: templates/components/tab_stipendi.html:550
+#: templates/components/tab_veicoli.html:1052
 #: templates/components/tab_wallet.html:532
-msgid "Chiudi"
+msgid "Close"
 msgstr "Chiudi"
 
 #: templates/components/modal_ask_ai.html:39
-msgid "Ciao! Sono il tuo assistente finanziario CoTrack."
+msgid "Hi! I am your CoTrack financial assistant."
 msgstr "Ciao! Sono il tuo assistente finanziario CoTrack."
 
 #: templates/components/modal_ask_ai.html:40
 msgid ""
-"Fammi una domanda sui tuoi dati nel contesto selezionato, oppure clicca "
-"su uno dei suggerimenti in alto."
+"Ask me a question about your data in the selected context, or click one "
+"of the suggestions above."
 msgstr ""
 "Fammi una domanda sui tuoi dati nel contesto selezionato, oppure clicca "
 "su uno dei suggerimenti in alto."
 
 #: templates/components/modal_ask_ai.html:50
-msgid "L'assistente sta analizzando i dati..."
+msgid "The assistant is analyzing your data..."
 msgstr "L'assistente sta analizzando i dati..."
 
 #: templates/components/modal_ask_ai.html:55
-msgid ""
+msgid "Query the database directly: answers on any period or detail"
+msgstr ""
 "Interroga direttamente il database: risposte su qualsiasi periodo o "
 "dettaglio"
-msgstr ""
 
 #: templates/components/modal_ask_ai.html:57
-msgid "Modalità libera (SQL)"
-msgstr ""
+msgid "Free mode (SQL)"
+msgstr "Modalità libera (SQL)"
 
 #: templates/components/modal_ask_ai.html:60
-msgid "Scrivi una domanda... (es: quanto ho speso in veicoli lo scorso mese?)"
-msgstr "Scrivi una domanda... (es: quanto ho speso in veicoli lo scorso mese?)"
+msgid "Ask a question... (e.g. how much did I spend on vehicles last month?)"
+msgstr "Scrivi una domanda... (es: quanto ho speso per i veicoli il mese scorso?)"
 
 #: templates/components/modal_ask_ai.html:61
-msgid "Invia"
+msgid "Send"
 msgstr "Invia"
 
 #: templates/components/tab_bollette.html:6
@@ -1295,10 +1355,12 @@ msgstr "Elimina"
 
 #: templates/components/tab_bollette.html:16
 #: templates/components/tab_fondopensione.html:42
+#: templates/components/tab_investimenti.html:161
+#: templates/components/tab_investimenti.html:209
 #: templates/components/tab_prestiti.html:47
 #: templates/components/tab_stipendi.html:51
 #: templates/components/tab_veicoli.html:38
-msgid "Periodo"
+msgid "Period"
 msgstr "Periodo"
 
 #: templates/components/tab_bollette.html:19
@@ -1306,7 +1368,7 @@ msgstr "Periodo"
 #: templates/components/tab_prestiti.html:50
 #: templates/components/tab_stipendi.html:54
 #: templates/components/tab_veicoli.html:41
-msgid "Mese corrente"
+msgid "Current month"
 msgstr "Mese corrente"
 
 #: templates/components/tab_bollette.html:20
@@ -1314,7 +1376,7 @@ msgstr "Mese corrente"
 #: templates/components/tab_prestiti.html:51
 #: templates/components/tab_stipendi.html:55
 #: templates/components/tab_veicoli.html:42
-msgid "Mese precedente"
+msgid "Previous month"
 msgstr "Mese precedente"
 
 #: templates/components/tab_bollette.html:21
@@ -1322,7 +1384,7 @@ msgstr "Mese precedente"
 #: templates/components/tab_prestiti.html:52
 #: templates/components/tab_stipendi.html:56
 #: templates/components/tab_veicoli.html:43
-msgid "Ultimo mese"
+msgid "Last month"
 msgstr "Ultimo mese"
 
 #: templates/components/tab_bollette.html:22
@@ -1330,7 +1392,7 @@ msgstr "Ultimo mese"
 #: templates/components/tab_prestiti.html:53
 #: templates/components/tab_stipendi.html:57
 #: templates/components/tab_veicoli.html:44
-msgid "Ultimi 3 mesi"
+msgid "Last 3 months"
 msgstr "Ultimi 3 mesi"
 
 #: templates/components/tab_bollette.html:23
@@ -1338,7 +1400,7 @@ msgstr "Ultimi 3 mesi"
 #: templates/components/tab_prestiti.html:54
 #: templates/components/tab_stipendi.html:58
 #: templates/components/tab_veicoli.html:45
-msgid "Ultimi 6 mesi"
+msgid "Last 6 months"
 msgstr "Ultimi 6 mesi"
 
 #: templates/components/tab_bollette.html:24
@@ -1346,7 +1408,7 @@ msgstr "Ultimi 6 mesi"
 #: templates/components/tab_prestiti.html:55
 #: templates/components/tab_stipendi.html:59
 #: templates/components/tab_veicoli.html:46
-msgid "Ultimo anno"
+msgid "Last year"
 msgstr "Ultimo anno"
 
 #: templates/components/tab_bollette.html:25
@@ -1354,15 +1416,16 @@ msgstr "Ultimo anno"
 #: templates/components/tab_prestiti.html:56
 #: templates/components/tab_stipendi.html:60
 #: templates/components/tab_veicoli.html:47
-msgid "Tutto il periodo"
+msgid "All time"
 msgstr "Tutto il periodo"
 
 #: templates/components/tab_bollette.html:26
 #: templates/components/tab_fondopensione.html:52
 #: templates/components/tab_prestiti.html:57
+#: templates/components/tab_prestiti.html:229
 #: templates/components/tab_stipendi.html:61
 #: templates/components/tab_veicoli.html:48
-msgid "Personalizza"
+msgid "Custom"
 msgstr "Personalizza"
 
 #: templates/components/tab_bollette.html:29
@@ -1370,7 +1433,7 @@ msgstr "Personalizza"
 #: templates/components/tab_prestiti.html:62
 #: templates/components/tab_stipendi.html:66
 #: templates/components/tab_veicoli.html:53
-msgid "Dal"
+msgid "From"
 msgstr "Dal"
 
 #: templates/components/tab_bollette.html:31
@@ -1378,8 +1441,8 @@ msgstr "Dal"
 #: templates/components/tab_prestiti.html:66
 #: templates/components/tab_stipendi.html:70
 #: templates/components/tab_veicoli.html:57
-msgid "Al"
-msgstr "Vendita"
+msgid "To"
+msgstr "Al"
 
 #: templates/components/tab_bollette.html:34
 msgid "Ask AI about your bills and energy"
@@ -1395,64 +1458,64 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: templates/components/tab_bollette.html:48
-#: templates/components/tab_bollette.html:468
+#: templates/components/tab_bollette.html:462
 msgid "Add Appliance"
-msgstr "Aggiungi Bolletta"
+msgstr "Aggiungi Elettrodomestico"
 
 #: templates/components/tab_bollette.html:51
 msgid "Add Bill / Energy Data"
-msgstr ""
+msgstr "Aggiungi Bolletta / Dati Energia"
 
 #: templates/components/tab_bollette.html:64
-#: templates/components/tab_bollette.html:304
+#: templates/components/tab_bollette.html:298
 msgid "Electricity (Grid)"
-msgstr "Luce"
+msgstr "Luce (Rete)"
 
 #: templates/components/tab_bollette.html:74
-#: templates/components/tab_bollette.html:306
-#: templates/components/tab_bollette.html:411
-#: templates/components/tab_bollette.html:591
+#: templates/components/tab_bollette.html:300
+#: templates/components/tab_bollette.html:405
+#: templates/components/tab_bollette.html:585
 msgid "Waste / TARI"
 msgstr "Spazzatura / TARI"
 
 #: templates/components/tab_bollette.html:76
 msgid "Cost only"
-msgstr "Carico"
+msgstr "Solo costo"
 
 #: templates/components/tab_bollette.html:84
 msgid "Self-Consumption & Coverage"
-msgstr "Unità Consumo Acqua"
+msgstr "Autoconsumo e Copertura"
 
 #: templates/components/tab_bollette.html:96
 msgid "Home Energy & Photovoltaic Balance"
-msgstr ""
+msgstr "Bilancio Energetico e Fotovoltaico"
 
 #: templates/components/tab_bollette.html:97
 msgid "Latest recorded month"
-msgstr "Ultimo del mese"
+msgstr "Ultimo mese registrato"
 
 #: templates/components/tab_bollette.html:111
-#: templates/components/tab_bollette.html:432
+#: templates/components/tab_bollette.html:426
 msgid "Grid Feed-in (Immissione)"
-msgstr ""
+msgstr "Immissione in Rete"
 
 #: templates/components/tab_bollette.html:115
 msgid "Self-Consumption (Autoconsumo)"
-msgstr "Unità Consumo Acqua"
+msgstr "Autoconsumo"
 
 #: templates/components/tab_bollette.html:119
-#: templates/components/tab_bollette.html:388
+#: templates/components/tab_bollette.html:382
 msgid "Grid Withdrawal (Prelievo)"
-msgstr ""
+msgstr "Prelievo da Rete"
 
 #: templates/components/tab_bollette.html:131
 msgid "Home Electricity Sources:"
-msgstr "Luce"
+msgstr "Fonti elettriche domestiche:"
 
 #: templates/components/tab_bollette.html:132
 #: templates/components/tab_bollette.html:135
 msgid "Self-consumed Solar"
-msgstr ""
+msgstr "Solare Autoconsumato"
 
 #: templates/components/tab_bollette.html:145
 msgid "Consumption, Costs & Energy History"
@@ -1471,173 +1534,164 @@ msgid "Consumptions"
 msgstr "Consumi"
 
 #: templates/components/tab_bollette.html:153
-#: templates/components/tab_bollette.html:307
+#: templates/components/tab_bollette.html:301
 msgid "Solar & Energy"
-msgstr ""
+msgstr "Fotovoltaico & Energia"
 
 #: templates/components/tab_bollette.html:169
 msgid "Appliances & Devices Consumption"
-msgstr ""
+msgstr "Consumi Elettrodomestici e Dispositivi"
 
-#: templates/components/tab_bollette.html:172
-msgid ""
-"Track individual appliance consumptions, measure home energy share and "
-"estimated costs."
-msgstr ""
-
-#: templates/components/tab_bollette.html:177
+#: templates/components/tab_bollette.html:174
 msgid "Period:"
 msgstr "Periodo"
 
-#: templates/components/tab_bollette.html:181
+#: templates/components/tab_bollette.html:178
 msgid "Quick Monthly Input"
-msgstr ""
+msgstr "Inserimento Rapido Mensile"
 
-#: templates/components/tab_bollette.html:184
+#: templates/components/tab_bollette.html:181
 msgid "New Appliance"
-msgstr "Nuova Manutenzione</button>"
+msgstr "Nuovo Elettrodomestico"
 
-#: templates/components/tab_bollette.html:192
+#: templates/components/tab_bollette.html:189
 msgid "Measured Appliances Total:"
-msgstr ""
+msgstr "Totale Elettrodomestici Misurati:"
 
-#: templates/components/tab_bollette.html:193
+#: templates/components/tab_bollette.html:190
 msgid "of home electricity"
-msgstr "Luce"
+msgstr "dell'elettricità domestica"
 
-#: templates/components/tab_bollette.html:207
+#: templates/components/tab_bollette.html:204
 msgid ""
 "Add household appliances (heat pump, induction, washing machine, "
 "dishwasher, EV charger, etc.) to monitor where your electricity goes."
 msgstr ""
+"Aggiungi gli elettrodomestici (pompa di calore, induzione, lavatrice, "
+"lavastoviglie, wallbox EV, ecc.) per monitorare dove va la tua "
+"elettricità."
 
-#: templates/components/tab_bollette.html:209
+#: templates/components/tab_bollette.html:206
 msgid "Add First Appliance"
-msgstr ""
+msgstr "Aggiungi Primo Elettrodomestico"
 
-#: templates/components/tab_bollette.html:219
+#: templates/components/tab_bollette.html:216
 msgid "Conto Energia, Scambio sul Posto (SSP) & Ritiro Dedicato (RID)"
 msgstr "Conto Energia, Scambio sul Posto (SSP) & Ritiro Dedicato (RID)"
 
-#: templates/components/tab_bollette.html:222
-msgid ""
-"Traccia acconti, conguagli, incentivi e corrispettivi incassati dal GSE "
-"per produzione, scambio e ritiro dedicato di energia."
-msgstr ""
-"Traccia acconti, conguagli, incentivi e corrispettivi incassati dal GSE "
-"per produzione, scambio e ritiro dedicato di energia."
-
-#: templates/components/tab_bollette.html:227
-msgid "Tutti"
+#: templates/components/tab_bollette.html:221
+msgid "All"
 msgstr "Tutti"
 
-#: templates/components/tab_bollette.html:228
-#: templates/components/tab_bollette.html:242
+#: templates/components/tab_bollette.html:222
+#: templates/components/tab_bollette.html:236
 msgid "Conto Energia"
 msgstr "Conto Energia"
 
-#: templates/components/tab_bollette.html:229
+#: templates/components/tab_bollette.html:223
 msgid "Scambio sul Posto"
 msgstr "Scambio sul Posto"
 
-#: templates/components/tab_bollette.html:230
-#: templates/components/tab_bollette.html:258
-#: templates/components/tab_bollette.html:615
+#: templates/components/tab_bollette.html:224
+#: templates/components/tab_bollette.html:252
+#: templates/components/tab_bollette.html:609
 msgid "Ritiro Dedicato (RID)"
 msgstr "Ritiro Dedicato (RID)"
 
-#: templates/components/tab_bollette.html:233
-msgid "Nuovo Pagamento"
-msgstr ""
+#: templates/components/tab_bollette.html:227
+msgid "New Payment"
+msgstr "Nuovo Pagamento"
 
-#: templates/components/tab_bollette.html:250
-#: templates/components/tab_bollette.html:611
+#: templates/components/tab_bollette.html:244
+#: templates/components/tab_bollette.html:605
 msgid "Scambio sul Posto (SSP)"
-msgstr ""
+msgstr "Scambio sul Posto (SSP)"
 
-#: templates/components/tab_bollette.html:266
-msgid "Totale Incassato GSE"
-msgstr "Costo Totale"
+#: templates/components/tab_bollette.html:260
+msgid "Total GSE Received"
+msgstr "Totale Incassato GSE"
 
-#: templates/components/tab_bollette.html:278
-#: templates/components/tab_bollette.html:669
-msgid "Data Pagamento"
-msgstr "Extra Rimborso"
+#: templates/components/tab_bollette.html:272
+#: templates/components/tab_bollette.html:663
+#: templates/components/tab_partitaiva.html:418
+#: templates/components/tab_partitaiva.html:495
+msgid "Payment Date"
+msgstr "Data Pagamento"
 
-#: templates/components/tab_bollette.html:279
-msgid "Categoria"
+#: templates/components/tab_bollette.html:273
+#: templates/components/tab_partitaiva.html:302
+#: templates/components/tab_partitaiva.html:332
+#: templates/components/tab_settings.html:306
+#: templates/components/tab_veicoli.html:347
+#: templates/components/tab_veicoli.html:373
+#: templates/components/tab_wallet.html:280
+#: templates/components/tab_wallet.html:373
+msgid "Category"
 msgstr "Categoria"
 
-#: templates/components/tab_bollette.html:280
-#: templates/components/tab_bollette.html:674
-msgid "Tipo Corrispettivo / Descrizione"
-msgstr ""
+#: templates/components/tab_bollette.html:274
+#: templates/components/tab_bollette.html:668
+msgid "Fee Type / Description"
+msgstr "Tipo Corrispettivo / Descrizione"
 
-#: templates/components/tab_bollette.html:281
-msgid "Importo Incassato"
-msgstr "Importa CSV"
+#: templates/components/tab_bollette.html:275
+msgid "Amount Received"
+msgstr "Importo Incassato"
 
-#: templates/components/tab_bollette.html:282
+#: templates/components/tab_bollette.html:276
 #: templates/components/tab_wallet.html:373
 #: templates/components/tab_wallet.html:522
 msgid "Note"
 msgstr "Nota"
 
-#: templates/components/tab_bollette.html:283
-#: templates/components/tab_wallet.html:523
-msgid "Azioni"
-msgstr "Azioni"
-
-#: templates/components/tab_bollette.html:288
-msgid "Nessun pagamento registrato."
-msgstr "Nessun pagamento registrato."
-
-#: templates/components/tab_bollette.html:298
-msgid "Bills & Energy History"
-msgstr "Storico Bollette"
-
-#: templates/components/tab_bollette.html:302
-msgid "Month/Year"
-msgstr "Mese/Anno"
-
-#: templates/components/tab_bollette.html:309
-msgid "Total Cost"
-msgstr "Costo Totale"
-
-#: templates/components/tab_bollette.html:310
-#: templates/components/tab_fondopensione.html:306
+#: templates/components/tab_bollette.html:277
+#: templates/components/tab_bollette.html:304
+#: templates/components/tab_fondopensione.html:304
 #: templates/components/tab_investimenti.html:435
 #: templates/components/tab_partitaiva.html:258
 #: templates/components/tab_partitaiva.html:336
 #: templates/components/tab_partitaiva.html:477
 #: templates/components/tab_partitaiva.html:500
 #: templates/components/tab_partitaiva.html:536
-#: templates/components/tab_stipendi.html:400
-#: templates/components/tab_stipendi.html:445
-#: templates/components/tab_stipendi.html:529
+#: templates/components/tab_stipendi.html:398
+#: templates/components/tab_stipendi.html:443
+#: templates/components/tab_stipendi.html:527
 #: templates/components/tab_veicoli.html:325
 #: templates/components/tab_veicoli.html:351
 #: templates/components/tab_veicoli.html:377
 #: templates/components/tab_veicoli.html:404
 #: templates/components/tab_wallet.html:373
+#: templates/components/tab_wallet.html:523
 msgid "Actions"
 msgstr "Azioni"
 
-#: templates/components/tab_bollette.html:315
+#: templates/components/tab_bollette.html:292
+msgid "Bills & Energy History"
+msgstr "Storico Bollette"
+
+#: templates/components/tab_bollette.html:296
+msgid "Month/Year"
+msgstr "Mese/Anno"
+
+#: templates/components/tab_bollette.html:303
+msgid "Total Cost"
+msgstr "Costo Totale"
+
+#: templates/components/tab_bollette.html:309
 msgid "No bills added yet."
 msgstr "Nessuna bolletta ancora inserita."
 
-#: templates/components/tab_bollette.html:322
+#: templates/components/tab_bollette.html:316
 msgid "Bills Management"
 msgstr "Gestione Bollette"
 
-#: templates/components/tab_bollette.html:324
+#: templates/components/tab_bollette.html:318
 #: templates/components/tab_investimenti.html:392
 #: templates/components/tab_wallet.html:296
 msgid "Import CSV"
 msgstr "Importa CSV"
 
-#: templates/components/tab_bollette.html:325
+#: templates/components/tab_bollette.html:319
 #: templates/components/tab_investimenti.html:393
 #: templates/components/tab_partitaiva.html:246
 #: templates/components/tab_partitaiva.html:324
@@ -1646,253 +1700,258 @@ msgstr "Importa CSV"
 msgid "Export CSV"
 msgstr "Esporta CSV"
 
-#: templates/components/tab_bollette.html:335
+#: templates/components/tab_bollette.html:329
 msgid "Add Bill / Energy Entry"
-msgstr ""
+msgstr "Aggiungi Bolletta / Voce Energia"
 
-#: templates/components/tab_bollette.html:342
-#: templates/components/tab_bollette.html:527
+#: templates/components/tab_bollette.html:336
+#: templates/components/tab_bollette.html:521
 #: templates/components/tab_partitaiva.html:438
 msgid "Year"
 msgstr "Anno"
 
-#: templates/components/tab_bollette.html:346
-#: templates/components/tab_bollette.html:531
-#: templates/components/tab_fondopensione.html:194
-#: templates/components/tab_fondopensione.html:298
-#: templates/components/tab_fondopensione.html:400
-#: templates/components/tab_fondopensione.html:479
-#: templates/components/tab_prestiti.html:467
-#: templates/components/tab_stipendi.html:261
-#: templates/components/tab_stipendi.html:396
-#: templates/components/tab_stipendi.html:586
-#: templates/components/tab_stipendi.html:665
+#: templates/components/tab_bollette.html:340
+#: templates/components/tab_bollette.html:525
+#: templates/components/tab_fondopensione.html:193
+#: templates/components/tab_fondopensione.html:296
+#: templates/components/tab_fondopensione.html:398
+#: templates/components/tab_fondopensione.html:477
+#: templates/components/tab_prestiti.html:466
+#: templates/components/tab_stipendi.html:260
+#: templates/components/tab_stipendi.html:394
+#: templates/components/tab_stipendi.html:584
+#: templates/components/tab_stipendi.html:663
 msgid "Month"
 msgstr "Mese"
 
-#: templates/components/tab_bollette.html:348
-#: templates/components/tab_bollette.html:533
+#: templates/components/tab_bollette.html:342
+#: templates/components/tab_bollette.html:527
 msgid "January"
 msgstr "Gennaio"
 
-#: templates/components/tab_bollette.html:349
-#: templates/components/tab_bollette.html:534
+#: templates/components/tab_bollette.html:343
+#: templates/components/tab_bollette.html:528
 msgid "February"
 msgstr "Febbraio"
 
-#: templates/components/tab_bollette.html:350
-#: templates/components/tab_bollette.html:535
+#: templates/components/tab_bollette.html:344
+#: templates/components/tab_bollette.html:529
 msgid "March"
 msgstr "Marzo"
 
-#: templates/components/tab_bollette.html:351
-#: templates/components/tab_bollette.html:536
+#: templates/components/tab_bollette.html:345
+#: templates/components/tab_bollette.html:530
 msgid "April"
 msgstr "Aprile"
 
-#: templates/components/tab_bollette.html:352
-#: templates/components/tab_bollette.html:537
+#: templates/components/tab_bollette.html:346
+#: templates/components/tab_bollette.html:531
 msgid "May"
 msgstr "Maggio"
 
-#: templates/components/tab_bollette.html:353
-#: templates/components/tab_bollette.html:538
+#: templates/components/tab_bollette.html:347
+#: templates/components/tab_bollette.html:532
 msgid "June"
 msgstr "Giugno"
 
-#: templates/components/tab_bollette.html:354
-#: templates/components/tab_bollette.html:539
+#: templates/components/tab_bollette.html:348
+#: templates/components/tab_bollette.html:533
 msgid "July"
 msgstr "Luglio"
 
-#: templates/components/tab_bollette.html:355
-#: templates/components/tab_bollette.html:540
+#: templates/components/tab_bollette.html:349
+#: templates/components/tab_bollette.html:534
 msgid "August"
 msgstr "Agosto"
 
-#: templates/components/tab_bollette.html:356
-#: templates/components/tab_bollette.html:541
+#: templates/components/tab_bollette.html:350
+#: templates/components/tab_bollette.html:535
 msgid "September"
 msgstr "Settembre"
 
-#: templates/components/tab_bollette.html:357
-#: templates/components/tab_bollette.html:542
+#: templates/components/tab_bollette.html:351
+#: templates/components/tab_bollette.html:536
 msgid "October"
 msgstr "Ottobre"
 
-#: templates/components/tab_bollette.html:358
-#: templates/components/tab_bollette.html:543
+#: templates/components/tab_bollette.html:352
+#: templates/components/tab_bollette.html:537
 msgid "November"
 msgstr "Novembre"
 
-#: templates/components/tab_bollette.html:359
-#: templates/components/tab_bollette.html:544
+#: templates/components/tab_bollette.html:353
+#: templates/components/tab_bollette.html:538
 msgid "December"
 msgstr "Dicembre"
 
-#: templates/components/tab_bollette.html:369
-#: templates/components/tab_bollette.html:399
-#: templates/components/tab_bollette.html:414
+#: templates/components/tab_bollette.html:363
+#: templates/components/tab_bollette.html:393
+#: templates/components/tab_bollette.html:408
 msgid "Price (€)"
 msgstr "Prezzo (€)"
 
-#: templates/components/tab_bollette.html:373
-#: templates/components/tab_bollette.html:403
+#: templates/components/tab_bollette.html:367
+#: templates/components/tab_bollette.html:397
 #: templates/components/tab_veicoli.html:323
 msgid "Consumption"
 msgstr "Consumo"
 
-#: templates/components/tab_bollette.html:381
+#: templates/components/tab_bollette.html:375
 msgid "Electricity (Grid Withdrawal / Prelievo)"
-msgstr ""
+msgstr "Elettricità (Prelievo da Rete)"
 
-#: templates/components/tab_bollette.html:384
+#: templates/components/tab_bollette.html:378
 msgid "Bill Price (€)"
-msgstr "Prezzo (€)"
+msgstr "Importo Bolletta (€)"
 
-#: templates/components/tab_bollette.html:416
+#: templates/components/tab_bollette.html:410
 msgid "Cost only (no consumption unit)"
-msgstr "Unità Consumo Gas"
+msgstr "Solo costo (senza unità di consumo)"
 
-#: templates/components/tab_bollette.html:424
+#: templates/components/tab_bollette.html:418
 msgid "Photovoltaic & Solar Energy"
-msgstr ""
+msgstr "Fotovoltaico ed Energia Solare"
 
-#: templates/components/tab_bollette.html:428
+#: templates/components/tab_bollette.html:422
 msgid "Solar Production (Produzione FV)"
-msgstr ""
+msgstr "Produzione Fotovoltaica"
 
-#: templates/components/tab_bollette.html:438
+#: templates/components/tab_bollette.html:432
 msgid "Self-consumption:"
-msgstr "Consumo"
+msgstr "Autoconsumo:"
 
-#: templates/components/tab_bollette.html:439
+#: templates/components/tab_bollette.html:433
 msgid "Total Home:"
-msgstr "Costo Totale"
+msgstr "Totale Casa:"
 
-#: templates/components/tab_bollette.html:446
+#: templates/components/tab_bollette.html:440
 msgid "Appliances Consumption (Month)"
-msgstr "Unità Consumo Gas"
+msgstr "Consumi Elettrodomestici (Mese)"
 
-#: templates/components/tab_bollette.html:448
+#: templates/components/tab_bollette.html:442
 msgid "Add new appliance"
-msgstr "Nuova Manutenzione</button>"
+msgstr "Aggiungi nuovo elettrodomestico"
 
-#: templates/components/tab_bollette.html:458
-#: templates/components/tab_bollette.html:644
-#: templates/components/tab_bollette.html:690
-#: templates/components/tab_fondopensione.html:381
+#: templates/components/tab_bollette.html:452
+#: templates/components/tab_bollette.html:638
+#: templates/components/tab_bollette.html:684
+#: templates/components/tab_fondopensione.html:379
 #: templates/components/tab_partitaiva.html:238
 #: templates/components/tab_partitaiva.html:317
 #: templates/components/tab_partitaiva.html:451
 #: templates/components/tab_partitaiva.html:467
 #: templates/components/tab_partitaiva.html:622
 #: templates/components/tab_partitaiva.html:651
-#: templates/components/tab_settings.html:202
-#: templates/components/tab_stipendi.html:360
-#: templates/components/tab_stipendi.html:474
-#: templates/components/tab_stipendi.html:507
-#: templates/components/tab_veicoli.html:874
+#: templates/components/tab_settings.html:200
+#: templates/components/tab_stipendi.html:358
+#: templates/components/tab_stipendi.html:472
+#: templates/components/tab_stipendi.html:505
+#: templates/components/tab_veicoli.html:871
+#: templates/components/tab_wallet.html:566
 msgid "Save"
 msgstr "Salva"
 
-#: templates/components/tab_bollette.html:474
+#: templates/components/tab_bollette.html:468
 msgid "Appliance Name"
-msgstr "Nome Prestito *"
+msgstr "Nome Elettrodomestico"
+
+#: templates/components/tab_bollette.html:473
+msgid "Type & Icon"
+msgstr "Tipo e Icona"
+
+#: templates/components/tab_bollette.html:475
+msgid "Heat Pump / Air Conditioning"
+msgstr "Pompa di Calore / Climatizzatore"
+
+#: templates/components/tab_bollette.html:476
+msgid "Washing Machine"
+msgstr "Lavatrice"
+
+#: templates/components/tab_bollette.html:477
+msgid "Dishwasher"
+msgstr "Lavastoviglie"
+
+#: templates/components/tab_bollette.html:478
+msgid "Induction Cooktop / Kitchen"
+msgstr "Piano a Induzione / Cucina"
 
 #: templates/components/tab_bollette.html:479
-msgid "Type & Icon"
-msgstr ""
+msgid "Refrigerator / Freezer"
+msgstr "Frigorifero / Congelatore"
+
+#: templates/components/tab_bollette.html:480
+msgid "Oven"
+msgstr "Forno"
 
 #: templates/components/tab_bollette.html:481
-msgid "Heat Pump / Air Conditioning"
-msgstr ""
+msgid "Dryer"
+msgstr "Asciugatrice"
 
 #: templates/components/tab_bollette.html:482
-msgid "Washing Machine"
-msgstr "Risparmi Conseguiti"
+msgid "Water Heater / Boiler"
+msgstr "Scaldabagno / Boiler"
 
 #: templates/components/tab_bollette.html:483
-msgid "Dishwasher"
-msgstr ""
+msgid "Electric Vehicle / Wallbox"
+msgstr "Veicolo Elettrico / Wallbox"
 
 #: templates/components/tab_bollette.html:484
-msgid "Induction Cooktop / Kitchen"
-msgstr ""
+msgid "PC / Server / Home Lab"
+msgstr "PC / Server / Home Lab"
 
 #: templates/components/tab_bollette.html:485
-msgid "Refrigerator / Freezer"
-msgstr ""
-
-#: templates/components/tab_bollette.html:486
-msgid "Oven"
-msgstr ""
-
-#: templates/components/tab_bollette.html:487
-msgid "Dryer"
-msgstr "Anno"
-
-#: templates/components/tab_bollette.html:488
-msgid "Water Heater / Boiler"
-msgstr ""
-
-#: templates/components/tab_bollette.html:489
-msgid "Electric Vehicle / Wallbox"
-msgstr ""
-
-#: templates/components/tab_bollette.html:490
-msgid "PC / Server / Home Lab"
-msgstr ""
-
-#: templates/components/tab_bollette.html:491
 msgid "Other Device"
-msgstr "Panoramica"
+msgstr "Altro dispositivo"
 
-#: templates/components/tab_bollette.html:500
-msgid "Somma valori per il consumo totale"
-msgstr ""
+#: templates/components/tab_bollette.html:494
+msgid "Sum values for total consumption"
+msgstr "Somma valori per il consumo totale"
 
-#: templates/components/tab_bollette.html:503
+#: templates/components/tab_bollette.html:497
 msgid ""
+"If selected, the consumption of this appliance will be counted in the "
+"total energy breakdown."
+msgstr ""
 "Se selezionato, i consumi di questo elettrodomestico verranno conteggiati"
 " nel totale della ripartizione energetica."
-msgstr ""
 
-#: templates/components/tab_bollette.html:511
+#: templates/components/tab_bollette.html:505
 msgid "Save Appliance"
-msgstr "Salva"
+msgstr "Salva Elettrodomestico"
 
-#: templates/components/tab_bollette.html:521
+#: templates/components/tab_bollette.html:515
 msgid "Quick Monthly Appliances Consumptions"
-msgstr ""
+msgstr "Consumi Mensili Rapidi Elettrodomestici"
 
-#: templates/components/tab_bollette.html:522
+#: templates/components/tab_bollette.html:516
 msgid "Enter recorded kWh consumptions for each appliance for the selected month."
 msgstr ""
+"Inserisci i consumi in kWh rilevati per ciascun elettrodomestico nel mese"
+" selezionato."
 
-#: templates/components/tab_bollette.html:555
+#: templates/components/tab_bollette.html:549
 msgid "Save Consumptions"
-msgstr "Consumo"
+msgstr "Salva Consumi"
 
-#: templates/components/tab_bollette.html:565
+#: templates/components/tab_bollette.html:559
 msgid "Bills Settings"
 msgstr "Impostazioni Bollette"
 
-#: templates/components/tab_bollette.html:571
+#: templates/components/tab_bollette.html:565
 msgid "Active Categories"
 msgstr "Categorie Attive"
 
-#: templates/components/tab_bollette.html:574
+#: templates/components/tab_bollette.html:568
 msgid "Choose which categories to display in the dashboard, charts and tables."
 msgstr ""
 "Scegli quali categorie visualizzare nella dashboard, nei grafici e nelle "
 "tabelle."
 
-#: templates/components/tab_bollette.html:599
+#: templates/components/tab_bollette.html:593
 msgid "Fotovoltaico & Pagamenti GSE"
 msgstr "Fotovoltaico & Pagamenti GSE"
 
-#: templates/components/tab_bollette.html:602
+#: templates/components/tab_bollette.html:596
 msgid ""
 "Seleziona quali incentivi o corrispettivi GSE visualizzare nella sezione "
 "fotovoltaico."
@@ -1900,62 +1959,62 @@ msgstr ""
 "Seleziona quali incentivi o corrispettivi GSE visualizzare nella sezione "
 "fotovoltaico."
 
-#: templates/components/tab_bollette.html:607
+#: templates/components/tab_bollette.html:601
 msgid "Conto Energia (CE)"
 msgstr "Conto Energia (CE)"
 
-#: templates/components/tab_bollette.html:623
+#: templates/components/tab_bollette.html:617
 msgid "Units of Measurement"
 msgstr "Unità di Misura"
 
-#: templates/components/tab_bollette.html:627
+#: templates/components/tab_bollette.html:621
 msgid "Electricity Consumption Unit"
 msgstr "Unità Consumo Luce"
 
-#: templates/components/tab_bollette.html:632
+#: templates/components/tab_bollette.html:626
 msgid "Gas Consumption Unit"
 msgstr "Unità Consumo Gas"
 
-#: templates/components/tab_bollette.html:637
+#: templates/components/tab_bollette.html:631
 msgid "Water Consumption Unit"
 msgstr "Unità Consumo Acqua"
 
+#: templates/components/tab_bollette.html:648
+msgid "New GSE Payment"
+msgstr "Nuovo Pagamento GSE"
+
 #: templates/components/tab_bollette.html:654
-msgid "Nuovo Pagamento GSE"
-msgstr ""
+msgid "Payment Category"
+msgstr "Categoria Pagamento"
 
-#: templates/components/tab_bollette.html:660
-msgid "Categoria Pagamento"
-msgstr ""
+#: templates/components/tab_bollette.html:656
+msgid "Conto Energia (PV Incentive)"
+msgstr "Conto Energia (Incentivo Fotovoltaico)"
 
-#: templates/components/tab_bollette.html:662
-msgid "Conto Energia (Incentivo Fotovoltaico)"
-msgstr ""
-
-#: templates/components/tab_bollette.html:663
-msgid "Scambio sul Posto (SSP - Contributo / Conguaglio / Eccedenze)"
+#: templates/components/tab_bollette.html:657
+msgid "Scambio sul Posto (SSP - Contribution / Settlement / Surplus)"
 msgstr "Scambio sul Posto (SSP - Contributo / Conguaglio / Eccedenze)"
 
-#: templates/components/tab_bollette.html:664
-msgid "Ritiro Dedicato (RID - Vendita energia immessa)"
+#: templates/components/tab_bollette.html:658
+msgid "Ritiro Dedicato (RID - Sale of fed-in energy)"
 msgstr "Ritiro Dedicato (RID - Vendita energia immessa)"
 
-#: templates/components/tab_bollette.html:675
-msgid "es. Conguaglio 2023, acconto Contributo in conto scambio, ecc."
-msgstr ""
+#: templates/components/tab_bollette.html:669
+msgid "e.g. 2023 settlement, SSP advance, etc."
+msgstr "es. Conguaglio 2023, acconto Contributo in conto scambio, ecc."
 
-#: templates/components/tab_bollette.html:679
-msgid "Importo Incassato (€)"
-msgstr "Importa CSV"
+#: templates/components/tab_bollette.html:673
+msgid "Amount Received (€)"
+msgstr "Importo Incassato (€)"
 
-#: templates/components/tab_bollette.html:684
+#: templates/components/tab_bollette.html:678
 #: templates/components/tab_wallet.html:561
-msgid "Note (Opzionale)"
+msgid "Notes (Optional)"
 msgstr "Note (opzionale)"
 
-#: templates/components/tab_bollette.html:685
-msgid "Eventuali annotazioni..."
-msgstr ""
+#: templates/components/tab_bollette.html:679
+msgid "Any additional notes..."
+msgstr "Eventuali annotazioni..."
 
 #: templates/components/tab_fondopensione.html:5
 #: templates/components/tab_partitaiva.html:5
@@ -1965,7 +2024,7 @@ msgstr "Gruppo:"
 
 #: templates/components/tab_fondopensione.html:11
 msgid "Ask AI about your pension fund"
-msgstr "Nuovo Fondo Pensione"
+msgstr "Chiedi all'AI sul tuo fondo pensione"
 
 #: templates/components/tab_fondopensione.html:31
 msgid "Active Fund"
@@ -1997,176 +2056,164 @@ msgstr "Gestione Fondi"
 
 #: templates/components/tab_fondopensione.html:91
 msgid "Pension Fund Dashboard"
-msgstr "Fondo Pensione"
+msgstr "Dashboard Fondo Pensione"
 
-#: templates/components/tab_fondopensione.html:92
-msgid ""
-"Summary of contributions paid and performance of your complementary "
-"pension fund."
-msgstr ""
-
-#: templates/components/tab_fondopensione.html:95
-msgid "Aggiorna Dati Storici"
+#: templates/components/tab_fondopensione.html:94
+msgid "Update Historical Data"
 msgstr "Aggiorna Dati Storici"
 
-#: templates/components/tab_fondopensione.html:108
+#: templates/components/tab_fondopensione.html:107
 msgid "Total Paid"
-msgstr "Guadagno Totale"
+msgstr "Totale Versato"
 
-#: templates/components/tab_fondopensione.html:122
-msgid "Controvalore"
-msgstr ""
+#: templates/components/tab_fondopensione.html:121
+msgid "Valuation"
+msgstr "Controvalore"
 
-#: templates/components/tab_fondopensione.html:135
+#: templates/components/tab_fondopensione.html:134
 msgid "Accrued TFR Paid"
 msgstr "TFR Maturato Versato"
 
-#: templates/components/tab_fondopensione.html:147
+#: templates/components/tab_fondopensione.html:146
 msgid "Worker Contribution"
-msgstr "Contributo Ticker"
+msgstr "Contributo Lavoratore"
 
-#: templates/components/tab_fondopensione.html:160
+#: templates/components/tab_fondopensione.html:159
 msgid "Employer Contribution"
-msgstr "Contributo Ticker"
+msgstr "Contributo Azienda"
 
-#: templates/components/tab_fondopensione.html:168
+#: templates/components/tab_fondopensione.html:167
 msgid "Contributions Breakdown"
 msgstr "Ripartizione Contributi"
 
-#: templates/components/tab_fondopensione.html:174
+#: templates/components/tab_fondopensione.html:173
 msgid "Monthly Payments Trend"
 msgstr "Andamento Versamenti Mensili"
 
-#: templates/components/tab_fondopensione.html:182
+#: templates/components/tab_fondopensione.html:181
 msgid "Valuation Trend over Time"
 msgstr "Andamento Controvalore nel Tempo"
 
-#: templates/components/tab_fondopensione.html:189
+#: templates/components/tab_fondopensione.html:188
 msgid "Recent Contributions Registered"
 msgstr "Ultimi Contributi Registrati"
 
-#: templates/components/tab_fondopensione.html:195
-#: templates/components/tab_fondopensione.html:299
-#: templates/components/tab_fondopensione.html:401
-#: templates/components/tab_fondopensione.html:480
-#: templates/components/tab_settings.html:408
+#: templates/components/tab_fondopensione.html:194
+#: templates/components/tab_fondopensione.html:297
+#: templates/components/tab_fondopensione.html:399
+#: templates/components/tab_fondopensione.html:478
+#: templates/components/tab_settings.html:406
 msgid "TFR"
 msgstr "TFR"
 
-#: templates/components/tab_fondopensione.html:196
-#: templates/components/tab_fondopensione.html:300
-#: templates/components/tab_fondopensione.html:402
-#: templates/components/tab_fondopensione.html:481
+#: templates/components/tab_fondopensione.html:195
+#: templates/components/tab_fondopensione.html:298
+#: templates/components/tab_fondopensione.html:400
+#: templates/components/tab_fondopensione.html:479
 msgid "Worker"
 msgstr "Lavoratore"
 
-#: templates/components/tab_fondopensione.html:197
-#: templates/components/tab_fondopensione.html:301
-#: templates/components/tab_fondopensione.html:403
-#: templates/components/tab_fondopensione.html:482
+#: templates/components/tab_fondopensione.html:196
+#: templates/components/tab_fondopensione.html:299
+#: templates/components/tab_fondopensione.html:401
+#: templates/components/tab_fondopensione.html:480
 msgid "Employer"
 msgstr "Datore"
 
-#: templates/components/tab_fondopensione.html:198
-#: templates/components/tab_fondopensione.html:302
-#: templates/components/tab_fondopensione.html:404
-#: templates/components/tab_fondopensione.html:483
+#: templates/components/tab_fondopensione.html:197
+#: templates/components/tab_fondopensione.html:300
+#: templates/components/tab_fondopensione.html:402
+#: templates/components/tab_fondopensione.html:481
 #: templates/components/tab_partitaiva.html:255
 #: templates/components/tab_partitaiva.html:274
 #: templates/components/tab_veicoli.html:322
 msgid "Total"
 msgstr "Totale"
 
-#: templates/components/tab_fondopensione.html:199
-#: templates/components/tab_fondopensione.html:254
-#: templates/components/tab_fondopensione.html:376
-#: templates/components/tab_fondopensione.html:405
-#: templates/components/tab_fondopensione.html:461
-#: templates/components/tab_fondopensione.html:484
+#: templates/components/tab_fondopensione.html:198
+#: templates/components/tab_fondopensione.html:252
+#: templates/components/tab_fondopensione.html:374
+#: templates/components/tab_fondopensione.html:403
+#: templates/components/tab_fondopensione.html:459
+#: templates/components/tab_fondopensione.html:482
 #: templates/components/tab_partitaiva.html:234
 #: templates/components/tab_partitaiva.html:314
 #: templates/components/tab_partitaiva.html:448
 #: templates/components/tab_partitaiva.html:464
 #: templates/components/tab_partitaiva.html:619
-#: templates/components/tab_prestiti.html:624
-#: templates/components/tab_prestiti.html:676
-#: templates/components/tab_prestiti.html:697
-#: templates/components/tab_stipendi.html:265
-#: templates/components/tab_stipendi.html:355
-#: templates/components/tab_stipendi.html:399
-#: templates/components/tab_stipendi.html:444
-#: templates/components/tab_stipendi.html:591
-#: templates/components/tab_stipendi.html:647
-#: templates/components/tab_stipendi.html:669
+#: templates/components/tab_prestiti.html:623
+#: templates/components/tab_prestiti.html:675
+#: templates/components/tab_prestiti.html:696
+#: templates/components/tab_stipendi.html:264
+#: templates/components/tab_stipendi.html:353
+#: templates/components/tab_stipendi.html:397
+#: templates/components/tab_stipendi.html:442
+#: templates/components/tab_stipendi.html:589
+#: templates/components/tab_stipendi.html:645
+#: templates/components/tab_stipendi.html:667
 #: templates/components/tab_veicoli.html:350
 #: templates/components/tab_veicoli.html:376
 #: templates/components/tab_veicoli.html:403
 msgid "Notes"
 msgstr "Note"
 
-#: templates/components/tab_fondopensione.html:203
+#: templates/components/tab_fondopensione.html:202
 msgid "No contributions registered."
 msgstr "Nessun contributo registrato."
 
-#: templates/components/tab_fondopensione.html:213
+#: templates/components/tab_fondopensione.html:212
 msgid "Record Contributions"
-msgstr "Contributo Ticker"
+msgstr "Registra Contributi"
 
-#: templates/components/tab_fondopensione.html:214
-msgid "Enter monthly payments to the fund: TFR, worker share, and employer share."
-msgstr ""
-"Inserisci i versamenti mensili al fondo: TFR, quota lavoratore e quota "
-"datore di lavoro."
-
-#: templates/components/tab_fondopensione.html:222
+#: templates/components/tab_fondopensione.html:220
 msgid "New Contribution"
-msgstr "Contributo Ticker"
+msgstr "Nuovo Contributo"
 
-#: templates/components/tab_fondopensione.html:226
-#: templates/components/tab_stipendi.html:295
+#: templates/components/tab_fondopensione.html:224
+#: templates/components/tab_stipendi.html:293
 msgid "Month *"
-msgstr "Mese"
+msgstr "Mese *"
 
-#: templates/components/tab_fondopensione.html:230
+#: templates/components/tab_fondopensione.html:228
 msgid "TFR (€)"
-msgstr "Prezzo (€)"
+msgstr "TFR (€)"
 
-#: templates/components/tab_fondopensione.html:234
+#: templates/components/tab_fondopensione.html:232
 msgid "Worker Share (€)"
-msgstr "Prezzo Quota (€)"
+msgstr "Quota Lavoratore (€)"
 
-#: templates/components/tab_fondopensione.html:238
+#: templates/components/tab_fondopensione.html:236
 msgid "Employer Share (€)"
 msgstr "Quota Azienda (€)"
 
-#: templates/components/tab_fondopensione.html:242
-#: templates/components/tab_fondopensione.html:303
-msgid "Numero Quote"
+#: templates/components/tab_fondopensione.html:240
+#: templates/components/tab_fondopensione.html:301
+msgid "Number of Shares"
 msgstr "Numero Quote"
 
-#: templates/components/tab_fondopensione.html:246
-msgid "Valore Quota (€)"
+#: templates/components/tab_fondopensione.html:244
+msgid "Share Value (€)"
 msgstr "Valore Quota (€)"
 
-#: templates/components/tab_fondopensione.html:250
-msgid "Spese (€)"
+#: templates/components/tab_fondopensione.html:248
+msgid "Expenses (€)"
 msgstr "Spese (€)"
 
-#: templates/components/tab_fondopensione.html:255
-#: templates/components/tab_fondopensione.html:377
+#: templates/components/tab_fondopensione.html:253
+#: templates/components/tab_fondopensione.html:375
 msgid "Optional"
 msgstr "Opzionale"
 
-#: templates/components/tab_fondopensione.html:259
+#: templates/components/tab_fondopensione.html:257
 #: templates/components/tab_prestiti.html:397
 msgid "Record"
 msgstr "Registra"
 
-#: templates/components/tab_fondopensione.html:266
+#: templates/components/tab_fondopensione.html:264
 msgid "Import from Payslip or Statement (PDF)"
 msgstr "Importa da Busta Paga o Estratto Conto (PDF)"
 
-#: templates/components/tab_fondopensione.html:267
+#: templates/components/tab_fondopensione.html:265
 msgid ""
 "Upload the payslip (busta paga) or pension fund statement in PDF to "
 "automatically detect and import contributions."
@@ -2174,29 +2221,29 @@ msgstr ""
 "Carica la busta paga o l'estratto conto del fondo pensione in PDF per "
 "rilevare ed importare i contributi in automatico."
 
-#: templates/components/tab_fondopensione.html:270
+#: templates/components/tab_fondopensione.html:268
 #: templates/components/tab_prestiti.html:407
 msgid "Select PDF and Analyze"
-msgstr "Seleziona PDF ed Analizza</button>"
+msgstr "Seleziona PDF e Analizza"
 
-#: templates/components/tab_fondopensione.html:272
+#: templates/components/tab_fondopensione.html:270
 #: templates/components/tab_prestiti.html:409
-#: templates/components/tab_stipendi.html:373
+#: templates/components/tab_stipendi.html:371
 msgid "Custom PDF Import"
 msgstr "Importazione PDF Personalizzata"
 
-#: templates/components/tab_fondopensione.html:274
-#: templates/components/tab_stipendi.html:374
+#: templates/components/tab_fondopensione.html:272
+#: templates/components/tab_stipendi.html:372
 msgid "Analysis in progress... ⏳"
 msgstr "Analisi in corso... ⏳"
 
-#: templates/components/tab_fondopensione.html:281
+#: templates/components/tab_fondopensione.html:279
 #: templates/components/tab_prestiti.html:417
-#: templates/components/tab_stipendi.html:379
+#: templates/components/tab_stipendi.html:377
 msgid "Import from CSV"
 msgstr "Importa CSV"
 
-#: templates/components/tab_fondopensione.html:282
+#: templates/components/tab_fondopensione.html:280
 msgid ""
 "Upload a CSV file to import multiple complementary pension contributions "
 "by mapping columns."
@@ -2204,102 +2251,102 @@ msgstr ""
 "Carica un file CSV per importare contributi multipli del fondo pensione "
 "mappando le colonne."
 
-#: templates/components/tab_fondopensione.html:284
-#: templates/components/tab_stipendi.html:382
+#: templates/components/tab_fondopensione.html:282
+#: templates/components/tab_stipendi.html:380
 msgid "Select CSV and Import"
-msgstr "Grafici e Report"
+msgstr "Seleziona CSV e Importa"
 
-#: templates/components/tab_fondopensione.html:291
+#: templates/components/tab_fondopensione.html:289
 msgid "Contributions History"
 msgstr "Storico Contributi"
 
-#: templates/components/tab_fondopensione.html:292
+#: templates/components/tab_fondopensione.html:290
 #: templates/components/tab_prestiti.html:430
-#: templates/components/tab_stipendi.html:390
+#: templates/components/tab_stipendi.html:388
 #: templates/components/tab_veicoli.html:297
-msgid "Svuota Cronologia"
+msgid "Clear Timeline"
 msgstr "Svuota Cronologia"
 
-#: templates/components/tab_fondopensione.html:304
-msgid "Valore Quota"
+#: templates/components/tab_fondopensione.html:302
+msgid "Share Value"
 msgstr "Valore Quota"
 
-#: templates/components/tab_fondopensione.html:322
+#: templates/components/tab_fondopensione.html:320
 msgid "My Pension Funds"
 msgstr "I Miei Fondi Pensione"
 
-#: templates/components/tab_fondopensione.html:323
+#: templates/components/tab_fondopensione.html:321
 msgid "New Fund"
 msgstr "Nuovo Fondo"
 
-#: templates/components/tab_fondopensione.html:326
+#: templates/components/tab_fondopensione.html:324
 msgid "No pension funds added."
 msgstr "Nessun fondo pensione aggiunto."
 
-#: templates/components/tab_fondopensione.html:338
+#: templates/components/tab_fondopensione.html:336
 msgid "New Pension Fund"
 msgstr "Nuovo Fondo Pensione"
 
-#: templates/components/tab_fondopensione.html:344
+#: templates/components/tab_fondopensione.html:342
 msgid "Fund Name *"
 msgstr "Nome Fondo *"
 
-#: templates/components/tab_fondopensione.html:345
+#: templates/components/tab_fondopensione.html:343
 msgid "e.g., Cometa Fund, Fonchim..."
 msgstr "Es. Fondo Cometa, Fonchim..."
 
-#: templates/components/tab_fondopensione.html:350
+#: templates/components/tab_fondopensione.html:348
 msgid "Manager / Provider"
 msgstr "Gestore / Provider"
 
-#: templates/components/tab_fondopensione.html:351
+#: templates/components/tab_fondopensione.html:349
 msgid "e.g., Amundi, Allianz..."
 msgstr "Es. Amundi, Allianz..."
 
-#: templates/components/tab_fondopensione.html:354
+#: templates/components/tab_fondopensione.html:352
 #: templates/components/tab_partitaiva.html:421
 #: templates/components/tab_partitaiva.html:496
-#: templates/components/tab_prestiti.html:622
-#: templates/components/tab_prestiti.html:695
-#: templates/components/tab_stipendi.html:527
-#: templates/components/tab_stipendi.html:540
+#: templates/components/tab_prestiti.html:621
+#: templates/components/tab_prestiti.html:694
+#: templates/components/tab_stipendi.html:525
+#: templates/components/tab_stipendi.html:538
 msgid "Type"
 msgstr "Tipo"
 
-#: templates/components/tab_fondopensione.html:356
+#: templates/components/tab_fondopensione.html:354
 msgid "Category Fund"
 msgstr "Fondo di Categoria"
 
-#: templates/components/tab_fondopensione.html:357
+#: templates/components/tab_fondopensione.html:355
 msgid "Open Fund"
 msgstr "Fondo Aperto"
 
-#: templates/components/tab_fondopensione.html:358
+#: templates/components/tab_fondopensione.html:356
 msgid "Individual Pension Plan (PIP)"
 msgstr "PIP (Piano Individuale)"
 
-#: templates/components/tab_fondopensione.html:359
+#: templates/components/tab_fondopensione.html:357
 #: templates/components/tab_partitaiva.html:429
 #: templates/components/tab_partitaiva.html:605
-#: templates/components/tab_veicoli.html:694
-#: templates/components/tab_veicoli.html:786
-#: templates/components/tab_veicoli.html:907
+#: templates/components/tab_veicoli.html:691
+#: templates/components/tab_veicoli.html:783
+#: templates/components/tab_veicoli.html:904
 msgid "Other"
 msgstr "Altro"
 
-#: templates/components/tab_fondopensione.html:365
+#: templates/components/tab_fondopensione.html:363
 msgid "Initial Compartment"
-msgstr ""
+msgstr "Comparto Iniziale"
 
-#: templates/components/tab_fondopensione.html:367
+#: templates/components/tab_fondopensione.html:365
 msgid "Default"
-msgstr "Elimina"
+msgstr "Predefinito"
 
-#: templates/components/tab_fondopensione.html:371
+#: templates/components/tab_fondopensione.html:369
 msgid "Investing.com Link (Historical Data)"
 msgstr "Link Investing.com (Dati Storici)"
 
-#: templates/components/tab_fondopensione.html:372
+#: templates/components/tab_fondopensione.html:370
 msgid ""
 "e.g., https://it.investing.com/funds/amundi-secondapensione-espansione-"
 "historical-data"
@@ -2307,11 +2354,11 @@ msgstr ""
 "es. https://it.investing.com/funds/amundi-secondapensione-espansione-"
 "historical-data"
 
-#: templates/components/tab_fondopensione.html:390
+#: templates/components/tab_fondopensione.html:388
 msgid "Review Detected Contributions"
 msgstr "Verifica Contributi Rilevati"
 
-#: templates/components/tab_fondopensione.html:394
+#: templates/components/tab_fondopensione.html:392
 msgid ""
 "The following contributions were detected in the PDF file. Select those "
 "you want to import into the active fund."
@@ -2319,82 +2366,82 @@ msgstr ""
 "I seguenti contributi sono stati rilevati nel file PDF. Seleziona quelli "
 "che desideri importare nel fondo attivo."
 
-#: templates/components/tab_fondopensione.html:416
-#: templates/components/tab_prestiti.html:635
-#: templates/components/tab_stipendi.html:602
+#: templates/components/tab_fondopensione.html:414
+#: templates/components/tab_prestiti.html:634
+#: templates/components/tab_stipendi.html:600
 msgid "Import Selected"
 msgstr "Importa Selezionati"
 
-#: templates/components/tab_fondopensione.html:424
-#: templates/components/tab_prestiti.html:643
-#: templates/components/tab_stipendi.html:610
+#: templates/components/tab_fondopensione.html:422
+#: templates/components/tab_prestiti.html:642
+#: templates/components/tab_stipendi.html:608
 msgid "Custom PDF Import Workbench"
 msgstr "Area di Lavoro Importa PDF Personalizzato"
 
-#: templates/components/tab_fondopensione.html:429
-#: templates/components/tab_prestiti.html:648
-#: templates/components/tab_stipendi.html:615
+#: templates/components/tab_fondopensione.html:427
+#: templates/components/tab_prestiti.html:647
+#: templates/components/tab_stipendi.html:613
 msgid "Extracted PDF Text"
 msgstr "Testo Estratto dal PDF"
 
-#: templates/components/tab_fondopensione.html:435
-#: templates/components/tab_prestiti.html:654
-#: templates/components/tab_stipendi.html:621
+#: templates/components/tab_fondopensione.html:433
+#: templates/components/tab_prestiti.html:653
+#: templates/components/tab_stipendi.html:619
 msgid "Extraction Pattern (Regex)"
 msgstr "Pattern di Estrazione (Regex)"
 
-#: templates/components/tab_fondopensione.html:438
-#: templates/components/tab_prestiti.html:657
-#: templates/components/tab_stipendi.html:624
+#: templates/components/tab_fondopensione.html:436
+#: templates/components/tab_prestiti.html:656
+#: templates/components/tab_stipendi.html:622
 msgid "Use capture groups () to capture fields from matching lines."
 msgstr ""
 "Usa i gruppi di cattura () per estrarre i campi dalle righe "
 "corrispondenti."
 
-#: templates/components/tab_fondopensione.html:442
-#: templates/components/tab_prestiti.html:661
-#: templates/components/tab_stipendi.html:628
+#: templates/components/tab_fondopensione.html:440
+#: templates/components/tab_prestiti.html:660
+#: templates/components/tab_stipendi.html:626
 msgid "Map Capture Groups to Fields"
 msgstr "Mappa i Gruppi di Cattura sui Campi"
 
-#: templates/components/tab_fondopensione.html:445
-#: templates/components/tab_stipendi.html:631
+#: templates/components/tab_fondopensione.html:443
+#: templates/components/tab_stipendi.html:629
 msgid "Month (YYYY-MM) *"
 msgstr "Mese (AAAA-MM) *"
 
-#: templates/components/tab_fondopensione.html:449
+#: templates/components/tab_fondopensione.html:447
 msgid "TFR (€) *"
 msgstr "TFR (€) *"
 
-#: templates/components/tab_fondopensione.html:453
+#: templates/components/tab_fondopensione.html:451
 msgid "Worker Contrib (€) *"
 msgstr "Contr. Lavoratore (€) *"
 
-#: templates/components/tab_fondopensione.html:457
+#: templates/components/tab_fondopensione.html:455
 msgid "Employer Contrib (€) *"
 msgstr "Contr. Azienda (€) *"
 
-#: templates/components/tab_fondopensione.html:467
-#: templates/components/tab_prestiti.html:682
-#: templates/components/tab_stipendi.html:653
+#: templates/components/tab_fondopensione.html:465
+#: templates/components/tab_prestiti.html:681
+#: templates/components/tab_stipendi.html:651
 msgid "Test & Parse"
 msgstr "Testa & Analizza"
 
-#: templates/components/tab_fondopensione.html:473
-#: templates/components/tab_prestiti.html:688
-#: templates/components/tab_stipendi.html:659
+#: templates/components/tab_fondopensione.html:471
+#: templates/components/tab_prestiti.html:687
+#: templates/components/tab_stipendi.html:657
 msgid "Parsed Results Preview"
 msgstr "Anteprima dei Risultati Analizzati"
 
-#: templates/components/tab_fondopensione.html:488
-#: templates/components/tab_prestiti.html:701
-#: templates/components/tab_stipendi.html:673
+#: templates/components/tab_fondopensione.html:486
+#: templates/components/tab_prestiti.html:700
+#: templates/components/tab_stipendi.html:671
 msgid "Enter a pattern and click Test to view results."
 msgstr "Inserisci un pattern e clicca Testa per vedere i risultati."
 
 #: templates/components/tab_investimenti.html:5
 msgid "Portfolio:"
-msgstr "Nuovo Portafoglio"
+msgstr "Portafoglio:"
 
 #: templates/components/tab_investimenti.html:8
 msgid "Rename Portfolio"
@@ -2406,11 +2453,11 @@ msgstr "Elimina Portafoglio"
 
 #: templates/components/tab_investimenti.html:13
 msgid "Default Exchange:"
-msgstr "Variazione Netta"
+msgstr "Borsa predefinita:"
 
 #: templates/components/tab_investimenti.html:14
 msgid "Default exchange for ISIN resolution"
-msgstr ""
+msgstr "Borsa predefinita per la risoluzione degli ISIN"
 
 #: templates/components/tab_investimenti.html:25
 msgid "Ask AI about your investments"
@@ -2438,7 +2485,7 @@ msgstr "Performance di mercato"
 
 #: templates/components/tab_investimenti.html:45
 msgid "Annualized Return"
-msgstr "Ritorno Annualizzato"
+msgstr "Rendimento Annualizzato"
 
 #: templates/components/tab_investimenti.html:49
 msgid "Current Value"
@@ -2517,7 +2564,7 @@ msgstr ""
 
 #: templates/components/tab_investimenti.html:89
 msgid "Annualized Return:"
-msgstr "Ritorno Annualizzato:"
+msgstr "Rendimento Annualizzato:"
 
 #: templates/components/tab_investimenti.html:89
 msgid ""
@@ -2742,12 +2789,7 @@ msgstr "Chiedi a Gemini di analizzare il portafoglio"
 
 #: templates/components/tab_investimenti.html:157
 msgid "Performance over time"
-msgstr "Andamento durante il tempo"
-
-#: templates/components/tab_investimenti.html:161
-#: templates/components/tab_investimenti.html:209
-msgid "Period"
-msgstr "Periodo"
+msgstr "Andamento nel tempo"
 
 #: templates/components/tab_investimenti.html:174
 msgid "Metric"
@@ -2907,7 +2949,7 @@ msgstr "Importa Transazione da PDF:"
 
 #: templates/components/tab_investimenti.html:313
 msgid "Custom (Text Preview)"
-msgstr ""
+msgstr "Personalizzato (Anteprima testo)"
 
 #: templates/components/tab_investimenti.html:315
 msgid "Upload PDF Statement"
@@ -2921,7 +2963,7 @@ msgstr "ISIN (es. IE00B3RBWM25, IT0005436693):"
 #: templates/components/tab_investimenti.html:328
 #: templates/components/tab_investimenti.html:574
 msgid "Yahoo Ticker"
-msgstr ""
+msgstr "Ticker Yahoo"
 
 #: templates/components/tab_investimenti.html:333
 #: templates/components/tab_investimenti.html:579
@@ -2929,6 +2971,8 @@ msgid ""
 "Auto-resolved from ISIN. Edit only to use a different exchange (e.g. .AS,"
 " .L, .DE)."
 msgstr ""
+"Risolto automaticamente dall'ISIN. Modifica solo per usare un'altra borsa"
+" (es. .AS, .L, .DE)."
 
 #: templates/components/tab_investimenti.html:338
 #: templates/components/tab_investimenti.html:420
@@ -2980,7 +3024,7 @@ msgstr "Fonte dati CSV:"
 #: templates/components/tab_investimenti.html:386
 #: templates/components/tab_wallet.html:243
 msgid "Custom Mapping"
-msgstr ""
+msgstr "Mappatura personalizzata"
 
 #: templates/components/tab_investimenti.html:400
 msgid "Full Database Backup"
@@ -3003,7 +3047,7 @@ msgstr "Strumento (Ticker/ISIN)"
 #: templates/components/tab_investimenti.html:428
 #: templates/components/tab_wallet.html:367
 msgid "Search transactions..."
-msgstr "Aggiungi Transazione"
+msgstr "Cerca transazioni..."
 
 #: templates/components/tab_investimenti.html:436
 #: templates/components/tab_investimenti.html:495
@@ -3013,8 +3057,8 @@ msgstr "Aggiungi Transazione"
 #: templates/components/tab_partitaiva.html:460
 #: templates/components/tab_partitaiva.html:474
 #: templates/components/tab_partitaiva.html:531
-#: templates/components/tab_prestiti.html:621
-#: templates/components/tab_prestiti.html:694
+#: templates/components/tab_prestiti.html:620
+#: templates/components/tab_prestiti.html:693
 #: templates/components/tab_veicoli.html:316
 #: templates/components/tab_veicoli.html:346
 #: templates/components/tab_veicoli.html:372
@@ -3039,26 +3083,21 @@ msgstr "Totale Acquistato (€)"
 msgid "AI Portfolio Analysis"
 msgstr "Analisi Portafoglio con IA"
 
-#: templates/components/tab_investimenti.html:458
-#: templates/components/tab_stipendi.html:552
-msgid "Close"
-msgstr "Chiudi"
-
 #: templates/components/tab_investimenti.html:466
 msgid "Map CSV Columns"
-msgstr ""
+msgstr "Mappa colonne CSV"
 
 #: templates/components/tab_investimenti.html:481
 msgid "Import Custom PDF"
-msgstr "Importa CSV"
+msgstr "Importa PDF personalizzato"
 
 #: templates/components/tab_investimenti.html:486
 msgid "1. Select Text in Preview"
-msgstr ""
+msgstr "1. Seleziona il testo nell'anteprima"
 
 #: templates/components/tab_investimenti.html:492
 msgid "2. Assign to Fields"
-msgstr ""
+msgstr "2. Assegna ai campi"
 
 #: templates/components/tab_investimenti.html:498
 #: templates/components/tab_investimenti.html:506
@@ -3067,27 +3106,27 @@ msgstr ""
 #: templates/components/tab_investimenti.html:539
 #: templates/components/tab_investimenti.html:547
 msgid "Assign"
-msgstr ""
+msgstr "Assegna"
 
 #: templates/components/tab_investimenti.html:511
 msgid "Operation Type"
-msgstr ""
+msgstr "Tipo operazione"
 
 #: templates/components/tab_investimenti.html:520
 msgid "Price per Share"
-msgstr "Prezzo Quota (€)"
+msgstr "Prezzo Quota"
 
 #: templates/components/tab_investimenti.html:528
 msgid "Quantity"
-msgstr ""
+msgstr "Quantità"
 
 #: templates/components/tab_investimenti.html:536
 msgid "Fees"
-msgstr "Commissioni (€):"
+msgstr "Commissioni"
 
 #: templates/components/tab_investimenti.html:544
 msgid "Total Value"
-msgstr "Valore Totale Attuale"
+msgstr "Valore Totale"
 
 #: templates/components/tab_investimenti.html:563
 #: templates/components/tab_wallet.html:384
@@ -3112,7 +3151,7 @@ msgid "Add activity"
 msgstr "Aggiungi attività"
 
 #: templates/components/tab_partitaiva.html:42
-#: templates/components/tab_settings.html:256
+#: templates/components/tab_settings.html:254
 msgid "Reference Year"
 msgstr "Anno di Riferimento"
 
@@ -3120,14 +3159,6 @@ msgstr "Anno di Riferimento"
 #: templates/components/tab_partitaiva.html:201
 msgid "Income Documents"
 msgstr "Documenti di entrata"
-
-#: templates/components/tab_partitaiva.html:60
-#: templates/components/tab_partitaiva.html:289
-#: templates/components/tab_veicoli.html:80
-#: templates/components/tab_veicoli.html:293
-#: templates/components/tab_wallet.html:160
-msgid "Expenses"
-msgstr "Uscite"
 
 #: templates/components/tab_partitaiva.html:64
 #: templates/components/tab_partitaiva.html:349
@@ -3157,6 +3188,8 @@ msgid ""
 "Threshold progress, collected revenue, estimated load and accrual gap for"
 " the selected year."
 msgstr ""
+"Avanzamento soglia, ricavi incassati, carico stimato e gap di "
+"accantonamento per l'anno selezionato."
 
 #: templates/components/tab_partitaiva.html:94
 msgid "Edit Activity"
@@ -3254,6 +3287,8 @@ msgid ""
 "Invoices and receipts. The collection date drives the cash-based revenue "
 "used for thresholds and taxes."
 msgstr ""
+"Fatture e ricevute. La data di incasso determina i ricavi per cassa usati"
+" per soglie e imposte."
 
 #: templates/components/tab_partitaiva.html:206
 msgid "New Document"
@@ -3336,6 +3371,8 @@ msgid ""
 "Costs of the activity. In the flat-rate regime they do not reduce the tax"
 " base but they matter for real profitability."
 msgstr ""
+"Costi dell'attività. Nel regime forfettario non riducono l'imponibile ma "
+"incidono sulla redditività reale."
 
 #: templates/components/tab_partitaiva.html:294
 #: templates/components/tab_veicoli.html:340
@@ -3345,7 +3382,7 @@ msgstr "Nuova spesa"
 #: templates/components/tab_partitaiva.html:299
 #: templates/components/tab_partitaiva.html:419
 #: templates/components/tab_partitaiva.html:461
-#: templates/components/tab_stipendi.html:547
+#: templates/components/tab_stipendi.html:545
 #: templates/components/tab_wallet.html:288
 msgid "Amount (€)"
 msgstr "Importo (€)"
@@ -3354,16 +3391,6 @@ msgstr "Importo (€)"
 #: templates/components/tab_partitaiva.html:331
 msgid "Supplier"
 msgstr "Fornitore"
-
-#: templates/components/tab_partitaiva.html:302
-#: templates/components/tab_partitaiva.html:332
-#: templates/components/tab_settings.html:308
-#: templates/components/tab_veicoli.html:347
-#: templates/components/tab_veicoli.html:373
-#: templates/components/tab_wallet.html:280
-#: templates/components/tab_wallet.html:373
-msgid "Category"
-msgstr "Categoria"
 
 #: templates/components/tab_partitaiva.html:304
 #: templates/components/tab_partitaiva.html:334
@@ -3381,7 +3408,7 @@ msgid "One-off"
 msgstr "Una tantum"
 
 #: templates/components/tab_partitaiva.html:308
-#: templates/components/tab_veicoli.html:514
+#: templates/components/tab_veicoli.html:511
 msgid "Monthly"
 msgstr "Mensile"
 
@@ -3401,9 +3428,9 @@ msgstr "Elenco spese"
 #: templates/components/tab_partitaiva.html:475
 #: templates/components/tab_partitaiva.html:498
 #: templates/components/tab_partitaiva.html:533
-#: templates/components/tab_prestiti.html:623
-#: templates/components/tab_prestiti.html:696
-#: templates/components/tab_stipendi.html:528
+#: templates/components/tab_prestiti.html:622
+#: templates/components/tab_prestiti.html:695
+#: templates/components/tab_stipendi.html:526
 #: templates/components/tab_veicoli.html:374
 #: templates/components/tab_wallet.html:373
 msgid "Amount"
@@ -3414,6 +3441,8 @@ msgid ""
 "Parameters are valid per year: changing a rule never alters historical "
 "data."
 msgstr ""
+"I parametri valgono per anno: modificare una regola non altera i dati "
+"storici."
 
 #: templates/components/tab_partitaiva.html:355
 msgid "Parameters for the Selected Year"
@@ -3560,11 +3589,6 @@ msgstr "Valuta"
 msgid "New Tax Payment"
 msgstr "Nuovo pagamento fiscale"
 
-#: templates/components/tab_partitaiva.html:418
-#: templates/components/tab_partitaiva.html:495
-msgid "Payment Date"
-msgstr "Data pagamento"
-
 #: templates/components/tab_partitaiva.html:423
 msgid "Substitute tax"
 msgstr "Imposta sostitutiva"
@@ -3638,6 +3662,8 @@ msgid ""
 " the selected year. Generated rows replace the previous generated ones; "
 "manual deadlines are preserved."
 msgstr ""
+"Acconti e saldo sono stimati dai parametri dell'anno selezionato. Le "
+"righe generate sostituiscono le precedenti; le scadenze manuali restano."
 
 #: templates/components/tab_partitaiva.html:525
 #: templates/components/tab_partitaiva.html:632
@@ -3647,7 +3673,7 @@ msgstr "Scadenza manuale"
 #: templates/components/tab_partitaiva.html:535
 #: templates/components/tab_partitaiva.html:648
 #: templates/components/tab_veicoli.html:277
-#: templates/components/tab_veicoli.html:586
+#: templates/components/tab_veicoli.html:583
 msgid "Reminder"
 msgstr "Promemoria"
 
@@ -3656,6 +3682,8 @@ msgid ""
 "Simulate an extra future revenue and see the effect on threshold, taxes "
 "and net income."
 msgstr ""
+"Simula un ricavo futuro aggiuntivo e verifica l'effetto su soglia, "
+"imposte e netto."
 
 #: templates/components/tab_partitaiva.html:553
 msgid "What If"
@@ -3730,10 +3758,10 @@ msgid "Active"
 msgstr "Attiva"
 
 #: templates/components/tab_partitaiva.html:637
-#: templates/components/tab_veicoli.html:598
-#: templates/components/tab_veicoli.html:680
-#: templates/components/tab_veicoli.html:733
-#: templates/components/tab_veicoli.html:776
+#: templates/components/tab_veicoli.html:595
+#: templates/components/tab_veicoli.html:677
+#: templates/components/tab_veicoli.html:730
+#: templates/components/tab_veicoli.html:773
 msgid "Date *"
 msgstr "Data *"
 
@@ -3751,19 +3779,19 @@ msgstr "es. 7 giorni prima"
 
 #: templates/components/tab_prestiti.html:4
 msgid "Loan Group:"
-msgstr "Gruppo Bollette:"
+msgstr "Gruppo Prestiti:"
 
 #: templates/components/tab_prestiti.html:6
 msgid "New Group"
-msgstr "Nuovo Gruppo Bollette"
+msgstr "Nuovo Gruppo"
 
 #: templates/components/tab_prestiti.html:7
 msgid "Rename Group"
-msgstr "Rinomina Gruppo Bollette"
+msgstr "Rinomina Gruppo"
 
 #: templates/components/tab_prestiti.html:8
 msgid "Delete Group"
-msgstr "Elimina Gruppo Bollette"
+msgstr "Elimina Gruppo"
 
 #: templates/components/tab_prestiti.html:10
 msgid "Ask AI about your loans"
@@ -3771,11 +3799,11 @@ msgstr "Chiedi all'AI sui tuoi prestiti e mutui"
 
 #: templates/components/tab_prestiti.html:31
 msgid "Active Loan"
-msgstr "Azioni"
+msgstr "Prestito attivo"
 
 #: templates/components/tab_prestiti.html:36
 msgid "Add loan"
-msgstr "Aggiungi Bolletta"
+msgstr "Aggiungi prestito"
 
 #: templates/components/tab_prestiti.html:76
 msgid "Progress Dashboard"
@@ -3787,7 +3815,7 @@ msgstr "Simulatore Risparmio"
 
 #: templates/components/tab_prestiti.html:84
 msgid "Record & History"
-msgstr "Storico Transazioni"
+msgstr "Registra & Storico"
 
 #: templates/components/tab_prestiti.html:88
 msgid "Amortization Schedule"
@@ -3803,11 +3831,11 @@ msgstr "Caricamento dettagli prestito..."
 
 #: templates/components/tab_prestiti.html:109
 msgid "Remaining Capital"
-msgstr "Dati mancanti"
+msgstr "Capitale Residuo"
 
 #: templates/components/tab_prestiti.html:113
 msgid "Returned Capital"
-msgstr "Capitale Investito"
+msgstr "Capitale Restituito"
 
 #: templates/components/tab_prestiti.html:120
 msgid "Paid Interest"
@@ -3822,8 +3850,8 @@ msgid "Savings Achieved"
 msgstr "Risparmi Conseguiti"
 
 #: templates/components/tab_prestiti.html:132
-msgid "Mesi Rimanenti"
-msgstr ""
+msgid "Remaining Months"
+msgstr "Mesi Rimanenti"
 
 #: templates/components/tab_prestiti.html:140
 msgid "Repayment Status Breakdown"
@@ -3847,16 +3875,16 @@ msgstr "Tasso Nominale (TAN)"
 
 #: templates/components/tab_prestiti.html:166
 msgid "Contractual Duration"
-msgstr "Durata Max:"
+msgstr "Durata Contrattuale"
 
 #: templates/components/tab_prestiti.html:170
 msgid "Calculated Monthly Payment"
 msgstr "Rata Mensile Calcolata"
 
 #: templates/components/tab_prestiti.html:174
-#: templates/components/tab_prestiti.html:536
+#: templates/components/tab_prestiti.html:535
 msgid "Start Date"
-msgstr "Saldo Inizio Periodo"
+msgstr "Data Inizio"
 
 #: templates/components/tab_prestiti.html:178
 msgid "Expected Maturity"
@@ -3871,6 +3899,8 @@ msgid ""
 "Check the impact of extra repayments on the calculation of future "
 "interest and on term reduction."
 msgstr ""
+"Verifica l'impatto dei rimborsi extra sul calcolo degli interessi futuri "
+"e sulla riduzione della durata."
 
 #: templates/components/tab_prestiti.html:195
 msgid "Set Simulation Parameters"
@@ -3893,7 +3923,7 @@ msgid "Fixed Monthly Payment Increase (€)"
 msgstr "Aumento Rata Mensile Fissa (€)"
 
 #: templates/components/tab_prestiti.html:207
-#: templates/components/tab_veicoli.html:640
+#: templates/components/tab_veicoli.html:637
 msgid "e.g., 100"
 msgstr "Esempio: 100"
 
@@ -3910,69 +3940,67 @@ msgid "Reduce Payment (Keep term unchanged)"
 msgstr "Riduci Rata (Tieni durata invariata)"
 
 #: templates/components/tab_prestiti.html:220
-msgid "Investimento Alternativo (Confronto)"
-msgstr ""
+msgid "Alternative Investment (Comparison)"
+msgstr "Investimento Alternativo (Confronto)"
 
 #: templates/components/tab_prestiti.html:224
-msgid "Strumento di Investimento / Tassazione"
-msgstr ""
+msgid "Investment Instrument / Taxation"
+msgstr "Strumento di Investimento / Tassazione"
 
 #: templates/components/tab_prestiti.html:226
 #, python-format
-msgid "Obbligazioni Statali (Tassazione 12.5%%)"
-msgstr ""
+msgid "Government Bonds (12.5%% Tax)"
+msgstr "Obbligazioni Statali (Tassazione 12.5%%)"
 
 #: templates/components/tab_prestiti.html:227
 #, python-format
-msgid "Obbligazioni Corporate (Tassazione 26%%)"
-msgstr ""
+msgid "Corporate Bonds (26%% Tax)"
+msgstr "Obbligazioni Corporate (Tassazione 26%%)"
 
 #: templates/components/tab_prestiti.html:228
 #, python-format
-msgid "ETF / Azioni (Tassazione 26%%)"
-msgstr ""
-
-#: templates/components/tab_prestiti.html:229
-msgid "Personalizzato"
-msgstr "Personalizza"
+msgid "ETFs / Stocks (26%% Tax)"
+msgstr "ETF / Azioni (Tassazione 26%%)"
 
 #: templates/components/tab_prestiti.html:234
 #, python-format
-msgid "Aliquota Tassazione Personalizzata (%%)"
-msgstr ""
+msgid "Custom Tax Rate (%%)"
+msgstr "Aliquota Tassazione Personalizzata (%%)"
 
 #: templates/components/tab_prestiti.html:239
 #, python-format
-msgid "Rendimento Annuo Lordo Atteso (%%)"
-msgstr ""
+msgid "Expected Gross Annual Return (%%)"
+msgstr "Rendimento Annuo Lordo Atteso (%%)"
 
 #: templates/components/tab_prestiti.html:240
 msgid "e.g. 4.0"
-msgstr "Esempio: 45"
+msgstr "Es: 4.0"
 
 #: templates/components/tab_prestiti.html:245
-msgid "Durata Investimento (Anni)"
-msgstr ""
+msgid "Investment Duration (Years)"
+msgstr "Durata Investimento (Anni)"
 
 #: templates/components/tab_prestiti.html:247
-msgid "Usa durata residua mutuo"
-msgstr ""
+msgid "Use remaining loan term"
+msgstr "Usa durata residua mutuo"
 
 #: templates/components/tab_prestiti.html:250
 msgid "e.g. 10"
-msgstr "Esempio: 120"
+msgstr "Es: 10"
 
 #: templates/components/tab_prestiti.html:256
 #, python-format
-msgid "Detrazione IRPEF 19%% su interessi mutuo (es. Prima Casa)"
-msgstr ""
+msgid "19%% IRPEF deduction on mortgage interest (e.g. Primary Home)"
+msgstr "Detrazione IRPEF 19%% su interessi mutuo (es. Prima Casa)"
 
 #: templates/components/tab_prestiti.html:259
 #, python-format
 msgid ""
+"Reducing mortgage interest via early repayment reduces the 19%% IRPEF "
+"deduction (max €4,000/year of interest)."
+msgstr ""
 "Riducendo gli interessi del mutuo con l'estinzione anticipata, si riduce "
 "la detrazione IRPEF del 19%% (max 4.000€/anno d'interessi)."
-msgstr ""
 
 #: templates/components/tab_prestiti.html:268
 msgid "Comparative Simulation Results"
@@ -3991,45 +4019,45 @@ msgid "New Maturity Date"
 msgstr "Nuova Scadenza"
 
 #: templates/components/tab_prestiti.html:294
-msgid "Convenienza: Estinzione VS Investimento"
-msgstr ""
+msgid "Comparison: Early Repayment vs Investment"
+msgstr "Convenienza: Estinzione VS Investimento"
 
 #: templates/components/tab_prestiti.html:310
-msgid "Estinzione Anticipata Mutuo"
-msgstr ""
+msgid "Early Mortgage Repayment"
+msgstr "Estinzione Anticipata Mutuo"
 
 #: templates/components/tab_prestiti.html:314
-msgid "Risparmio Interessi Lordo:"
-msgstr ""
+msgid "Gross Interest Saved:"
+msgstr "Risparmio Interessi Lordo:"
 
 #: templates/components/tab_prestiti.html:318
 #, python-format
-msgid "Persa Detrazione IRPEF (19%%):"
-msgstr ""
+msgid "Lost IRPEF Deduction (19%%):"
+msgstr "Persa Detrazione IRPEF (19%%):"
 
 #: templates/components/tab_prestiti.html:323
-msgid "Beneficio Netto Estinzione:"
-msgstr ""
+msgid "Net Repayment Benefit:"
+msgstr "Beneficio Netto Estinzione:"
 
 #: templates/components/tab_prestiti.html:333
-msgid "Investimento Alternativo"
-msgstr ""
+msgid "Alternative Investment"
+msgstr "Investimento Alternativo"
 
 #: templates/components/tab_prestiti.html:337
-msgid "Capitale Investito Totale:"
-msgstr "Tassa Capital Gain:"
+msgid "Total Invested Capital:"
+msgstr "Capitale Investito Totale:"
 
 #: templates/components/tab_prestiti.html:341
-msgid "Rendimento Lordo Accumulato:"
-msgstr ""
+msgid "Gross Accumulated Return:"
+msgstr "Rendimento Lordo Accumulato:"
 
 #: templates/components/tab_prestiti.html:345
-msgid "Tasse Plusvalenza:"
-msgstr ""
+msgid "Capital Gains Tax:"
+msgstr "Tasse Plusvalenza:"
 
 #: templates/components/tab_prestiti.html:350
-msgid "Guadagno Netto Investimento:"
-msgstr ""
+msgid "Net Investment Gain:"
+msgstr "Guadagno Netto Investimento:"
 
 #: templates/components/tab_prestiti.html:364
 msgid "Recording & Payment History"
@@ -4040,6 +4068,8 @@ msgid ""
 "Record regular payments (monthly installments) or extraordinary "
 "repayments (partial early redemptions)."
 msgstr ""
+"Registra pagamenti ordinari (rate mensili) o rimborsi straordinari "
+"(estinzioni parziali anticipate)."
 
 #: templates/components/tab_prestiti.html:372
 msgid "Record Movement"
@@ -4050,8 +4080,8 @@ msgid "Payment Date *"
 msgstr "Data Pagamento *"
 
 #: templates/components/tab_prestiti.html:380
-#: templates/components/tab_prestiti.html:668
-#: templates/components/tab_veicoli.html:792
+#: templates/components/tab_prestiti.html:667
+#: templates/components/tab_veicoli.html:789
 msgid "Amount (€) *"
 msgstr "Importo (€) *"
 
@@ -4077,7 +4107,7 @@ msgid "Extraordinary Early Repayment"
 msgstr "Rimborso Anticipato Straordinario"
 
 #: templates/components/tab_prestiti.html:392
-#: templates/components/tab_stipendi.html:502
+#: templates/components/tab_stipendi.html:500
 msgid "Notes (optional)"
 msgstr "Note (opzionale)"
 
@@ -4094,6 +4124,8 @@ msgid ""
 "Upload the bank statement in PDF from the intermediary to automatically "
 "detect and import payments."
 msgstr ""
+"Carica l'estratto conto in PDF dell'intermediario per rilevare e "
+"importare automaticamente i pagamenti."
 
 #: templates/components/tab_prestiti.html:411
 msgid "Analysis in progress with Gemini... ⏳"
@@ -4101,154 +4133,148 @@ msgstr "Analisi in corso con Gemini... ⏳"
 
 #: templates/components/tab_prestiti.html:418
 msgid "Upload a CSV file containing your payment history to import them."
-msgstr ""
+msgstr "Carica un file CSV contenente lo storico dei pagamenti per importarli."
 
 #: templates/components/tab_prestiti.html:421
 msgid "Custom CSV Import"
-msgstr "Importazione PDF Personalizzata"
+msgstr "Importazione CSV Personalizzata"
 
 #: templates/components/tab_prestiti.html:429
 msgid "Registered Transactions History"
-msgstr "Storico Transazioni"
+msgstr "Storico Movimenti Registrati"
 
 #: templates/components/tab_prestiti.html:455
 msgid "Detailed Amortization Schedule"
 msgstr "Piano di Ammortamento Dettagliato"
 
-#: templates/components/tab_prestiti.html:456
-msgid ""
-"View the calculated monthly amortization schedule for the loan, "
-"integrating the registered extra repayments."
-msgstr ""
-
-#: templates/components/tab_prestiti.html:461
+#: templates/components/tab_prestiti.html:460
 msgid "List of Projected Monthly Installments"
 msgstr "Elenco Rate Mensili Proiettate"
 
-#: templates/components/tab_prestiti.html:468
+#: templates/components/tab_prestiti.html:467
 msgid "Maturity"
 msgstr "Scadenza"
 
-#: templates/components/tab_prestiti.html:469
+#: templates/components/tab_prestiti.html:468
 msgid "Rate (TAN)"
 msgstr "Tasso Nominale (TAN)"
 
-#: templates/components/tab_prestiti.html:470
+#: templates/components/tab_prestiti.html:469
 msgid "Interest Share"
-msgstr "N Quote"
+msgstr "Quota Interessi"
+
+#: templates/components/tab_prestiti.html:470
+msgid "Capital Share"
+msgstr "Quota Capitale"
 
 #: templates/components/tab_prestiti.html:471
-msgid "Capital Share"
-msgstr "Metriche di Capitale"
-
-#: templates/components/tab_prestiti.html:472
 msgid "Extra Repayment"
 msgstr "Extra Rimborso"
 
-#: templates/components/tab_prestiti.html:473
+#: templates/components/tab_prestiti.html:472
 msgid "Total Installment"
-msgstr "Valore Totale Attuale"
+msgstr "Rata Totale"
 
-#: templates/components/tab_prestiti.html:474
+#: templates/components/tab_prestiti.html:473
 msgid "Remaining Debt"
-msgstr "Dati mancanti"
+msgstr "Debito Residuo"
 
-#: templates/components/tab_prestiti.html:489
+#: templates/components/tab_prestiti.html:488
 msgid "My Loans & Financed Capital"
 msgstr "I Miei Prestiti & Finanziamenti"
 
-#: templates/components/tab_prestiti.html:491
+#: templates/components/tab_prestiti.html:490
 msgid "Import loans backup"
 msgstr "Importa backup prestiti"
 
-#: templates/components/tab_prestiti.html:491
+#: templates/components/tab_prestiti.html:490
 msgid "Import"
-msgstr "Importa CSV"
+msgstr "Importa"
 
-#: templates/components/tab_prestiti.html:492
+#: templates/components/tab_prestiti.html:491
 msgid "Export loans backup"
 msgstr "Esporta backup prestiti"
 
-#: templates/components/tab_prestiti.html:492
+#: templates/components/tab_prestiti.html:491
 msgid "Export"
-msgstr "Esporta CSV"
+msgstr "Esporta"
 
-#: templates/components/tab_prestiti.html:493
-#: templates/components/tab_prestiti.html:509
+#: templates/components/tab_prestiti.html:492
+#: templates/components/tab_prestiti.html:508
 msgid "New Loan"
-msgstr "Prestiti"
+msgstr "Nuovo Prestito"
 
-#: templates/components/tab_prestiti.html:516
+#: templates/components/tab_prestiti.html:515
 msgid "Loan Name *"
 msgstr "Nome Prestito *"
 
-#: templates/components/tab_prestiti.html:517
+#: templates/components/tab_prestiti.html:516
 msgid "e.g., Home Mortgage, Auto Loan..."
 msgstr "Esempio: Mutuo Casa, Prestito Auto..."
 
-#: templates/components/tab_prestiti.html:522
+#: templates/components/tab_prestiti.html:521
 msgid "Financed Capital (€) *"
-msgstr "Capitale Investito"
+msgstr "Capitale Finanziato (€) *"
 
-#: templates/components/tab_prestiti.html:523
-#: templates/components/tab_veicoli.html:1003
+#: templates/components/tab_prestiti.html:522
+#: templates/components/tab_veicoli.html:1000
 msgid "e.g., 15000"
 msgstr "Esempio: 15000"
 
-#: templates/components/tab_prestiti.html:526
+#: templates/components/tab_prestiti.html:525
 #, python-format
 msgid "Nominal Annual Rate - TAN (%%) *"
 msgstr "Tasso Annuo Nominale - TAN (%%) *"
 
-#: templates/components/tab_prestiti.html:527
+#: templates/components/tab_prestiti.html:526
 msgid "e.g., 3.5"
 msgstr "Esempio: 3.5"
 
-#: templates/components/tab_prestiti.html:532
+#: templates/components/tab_prestiti.html:531
 msgid "Loan Duration (Months) *"
 msgstr "Durata Finanziamento (Mesi) *"
 
-#: templates/components/tab_prestiti.html:533
+#: templates/components/tab_prestiti.html:532
 msgid "e.g., 120"
 msgstr "Esempio: 120"
 
-#: templates/components/tab_prestiti.html:542
+#: templates/components/tab_prestiti.html:541
 msgid "Rate Type *"
 msgstr "Tipo Tasso *"
 
-#: templates/components/tab_prestiti.html:544
+#: templates/components/tab_prestiti.html:543
 msgid "Fixed Rate"
 msgstr "Tasso Fisso"
 
-#: templates/components/tab_prestiti.html:545
+#: templates/components/tab_prestiti.html:544
 msgid "Variable Rate"
 msgstr "Tasso Variabile"
 
-#: templates/components/tab_prestiti.html:549
+#: templates/components/tab_prestiti.html:548
 msgid "Contractual Monthly Installment (€ - optional)"
 msgstr "Rata Mensile Contrattuale (€ - opzionale)"
 
-#: templates/components/tab_prestiti.html:550
+#: templates/components/tab_prestiti.html:549
 msgid "Leave blank for automatic calculation"
 msgstr "Lascia vuoto per calcolo automatico"
 
-#: templates/components/tab_prestiti.html:555
+#: templates/components/tab_prestiti.html:554
 msgid "Additional Monthly Charges (€)"
 msgstr "Quota Mensile Aggiuntiva (€)"
 
-#: templates/components/tab_prestiti.html:556
+#: templates/components/tab_prestiti.html:555
 msgid "e.g., 2.03 for insurance/fees"
 msgstr "es. 2.03 per assicurazione/spese"
 
-#: templates/components/tab_prestiti.html:559
+#: templates/components/tab_prestiti.html:558
 msgid "Payment Day of the Month"
 msgstr "Giorno del mese di pagamento"
 
-#: templates/components/tab_prestiti.html:561
+#: templates/components/tab_prestiti.html:560
 msgid "Last day of the month"
 msgstr "Ultimo del mese"
 
-#: templates/components/tab_prestiti.html:597
+#: templates/components/tab_prestiti.html:596
 msgid ""
 "For variable rate loans, you can record interest rate updates in the "
 "'Record & History' tab using 'Interest Rate Change (TAN)'."
@@ -4257,66 +4283,55 @@ msgstr ""
 "tasso nella scheda 'Registrazione & Storico' usando 'Variazione Tasso "
 "(TAN)'."
 
-#: templates/components/tab_prestiti.html:601
+#: templates/components/tab_prestiti.html:600
 msgid "Save Loan"
-msgstr "Salva"
+msgstr "Salva Prestito"
 
-#: templates/components/tab_prestiti.html:611
+#: templates/components/tab_prestiti.html:610
 msgid "Review Detected Transactions"
-msgstr "Elimina transazioni selezionate"
+msgstr "Verifica Movimenti Rilevati"
 
-#: templates/components/tab_prestiti.html:615
+#: templates/components/tab_prestiti.html:614
 msgid ""
 "The following transactions were detected in the PDF file. Select those "
 "you want to import into the active loan."
 msgstr ""
+"Nel file PDF sono stati rilevati i seguenti movimenti. Seleziona quelli "
+"che vuoi importare nel prestito attivo."
 
-#: templates/components/tab_prestiti.html:664
+#: templates/components/tab_prestiti.html:663
 msgid "Date (YYYY-MM-DD or DD/MM/YYYY) *"
 msgstr "Data (AAAA-MM-GG o GG/MM/AAAA) *"
 
-#: templates/components/tab_prestiti.html:672
+#: templates/components/tab_prestiti.html:671
 msgid "Type *"
 msgstr "Tipo *"
 
-#: templates/components/tab_prestiti.html:717
+#: templates/components/tab_prestiti.html:716
 msgid "Map Loan CSV Columns"
 msgstr "Mappa Colonne CSV Prestito"
 
-#: templates/components/tab_settings.html:4
-msgid "Manage application general preferences and dashboard visibility."
-msgstr ""
-
-#: templates/components/tab_settings.html:17
+#: templates/components/tab_settings.html:16
 msgid "Tab Visibility"
-msgstr ""
+msgstr "Visibilità Tab"
 
-#: templates/components/tab_settings.html:19
+#: templates/components/tab_settings.html:18
 msgid "Select which tabs you want to show in the navigation bar."
-msgstr ""
+msgstr "Seleziona quali tab mostrare nella barra di navigazione."
 
-#: templates/components/tab_settings.html:28
-#: templates/components/tab_settings.html:71 templates/components/tabs.html:4
-msgid "Income/Expenses (Wallet)"
-msgstr "Entrate/Spese (Wallet)"
-
-#: templates/components/tab_settings.html:64
+#: templates/components/tab_settings.html:63
 msgid "General Preferences"
-msgstr ""
+msgstr "Preferenze Generali"
 
-#: templates/components/tab_settings.html:68
+#: templates/components/tab_settings.html:67
 msgid "Landing Tab"
-msgstr ""
+msgstr "Tab Iniziale"
 
-#: templates/components/tab_settings.html:79
-msgid "Choose which tab is displayed by default when you open CoTrack."
-msgstr "Scegli quale tab visualizzare di default quando apri CoTrack."
-
-#: templates/components/tab_settings.html:88
+#: templates/components/tab_settings.html:86
 msgid "AI Assistant & Engine"
 msgstr "Assistente e Motore AI"
 
-#: templates/components/tab_settings.html:93
+#: templates/components/tab_settings.html:91
 msgid ""
 "Select which AI provider powers the tab assistant, portfolio diagnostics,"
 " and document analysis. Only providers configured with valid API keys in "
@@ -4326,23 +4341,23 @@ msgstr ""
 "portafoglio e l'analisi dei documenti. Sono disponibili solo i provider "
 "con chiavi API valide nel file .env."
 
-#: templates/components/tab_settings.html:97
+#: templates/components/tab_settings.html:95
 msgid "Active AI Provider:"
-msgstr "Azioni"
+msgstr "Provider AI attivo:"
 
-#: templates/components/tab_settings.html:99
+#: templates/components/tab_settings.html:97
 msgid "Loading available providers..."
-msgstr "Caricamento dettagli prestito..."
+msgstr "Caricamento provider disponibili..."
 
-#: templates/components/tab_settings.html:114
+#: templates/components/tab_settings.html:112
 msgid "Email Notifications & Schedules"
 msgstr "Notifiche Email & Schedulazioni"
 
-#: templates/components/tab_settings.html:116
+#: templates/components/tab_settings.html:114
 msgid "Automated Tasks"
-msgstr "Regole di Trigger Automatico Wallet"
+msgstr "Attività Automatiche"
 
-#: templates/components/tab_settings.html:120
+#: templates/components/tab_settings.html:118
 msgid ""
 "Choose recipient email addresses for automatic notifications and "
 "scheduled reports. If left blank, notifications are sent to your account "
@@ -4352,36 +4367,36 @@ msgstr ""
 " i report schedulati. Se lasciati vuoti, le notifiche verranno inviate "
 "all'email del tuo account."
 
-#: templates/components/tab_settings.html:128
-#: templates/components/tab_settings.html:245
+#: templates/components/tab_settings.html:126
+#: templates/components/tab_settings.html:243
 msgid "Annual Financial Report"
 msgstr "Resoconto Finanziario Annuale"
 
-#: templates/components/tab_settings.html:131
+#: templates/components/tab_settings.html:129
 msgid "Every 31 Dec at 21:00"
 msgstr "Ogni 31 Dic alle 21:00"
 
-#: templates/components/tab_settings.html:135
+#: templates/components/tab_settings.html:133
 msgid "Consolidated financial report calculated from all active tabs without AI."
 msgstr ""
 "Resoconto finanziario consolidato calcolato da tutti i tab attivi senza "
 "AI."
 
-#: templates/components/tab_settings.html:137
-#: templates/components/tab_settings.html:153
-#: templates/components/tab_settings.html:169
+#: templates/components/tab_settings.html:135
+#: templates/components/tab_settings.html:151
+#: templates/components/tab_settings.html:167
 msgid "Default: your account email"
 msgstr "Predefinita: email del tuo account"
 
-#: templates/components/tab_settings.html:144
+#: templates/components/tab_settings.html:142
 msgid "Vehicle Reminders"
-msgstr "Sveglie"
+msgstr "Promemoria Veicoli"
 
-#: templates/components/tab_settings.html:147
+#: templates/components/tab_settings.html:145
 msgid "Daily at 08:00"
 msgstr "Ogni giorno alle 08:00"
 
-#: templates/components/tab_settings.html:151
+#: templates/components/tab_settings.html:149
 msgid ""
 "Alerts for maintenance deadlines, inspections, revisions, or mileage "
 "thresholds."
@@ -4389,34 +4404,34 @@ msgstr ""
 "Avvisi per scadenze di manutenzione, revisioni, tagliandi o soglie "
 "chilometriche."
 
-#: templates/components/tab_settings.html:160
+#: templates/components/tab_settings.html:158
 msgid "Vehicle Recall Alerts"
 msgstr "Allerte Richiami Veicoli"
 
-#: templates/components/tab_settings.html:163
+#: templates/components/tab_settings.html:161
 msgid "Monthly on 1st at 04:00"
-msgstr "Tendenza del saldo"
+msgstr "Ogni 1° del mese alle 04:00"
 
-#: templates/components/tab_settings.html:167
+#: templates/components/tab_settings.html:165
 msgid "Automated check of VIN safety recall campaigns (e.g. Škoda / VAG)."
 msgstr ""
 "Controllo automatico delle campagne di richiamo di sicurezza tramite VIN "
 "(es. Škoda / VAG)."
 
-#: templates/components/tab_settings.html:174
+#: templates/components/tab_settings.html:172
 msgid "Save Notification Emails"
 msgstr "Salva Email Notifiche"
 
-#: templates/components/tab_settings.html:189
+#: templates/components/tab_settings.html:187
 msgid "BudgetBakers Integration"
 msgstr "Integrazione BudgetBakers"
 
-#: templates/components/tab_settings.html:191
+#: templates/components/tab_settings.html:189
 #: templates/components/tab_wallet.html:253
 msgid "Checking..."
 msgstr "Verifica in corso..."
 
-#: templates/components/tab_settings.html:195
+#: templates/components/tab_settings.html:193
 msgid ""
 "Configure BudgetBakers API Token to automatically sync previous month "
 "transactions on the 20th of every month."
@@ -4424,43 +4439,46 @@ msgstr ""
 "Configura il token API di BudgetBakers per sincronizzare automaticamente "
 "le transazioni del mese precedente il 20 di ogni mese."
 
-#: templates/components/tab_settings.html:199
+#: templates/components/tab_settings.html:197
 msgid "API Token / Bearer Token"
 msgstr "Token API / Bearer Token"
 
-#: templates/components/tab_settings.html:201
+#: templates/components/tab_settings.html:199
 msgid "Paste BudgetBakers token here..."
 msgstr "Incolla qui il token BudgetBakers..."
 
-#: templates/components/tab_settings.html:215
+#: templates/components/tab_settings.html:213
 msgid "Wallet Automated Triggers"
 msgstr "Regole di Trigger Automatico Wallet"
 
-#: templates/components/tab_settings.html:219
+#: templates/components/tab_settings.html:217
 msgid "Apply to Existing"
 msgstr "Applica a Esistenti"
 
-#: templates/components/tab_settings.html:222
-#: templates/components/tab_settings.html:286
+#: templates/components/tab_settings.html:220
+#: templates/components/tab_settings.html:284
 msgid "New Trigger Rule"
 msgstr "Nuova Regola Trigger"
 
-#: templates/components/tab_settings.html:228
+#: templates/components/tab_settings.html:226
 msgid ""
 "Automatically route and record transactions into other tabs (Salaries, "
 "Loans, Bills, Vehicles, Pension Funds) when an incoming Wallet "
 "transaction matches specific conditions."
 msgstr ""
+"Smista e registra automaticamente le transazioni negli altri tab "
+"(Stipendi, Prestiti, Bollette, Veicoli, Fondi Pensione) quando un "
+"movimento Wallet soddisfa determinate condizioni."
 
-#: templates/components/tab_settings.html:233
+#: templates/components/tab_settings.html:231
 msgid "Loading trigger rules..."
 msgstr "Caricamento regole trigger..."
 
-#: templates/components/tab_settings.html:247
+#: templates/components/tab_settings.html:245
 msgid "Deterministic / No AI"
 msgstr "Deterministico / Senza AI"
 
-#: templates/components/tab_settings.html:251
+#: templates/components/tab_settings.html:249
 msgid ""
 "Generate a consolidated, easy-to-read annual report containing all "
 "numerical metrics from your active tabs (Salaries, Wallet, Bills, "
@@ -4473,202 +4491,203 @@ msgstr ""
 "Testa l'invio via email o visualizza l'anteprima direttamente nel "
 "browser."
 
-#: templates/components/tab_settings.html:265
+#: templates/components/tab_settings.html:263
 msgid "Recipient Email"
 msgstr "Email Destinatario"
 
-#: templates/components/tab_settings.html:272
+#: templates/components/tab_settings.html:270
 msgid "Preview in Browser"
 msgstr "Anteprima nel Browser"
 
-#: templates/components/tab_settings.html:275
+#: templates/components/tab_settings.html:273
 msgid "Send Test Email"
 msgstr "Invia Email di Test"
 
-#: templates/components/tab_settings.html:294
+#: templates/components/tab_settings.html:292
 msgid "Rule Name *"
-msgstr "Nome Prestito *"
+msgstr "Nome Regola *"
 
-#: templates/components/tab_settings.html:295
+#: templates/components/tab_settings.html:293
 msgid "e.g., Assegno Unico INPS"
 msgstr "es. Assegno Unico INPS"
 
-#: templates/components/tab_settings.html:300
+#: templates/components/tab_settings.html:298
 msgid "Trigger Condition (Wallet)"
-msgstr "Guidatore (opzionale)"
+msgstr "Condizione Trigger (Wallet)"
 
-#: templates/components/tab_settings.html:304
+#: templates/components/tab_settings.html:302
 msgid "Field to Check"
 msgstr "Campo da Verificare"
 
-#: templates/components/tab_settings.html:306
+#: templates/components/tab_settings.html:304
 msgid "Any Field (Note/Category/Account)"
 msgstr "Qualsiasi campo (Nota/Categoria/Conto)"
 
-#: templates/components/tab_settings.html:307
+#: templates/components/tab_settings.html:305
 msgid "Description / Note"
-msgstr "Descrizione Promemoria *"
+msgstr "Descrizione / Nota"
 
-#: templates/components/tab_settings.html:309
+#: templates/components/tab_settings.html:307
 #: templates/components/tab_wallet.html:222
 #: templates/components/tab_wallet.html:278
 #: templates/components/tab_wallet.html:373
+#: templates/components/tab_wallet.html:521
 msgid "Account"
 msgstr "Conto"
 
-#: templates/components/tab_settings.html:314
+#: templates/components/tab_settings.html:312
 msgid "Condition"
-msgstr "Contributo Ticker"
+msgstr "Condizione"
 
-#: templates/components/tab_settings.html:316
+#: templates/components/tab_settings.html:314
 msgid "Contains (case-insensitive)"
 msgstr "Contiene (case-insensitive)"
 
-#: templates/components/tab_settings.html:317
+#: templates/components/tab_settings.html:315
 msgid "Equals exactly"
 msgstr "Uguale esattamente"
 
-#: templates/components/tab_settings.html:318
+#: templates/components/tab_settings.html:316
 msgid "Starts with"
-msgstr "Saldo Inizio Periodo"
+msgstr "Inizia con"
 
-#: templates/components/tab_settings.html:319
+#: templates/components/tab_settings.html:317
 msgid "Regular Expression (Regex)"
 msgstr "Espressione Regolare (Regex)"
 
-#: templates/components/tab_settings.html:325
+#: templates/components/tab_settings.html:323
 msgid "Match Text / Keyword *"
 msgstr "Testo / Parola chiave *"
 
-#: templates/components/tab_settings.html:326
+#: templates/components/tab_settings.html:324
 msgid "e.g., ASSEGNO UNICO"
 msgstr "es. ASSEGNO UNICO"
 
-#: templates/components/tab_settings.html:332
+#: templates/components/tab_settings.html:330
 msgid "Target Action"
-msgstr "Sharpe Ratio"
+msgstr "Azione di Destinazione"
 
-#: templates/components/tab_settings.html:335
+#: templates/components/tab_settings.html:333
 msgid "Destination Tab *"
 msgstr "Tab di Destinazione *"
 
-#: templates/components/tab_settings.html:337
+#: templates/components/tab_settings.html:335
 msgid "Salaries (Stipendi)"
 msgstr "Stipendi"
 
-#: templates/components/tab_settings.html:338
+#: templates/components/tab_settings.html:336
 msgid "Loans (Prestiti)"
 msgstr "Prestiti"
 
-#: templates/components/tab_settings.html:339
+#: templates/components/tab_settings.html:337
 msgid "Bills (Bollette)"
 msgstr "Bollette"
 
-#: templates/components/tab_settings.html:340
+#: templates/components/tab_settings.html:338
 msgid "Vehicles (Veicoli)"
 msgstr "Veicoli"
 
-#: templates/components/tab_settings.html:341
+#: templates/components/tab_settings.html:339
 msgid "Pension Funds (Fondo Pensione)"
 msgstr "Fondo Pensione"
 
-#: templates/components/tab_settings.html:348
+#: templates/components/tab_settings.html:346
 msgid "Person Profile / Recipient *"
 msgstr "Profilo Persona / Destinatario *"
 
-#: templates/components/tab_settings.html:349
+#: templates/components/tab_settings.html:347
 msgid "e.g., Assegno Unico"
-msgstr ""
+msgstr "es. Assegno Unico"
 
-#: templates/components/tab_settings.html:356
+#: templates/components/tab_settings.html:354
 msgid "Select Loan"
-msgstr "Seleziona Tutto"
+msgstr "Seleziona Prestito"
 
-#: templates/components/tab_settings.html:364
+#: templates/components/tab_settings.html:362
 msgid "Bill Profile"
-msgstr "Prezzo (€)"
+msgstr "Profilo Bollette"
+
+#: templates/components/tab_settings.html:366
+msgid "Utility / Category"
+msgstr "Utenza / Categoria"
 
 #: templates/components/tab_settings.html:368
-msgid "Utility / Category"
-msgstr "Filtra per Categoria"
-
-#: templates/components/tab_settings.html:370
 msgid "Electricity (Luce)"
 msgstr "Luce"
 
-#: templates/components/tab_settings.html:372
+#: templates/components/tab_settings.html:370
 msgid "Water (Acqua)"
-msgstr "Tasso Nominale (TAN)"
+msgstr "Acqua"
 
-#: templates/components/tab_settings.html:373
+#: templates/components/tab_settings.html:371
 msgid "Waste (TARI)"
-msgstr "Tasso Nominale (TAN)"
+msgstr "Rifiuti (TARI)"
 
-#: templates/components/tab_settings.html:374
+#: templates/components/tab_settings.html:372
 msgid "Solar GSE - SSP"
 msgstr "Solare GSE - Scambio sul Posto (SSP)"
 
-#: templates/components/tab_settings.html:375
+#: templates/components/tab_settings.html:373
 msgid "Solar GSE - Conto Energia"
 msgstr "Solare GSE - Conto Energia"
 
-#: templates/components/tab_settings.html:376
+#: templates/components/tab_settings.html:374
 msgid "Solar GSE - Ritiro Dedicato (RID)"
 msgstr "Solare GSE - Ritiro Dedicato (RID)"
 
-#: templates/components/tab_settings.html:384
+#: templates/components/tab_settings.html:382
 msgid "Select Vehicle"
-msgstr "Veicoli"
+msgstr "Seleziona Veicolo"
 
-#: templates/components/tab_settings.html:388
-#: templates/components/tab_veicoli.html:580
+#: templates/components/tab_settings.html:386
+#: templates/components/tab_veicoli.html:577
 msgid "Activity Type"
 msgstr "Tipo Attività"
 
-#: templates/components/tab_settings.html:390
+#: templates/components/tab_settings.html:388
 #: templates/components/tab_veicoli.html:265
-#: templates/components/tab_veicoli.html:583
+#: templates/components/tab_veicoli.html:580
 #: templates/components/tab_wallet.html:284
 #: templates/components/tab_wallet.html:409
 msgid "Expense"
 msgstr "Uscite"
 
-#: templates/components/tab_settings.html:391
+#: templates/components/tab_settings.html:389
 #: templates/components/tab_veicoli.html:261
-#: templates/components/tab_veicoli.html:582
+#: templates/components/tab_veicoli.html:579
 msgid "Refueling"
 msgstr "Rifornimento"
 
-#: templates/components/tab_settings.html:392
+#: templates/components/tab_settings.html:390
 #: templates/components/tab_veicoli.html:269
 #: templates/components/tab_veicoli.html:400
-#: templates/components/tab_veicoli.html:584
+#: templates/components/tab_veicoli.html:581
 msgid "Maintenance"
 msgstr "Manutenzione"
 
-#: templates/components/tab_settings.html:400
+#: templates/components/tab_settings.html:398
 msgid "Select Pension Fund"
-msgstr "Nuovo Fondo Pensione"
+msgstr "Seleziona Fondo Pensione"
+
+#: templates/components/tab_settings.html:402
+msgid "Contribution Type"
+msgstr "Tipo Contributo"
 
 #: templates/components/tab_settings.html:404
-msgid "Contribution Type"
-msgstr "Contributo Ticker"
-
-#: templates/components/tab_settings.html:406
 msgid "Worker Contribution (Aderente)"
-msgstr "Contributo Ticker"
+msgstr "Contributo Lavoratore (Aderente)"
 
-#: templates/components/tab_settings.html:407
+#: templates/components/tab_settings.html:405
 msgid "Employer Contribution (Azienda)"
-msgstr "Contributo Ticker"
+msgstr "Contributo Azienda"
 
-#: templates/components/tab_settings.html:417
+#: templates/components/tab_settings.html:415
 msgid "Rule Enabled"
 msgstr "Regola Attiva"
 
-#: templates/components/tab_settings.html:423
+#: templates/components/tab_settings.html:421
 msgid "Save Rule"
-msgstr "Veicoli"
+msgstr "Salva Regola"
 
 #: templates/components/tab_stipendi.html:11
 msgid "Ask AI about your salaries"
@@ -4676,22 +4695,23 @@ msgstr "Chiedi all'AI sui tuoi stipendi"
 
 #: templates/components/tab_stipendi.html:32
 msgid "Active Person"
-msgstr "Azioni"
+msgstr "Persona attiva"
 
 #: templates/components/tab_stipendi.html:35
 msgid "Add person"
-msgstr "Aggiungi Transazione"
+msgstr "Aggiungi persona"
 
 #: templates/components/tab_stipendi.html:43
-msgid "Contributo Persone"
+msgid "People Contribution"
 msgstr "Contributo Persone"
 
 #: templates/components/tab_stipendi.html:84
-#: templates/components/tab_stipendi.html:279
+#: templates/components/tab_stipendi.html:278
 msgid "Payslips"
 msgstr "Buste Paga"
 
 #: templates/components/tab_stipendi.html:88
+#: templates/components/tab_wallet.html:132
 msgid "Events"
 msgstr "Eventi"
 
@@ -4701,7 +4721,7 @@ msgstr "Gestione Persone"
 
 #: templates/components/tab_stipendi.html:99
 msgid "PDF Keywords"
-msgstr ""
+msgstr "Parole chiave PDF"
 
 #: templates/components/tab_stipendi.html:104
 msgid "Month/Period"
@@ -4709,208 +4729,197 @@ msgstr "Mese/Anno"
 
 #: templates/components/tab_stipendi.html:108
 msgid "Employee"
-msgstr "Datore"
+msgstr "Dipendente"
 
 #: templates/components/tab_stipendi.html:112
 msgid "Gross Salary"
-msgstr "Stipendio Lordo (€) *"
+msgstr "Stipendio Lordo"
 
 #: templates/components/tab_stipendi.html:116
 msgid "Net Salary"
-msgstr "Stipendio Netto (€) *"
+msgstr "Stipendio Netto"
 
 #: templates/components/tab_stipendi.html:119
 msgid "Reset Defaults"
-msgstr ""
+msgstr "Ripristina predefiniti"
 
 #: templates/components/tab_stipendi.html:131
 msgid "Salary Dashboard"
 msgstr "Dashboard Stipendi"
 
-#: templates/components/tab_stipendi.html:132
-msgid "Gross/net summary and main items for the selected period."
-msgstr "Riepilogo netto/lordo e voci principali per il periodo selezionato."
+#: templates/components/tab_stipendi.html:135
+msgid "Add Event"
+msgstr "Aggiungi Evento"
 
-#: templates/components/tab_stipendi.html:136
-msgid "Aggiungi Evento"
-msgstr ""
-
-#: templates/components/tab_stipendi.html:151
+#: templates/components/tab_stipendi.html:150
 msgid "Total Gross (12m)"
-msgstr "Totale Acquistato (€)"
+msgstr "Lordo Totale (12m)"
 
-#: templates/components/tab_stipendi.html:163
+#: templates/components/tab_stipendi.html:162
 msgid "Total Net (12m)"
 msgstr "Netto Totale (12m)"
 
-#: templates/components/tab_stipendi.html:177
+#: templates/components/tab_stipendi.html:176
 msgid "Monthly Net Average"
-msgstr "Mese/Anno"
+msgstr "Media Netto Mensile"
 
-#: templates/components/tab_stipendi.html:189
+#: templates/components/tab_stipendi.html:188
 msgid "Total Gross Work"
 msgstr "Lordo lavoro totale"
 
-#: templates/components/tab_stipendi.html:203
+#: templates/components/tab_stipendi.html:202
 msgid "Total Net Work"
 msgstr "Netto lavoro totale"
 
-#: templates/components/tab_stipendi.html:216
+#: templates/components/tab_stipendi.html:215
 msgid "Monthly Net Work Average"
 msgstr "Media netto lavoro"
 
-#: templates/components/tab_stipendi.html:224
+#: templates/components/tab_stipendi.html:223
 msgid "Average Payslip Breakdown"
 msgstr "Ripartizione Busta Paga Media"
 
-#: templates/components/tab_stipendi.html:230
+#: templates/components/tab_stipendi.html:229
 msgid "Monthly Net Trend"
-msgstr "Tendenza del saldo"
+msgstr "Andamento Netto Mensile"
 
-#: templates/components/tab_stipendi.html:236
+#: templates/components/tab_stipendi.html:235
 msgid "Average Work Payslip Breakdown"
 msgstr "Ripartizione media busta paga lavoro"
 
-#: templates/components/tab_stipendi.html:242
+#: templates/components/tab_stipendi.html:241
 msgid "Monthly Work Trend (Gross vs Net)"
 msgstr "Andamento mensile lavoro (Lordo vs Netto)"
 
-#: templates/components/tab_stipendi.html:248
-msgid "Andamento Annuale (Lordo, Netto, Lordo Lavoro, Netto Lavoro)"
+#: templates/components/tab_stipendi.html:247
+msgid "Annual Trend (Gross, Net, Gross Work, Net Work)"
 msgstr "Andamento Annuale (Lordo, Netto, Lordo Lavoro, Netto Lavoro)"
 
-#: templates/components/tab_stipendi.html:256
+#: templates/components/tab_stipendi.html:255
 msgid "Recent Payslips"
 msgstr "Ultime Buste Paga"
 
-#: templates/components/tab_stipendi.html:262
-#: templates/components/tab_stipendi.html:397
-#: templates/components/tab_stipendi.html:588
-#: templates/components/tab_stipendi.html:667
+#: templates/components/tab_stipendi.html:261
+#: templates/components/tab_stipendi.html:395
+#: templates/components/tab_stipendi.html:586
+#: templates/components/tab_stipendi.html:665
 msgid "Gross"
 msgstr "Lordo"
 
-#: templates/components/tab_stipendi.html:264
+#: templates/components/tab_stipendi.html:263
+#: templates/components/tab_stipendi.html:347
 msgid "Net Work"
 msgstr "Netto Lavoro"
 
-#: templates/components/tab_stipendi.html:269
+#: templates/components/tab_stipendi.html:268
 msgid "No payslips registered."
 msgstr "Nessuna busta paga registrata."
 
-#: templates/components/tab_stipendi.html:280
-msgid ""
-"Record and manage monthly payslips. You can import from PDF for automatic"
-" recognition."
-msgstr ""
-
-#: templates/components/tab_stipendi.html:287
+#: templates/components/tab_stipendi.html:285
 msgid "Record Payslip"
 msgstr "Registra Busta Paga"
 
-#: templates/components/tab_stipendi.html:291
-#: templates/components/tab_stipendi.html:490
+#: templates/components/tab_stipendi.html:289
+#: templates/components/tab_stipendi.html:488
 msgid "Person *"
 msgstr "Persona *"
 
-#: templates/components/tab_stipendi.html:300
+#: templates/components/tab_stipendi.html:298
 msgid "Gross (€) *"
-msgstr "Costi (€)"
+msgstr "Lordo (€) *"
 
-#: templates/components/tab_stipendi.html:304
+#: templates/components/tab_stipendi.html:302
 msgid "Net (€) *"
 msgstr "Netto (€) *"
 
-#: templates/components/tab_stipendi.html:312
-msgid "Dettagli Aggiuntivi (Scorporo)"
-msgstr ""
+#: templates/components/tab_stipendi.html:310
+msgid "Additional Details (Breakdown)"
+msgstr "Dettagli Aggiuntivi (Scorporo)"
 
-#: templates/components/tab_stipendi.html:316
+#: templates/components/tab_stipendi.html:314
 msgid ""
+"Enter only the values shown on the payslip. Gross and net work pay are "
+"calculated automatically."
+msgstr ""
 "Inserisci solo i valori presenti in busta. Lordo e netto da lavoro "
 "vengono calcolati automaticamente."
-msgstr ""
 
-#: templates/components/tab_stipendi.html:320
-msgid "Rimborso Spese (€)"
-msgstr ""
+#: templates/components/tab_stipendi.html:318
+msgid "Expense Reimbursement (€)"
+msgstr "Rimborso Spese (€)"
 
-#: templates/components/tab_stipendi.html:324
-msgid "Conguaglio 730 (€)"
-msgstr ""
+#: templates/components/tab_stipendi.html:322
+msgid "Tax Settlement 730 (€)"
+msgstr "Conguaglio 730 (€)"
 
-#: templates/components/tab_stipendi.html:328
-msgid "Premio Produzione Lordo (€)"
-msgstr ""
+#: templates/components/tab_stipendi.html:326
+msgid "Gross Production Bonus (€)"
+msgstr "Premio Produzione Lordo (€)"
 
-#: templates/components/tab_stipendi.html:332
-msgid "Premio Produzione Netto (€)"
-msgstr ""
+#: templates/components/tab_stipendi.html:330
+msgid "Net Production Bonus (€)"
+msgstr "Premio Produzione Netto (€)"
 
-#: templates/components/tab_stipendi.html:336
-msgid "TFR Liquidato (€)"
-msgstr ""
+#: templates/components/tab_stipendi.html:334
+msgid "Paid TFR (€)"
+msgstr "TFR Liquidato (€)"
 
-#: templates/components/tab_stipendi.html:342
-msgid "Contiene 13ª / 14ª"
-msgstr ""
+#: templates/components/tab_stipendi.html:340
+msgid "Includes 13th / 14th month"
+msgstr "Contiene 13ª / 14ª"
 
-#: templates/components/tab_stipendi.html:348
-msgid "Lordo lavoro"
-msgstr ""
+#: templates/components/tab_stipendi.html:346
+msgid "Gross Work"
+msgstr "Lordo Lavoro"
 
-#: templates/components/tab_stipendi.html:349
-msgid "Netto lavoro"
-msgstr "Stipendio Netto (€) *"
-
-#: templates/components/tab_stipendi.html:356
+#: templates/components/tab_stipendi.html:354
 msgid "e.g., with 13th month"
 msgstr "Es. con tredicesima"
 
-#: templates/components/tab_stipendi.html:368
+#: templates/components/tab_stipendi.html:366
 msgid "Import from PDF Payslip"
-msgstr "Importa CSV"
+msgstr "Importa da Busta Paga PDF"
 
-#: templates/components/tab_stipendi.html:369
+#: templates/components/tab_stipendi.html:367
 msgid "Upload payslip in PDF to automatically detect gross, net, and items."
 msgstr ""
 "Carica la busta paga in PDF per riconoscere automaticamente lordo, netto "
 "e voci."
 
-#: templates/components/tab_stipendi.html:371
+#: templates/components/tab_stipendi.html:369
 msgid "Select PDF"
-msgstr "Seleziona Tutto"
+msgstr "Seleziona PDF"
 
-#: templates/components/tab_stipendi.html:380
+#: templates/components/tab_stipendi.html:378
 msgid "Upload a CSV file to import multiple salaries by mapping columns."
 msgstr "Carica un file CSV per importare stipendi multipli mappando le colonne."
 
-#: templates/components/tab_stipendi.html:389
+#: templates/components/tab_stipendi.html:387
 msgid "Payslips History"
-msgstr "Storico Bollette"
+msgstr "Storico Buste Paga"
 
-#: templates/components/tab_stipendi.html:404
+#: templates/components/tab_stipendi.html:402
 msgid "No data."
-msgstr "Dati mancanti"
+msgstr "Nessun dato."
 
-#: templates/components/tab_stipendi.html:416
+#: templates/components/tab_stipendi.html:414
 msgid "People in the Group"
 msgstr "Persone nel Gruppo"
 
-#: templates/components/tab_stipendi.html:417
-#: templates/components/tab_stipendi.html:463
+#: templates/components/tab_stipendi.html:415
+#: templates/components/tab_stipendi.html:461
 msgid "New Person"
 msgstr "Nuova Persona"
 
-#: templates/components/tab_stipendi.html:420
+#: templates/components/tab_stipendi.html:418
 msgid "No people added."
-msgstr "Nessuna bolletta ancora inserita."
+msgstr "Nessuna persona aggiunta."
 
-#: templates/components/tab_stipendi.html:430
+#: templates/components/tab_stipendi.html:428
 msgid "Important Career & Salary Events"
 msgstr "Eventi Importanti di Carriera e Retribuzione"
 
-#: templates/components/tab_stipendi.html:432
+#: templates/components/tab_stipendi.html:430
 msgid ""
 "Milestones and career events (promotions, pay rises, contract renewals) "
 "marked on timeline charts."
@@ -4918,82 +4927,86 @@ msgstr ""
 "Tappe ed eventi di carriera (promozioni, aumenti, rinnovi) evidenziati "
 "sui grafici temporali."
 
-#: templates/components/tab_stipendi.html:441
+#: templates/components/tab_stipendi.html:439
+#: templates/components/tab_wallet.html:519
 msgid "Date / Month"
 msgstr "Data / Mese"
 
-#: templates/components/tab_stipendi.html:442
-#: templates/components/tab_stipendi.html:587
-#: templates/components/tab_stipendi.html:666
+#: templates/components/tab_stipendi.html:440
+#: templates/components/tab_stipendi.html:585
+#: templates/components/tab_stipendi.html:664
 msgid "Person"
 msgstr "Persona"
 
-#: templates/components/tab_stipendi.html:443
+#: templates/components/tab_stipendi.html:441
+#: templates/components/tab_wallet.html:520
 msgid "Event Title"
 msgstr "Titolo Evento"
 
-#: templates/components/tab_stipendi.html:469
-#: templates/components/tab_stipendi.html:635
+#: templates/components/tab_stipendi.html:467
+#: templates/components/tab_stipendi.html:633
 msgid "Person Name *"
 msgstr "Nome Persona *"
 
-#: templates/components/tab_stipendi.html:470
+#: templates/components/tab_stipendi.html:468
 msgid "e.g. John Doe"
 msgstr "Es. Mario Rossi"
 
-#: templates/components/tab_stipendi.html:494
+#: templates/components/tab_stipendi.html:492
+#: templates/components/tab_wallet.html:549
 msgid "Date / Month *"
 msgstr "Data / Mese *"
 
-#: templates/components/tab_stipendi.html:498
+#: templates/components/tab_stipendi.html:496
+#: templates/components/tab_wallet.html:553
 msgid "Event Title *"
 msgstr "Titolo Evento *"
 
-#: templates/components/tab_stipendi.html:499
+#: templates/components/tab_stipendi.html:497
 msgid "e.g. Promotion, Salary Raise, CCNL Level Upgrade"
 msgstr "es. Promozione, Aumento retributivo, Scatto CCNL"
 
-#: templates/components/tab_stipendi.html:503
+#: templates/components/tab_stipendi.html:501
 msgid "Optional details or impact on salary..."
 msgstr "Dettagli opzionali o impatto sulla retribuzione..."
 
-#: templates/components/tab_stipendi.html:517
+#: templates/components/tab_stipendi.html:515
 msgid "Payslip Items"
 msgstr "Voci Busta Paga"
 
-#: templates/components/tab_stipendi.html:535
+#: templates/components/tab_stipendi.html:533
 msgid "Add Item"
-msgstr "Aggiungi Bolletta"
+msgstr "Aggiungi Voce"
 
-#: templates/components/tab_stipendi.html:538
+#: templates/components/tab_stipendi.html:536
 msgid "Label"
 msgstr "Etichetta"
 
-#: templates/components/tab_stipendi.html:538
+#: templates/components/tab_stipendi.html:536
 msgid "e.g., Allowance"
 msgstr "Es. Assegno Unico"
 
-#: templates/components/tab_stipendi.html:542
+#: templates/components/tab_stipendi.html:540
 msgid "Bonus / Allowance"
 msgstr "Bonus / Assegno"
 
-#: templates/components/tab_stipendi.html:543
+#: templates/components/tab_stipendi.html:541
 msgid "Deduction"
-msgstr "Azioni"
+msgstr "Trattenuta"
 
-#: templates/components/tab_stipendi.html:544
+#: templates/components/tab_stipendi.html:542
 msgid "Expense Reimbursement"
 msgstr "Rimborso Spese"
 
-#: templates/components/tab_stipendi.html:560
+#: templates/components/tab_stipendi.html:558
 msgid "Map Salaries CSV Columns"
 msgstr "Mappa Colonne CSV Stipendi"
 
-#: templates/components/tab_stipendi.html:576
+#: templates/components/tab_stipendi.html:574
 msgid "Review Detected Salaries"
 msgstr "Verifica Stipendi Rilevati"
 
-#: templates/components/tab_stipendi.html:580
+#: templates/components/tab_stipendi.html:578
 msgid ""
 "The following salaries and payslip details were detected in the PDF file."
 " Select those you want to import."
@@ -5001,15 +5014,15 @@ msgstr ""
 "I seguenti stipendi e dettagli della busta paga sono stati rilevati nel "
 "file PDF. Seleziona quelli che desideri importare."
 
-#: templates/components/tab_stipendi.html:590
+#: templates/components/tab_stipendi.html:588
 msgid "Items"
 msgstr "Voci"
 
-#: templates/components/tab_stipendi.html:639
+#: templates/components/tab_stipendi.html:637
 msgid "Gross Salary (€) *"
 msgstr "Stipendio Lordo (€) *"
 
-#: templates/components/tab_stipendi.html:643
+#: templates/components/tab_stipendi.html:641
 msgid "Net Salary (€) *"
 msgstr "Stipendio Netto (€) *"
 
@@ -5031,11 +5044,11 @@ msgstr "Chiedi all'AI sui tuoi veicoli"
 
 #: templates/components/tab_veicoli.html:26
 msgid "Active Vehicle"
-msgstr "Veicoli"
+msgstr "Veicolo attivo"
 
 #: templates/components/tab_veicoli.html:31
 msgid "Add vehicle"
-msgstr "Veicoli"
+msgstr "Aggiungi veicolo"
 
 #: templates/components/tab_veicoli.html:71
 msgid "Timeline"
@@ -5064,11 +5077,11 @@ msgstr "Manutenzioni"
 #: templates/components/tab_veicoli.html:92
 #: templates/components/tab_veicoli.html:139
 msgid "Reminders"
-msgstr "Sveglie"
+msgstr "Promemoria"
 
 #: templates/components/tab_veicoli.html:95
 msgid "Configurations"
-msgstr "Configurazione salvata!"
+msgstr "Configurazioni"
 
 #: templates/components/tab_veicoli.html:98
 msgid "Parts and Works"
@@ -5080,7 +5093,7 @@ msgstr "Spese per Categoria"
 
 #: templates/components/tab_veicoli.html:106
 msgid "Income Categories"
-msgstr "Dati mancanti"
+msgstr "Categorie Entrate"
 
 #: templates/components/tab_veicoli.html:108
 msgid "Data"
@@ -5091,9 +5104,9 @@ msgid "Charts and Reports"
 msgstr "Grafici e Report"
 
 #: templates/components/tab_veicoli.html:115
-#: templates/components/tab_veicoli.html:561
+#: templates/components/tab_veicoli.html:558
 msgid "Manage Vehicles"
-msgstr "Veicoli"
+msgstr "Gestione Veicoli"
 
 #: templates/components/tab_veicoli.html:124
 msgid "Home"
@@ -5101,28 +5114,28 @@ msgstr "Home"
 
 #: templates/components/tab_veicoli.html:128
 msgid "History"
-msgstr "Storico Bollette"
+msgstr "Storico"
 
 #: templates/components/tab_veicoli.html:135
 msgid "Charts"
-msgstr "Quote"
+msgstr "Grafici"
 
 #: templates/components/tab_veicoli.html:149
 msgid "Statistics and summary of your vehicle."
-msgstr "Statistiche e riassunto del tuo veicolo."
+msgstr "Statistiche e riepilogo del veicolo."
 
 #: templates/components/tab_veicoli.html:161
-#: templates/components/tab_veicoli.html:575
+#: templates/components/tab_veicoli.html:572
 msgid "Add Activity"
 msgstr "Aggiungi Attività"
 
 #: templates/components/tab_veicoli.html:172
-msgid "Visualizza ed esporta Certificato Meccanico"
+msgid "View and export Mechanical Certificate"
 msgstr "Visualizza ed esporta Certificato Meccanico"
 
 #: templates/components/tab_veicoli.html:174
-#: templates/components/tab_veicoli.html:1037
-msgid "Certificato Meccanico"
+#: templates/components/tab_veicoli.html:1034
+msgid "Mechanical Certificate"
 msgstr "Certificato Meccanico"
 
 #: templates/components/tab_veicoli.html:180
@@ -5151,7 +5164,7 @@ msgstr "Consumo"
 
 #: templates/components/tab_veicoli.html:225
 msgid "Net Profit / Balance"
-msgstr "Saldo Inizio Periodo"
+msgstr "Utile Netto / Saldo"
 
 #: templates/components/tab_veicoli.html:227
 msgid "Incomes:"
@@ -5163,7 +5176,7 @@ msgstr "Attività Recenti"
 
 #: templates/components/tab_veicoli.html:236
 msgid "See all"
-msgstr "Seleziona Tutto"
+msgstr "Vedi tutto"
 
 #: templates/components/tab_veicoli.html:246
 msgid "Deadlines &amp; Reminders"
@@ -5171,7 +5184,7 @@ msgstr "Scadenze &amp; Promemoria"
 
 #: templates/components/tab_veicoli.html:247
 msgid "Manage"
-msgstr "Garage:"
+msgstr "Gestisci"
 
 #: templates/components/tab_veicoli.html:257
 msgid "Quick Add"
@@ -5179,7 +5192,7 @@ msgstr "Nuovo inserimento rapido"
 
 #: templates/components/tab_veicoli.html:287
 msgid "Search notes, workshops, descriptions..."
-msgstr "Aggiungi Transazione"
+msgstr "Cerca note, officine, descrizioni..."
 
 #: templates/components/tab_veicoli.html:291
 msgid "All activities"
@@ -5191,7 +5204,7 @@ msgstr "Registro Rifornimenti"
 
 #: templates/components/tab_veicoli.html:310
 msgid "New Refueling"
-msgstr "Nuovo Portafoglio"
+msgstr "Nuovo Rifornimento"
 
 #: templates/components/tab_veicoli.html:317
 #: templates/components/tab_veicoli.html:399
@@ -5208,11 +5221,11 @@ msgstr "Carburante"
 
 #: templates/components/tab_veicoli.html:320
 msgid "Liters"
-msgstr "Litri</th>"
+msgstr "Litri"
 
 #: templates/components/tab_veicoli.html:321
 msgid "Price/L"
-msgstr "Aprile"
+msgstr "Prezzo/L"
 
 #: templates/components/tab_veicoli.html:324
 msgid "Full?"
@@ -5220,7 +5233,7 @@ msgstr "Pieno?"
 
 #: templates/components/tab_veicoli.html:339
 msgid "Expenses Register"
-msgstr "Spese per Categoria"
+msgstr "Registro Spese"
 
 #: templates/components/tab_veicoli.html:349
 #: templates/components/tab_veicoli.html:375
@@ -5229,11 +5242,11 @@ msgstr "Chilometri"
 
 #: templates/components/tab_veicoli.html:365
 msgid "Incomes Register"
-msgstr "Entrate"
+msgstr "Registro Entrate"
 
 #: templates/components/tab_veicoli.html:366
 msgid "New Income"
-msgstr "Entrate"
+msgstr "Nuova Entrata"
 
 #: templates/components/tab_veicoli.html:391
 msgid "Maintenances Register"
@@ -5241,7 +5254,7 @@ msgstr "Registro Manutenzioni"
 
 #: templates/components/tab_veicoli.html:392
 msgid "New Maintenance"
-msgstr "Nuova Manutenzione</button>"
+msgstr "Nuova Manutenzione"
 
 #: templates/components/tab_veicoli.html:402
 msgid "Provider"
@@ -5251,583 +5264,565 @@ msgstr "Fornitore"
 msgid "Manage Parts and Works"
 msgstr "Gestione Ricambi e Lavori"
 
-#: templates/components/tab_veicoli.html:418
-msgid "Manage the list of parts and works types available for maintenance."
-msgstr ""
-"Gestisci la lista delle tipologie di ricambi e lavori disponibili per le "
-"manutenzioni."
-
-#: templates/components/tab_veicoli.html:421
+#: templates/components/tab_veicoli.html:420
 msgid "New part/work (e.g. Brake Pads)"
 msgstr "Nuovo ricambio/lavoro (es. Pastiglie Freni)"
 
-#: templates/components/tab_veicoli.html:422
-#: templates/components/tab_veicoli.html:437
-#: templates/components/tab_veicoli.html:452
+#: templates/components/tab_veicoli.html:421
+#: templates/components/tab_veicoli.html:435
+#: templates/components/tab_veicoli.html:449
 #: templates/components/tab_wallet.html:291
 msgid "Add"
 msgstr "Aggiungi"
 
-#: templates/components/tab_veicoli.html:432
+#: templates/components/tab_veicoli.html:431
 msgid "Manage Expense Categories"
-msgstr "Spese per Categoria"
+msgstr "Gestione Categorie Spese"
 
-#: templates/components/tab_veicoli.html:433
-msgid "Manage the list of categories available for recording expenses."
-msgstr ""
-"Gestisci la lista delle categorie disponibili per la registrazione delle "
-"spese."
-
-#: templates/components/tab_veicoli.html:436
+#: templates/components/tab_veicoli.html:434
 msgid "New expense category (e.g. Parking)"
 msgstr "Nuova categoria spesa (es. Parcheggio)"
 
-#: templates/components/tab_veicoli.html:447
+#: templates/components/tab_veicoli.html:445
 msgid "Manage Income Categories"
 msgstr "Gestione Categorie Entrate"
 
 #: templates/components/tab_veicoli.html:448
-msgid "Manage the list of categories available for recording income."
-msgstr ""
-"Gestisci la lista delle categorie disponibili per la registrazione delle "
-"entrate."
-
-#: templates/components/tab_veicoli.html:451
 msgid "New income category (e.g. Deliveries)"
 msgstr "Nuova categoria entrata (es. Consegne)"
 
-#: templates/components/tab_veicoli.html:462
+#: templates/components/tab_veicoli.html:459
 msgid "Reminders and Deadlines"
 msgstr "Promemoria e Scadenze"
 
-#: templates/components/tab_veicoli.html:463
+#: templates/components/tab_veicoli.html:460
 msgid "New Reminder"
-msgstr "Nuovo Promemoria</button>"
+msgstr "Nuovo Promemoria"
 
-#: templates/components/tab_veicoli.html:475
+#: templates/components/tab_veicoli.html:472
 msgid "Total Expenses Distribution"
 msgstr "Distribuzione Spese Totali"
 
-#: templates/components/tab_veicoli.html:482
+#: templates/components/tab_veicoli.html:479
 msgid "Fuel Consumption Trend"
-msgstr "Unità Consumo Acqua"
+msgstr "Andamento Consumi"
 
-#: templates/components/tab_veicoli.html:489
+#: templates/components/tab_veicoli.html:486
 msgid "Battery Capacity Trend"
 msgstr "Andamento Capacità Batteria"
 
-#: templates/components/tab_veicoli.html:496
+#: templates/components/tab_veicoli.html:493
 msgid "Annual Cost per Kilometer (€/km)"
 msgstr "Costo Annuale al Chilometro (€/km)"
 
-#: templates/components/tab_veicoli.html:503
+#: templates/components/tab_veicoli.html:500
 msgid "Annual Mileage"
 msgstr "Chilometraggio Annuale"
 
-#: templates/components/tab_veicoli.html:512
+#: templates/components/tab_veicoli.html:509
 #: templates/components/tab_wallet.html:202
 msgid "Expenses by Category"
 msgstr "Spese per Categoria"
 
-#: templates/components/tab_veicoli.html:515
+#: templates/components/tab_veicoli.html:512
 msgid "Annual"
-msgstr "Gennaio"
+msgstr "Annuale"
 
-#: templates/components/tab_veicoli.html:528
+#: templates/components/tab_veicoli.html:525
 msgid "Expense Types"
-msgstr "Uscite"
+msgstr "Tipi di Spesa"
 
-#: templates/components/tab_veicoli.html:534
+#: templates/components/tab_veicoli.html:531
 msgid "Maintenance Types"
 msgstr "Tipologie di Manutenzione"
 
-#: templates/components/tab_veicoli.html:546
+#: templates/components/tab_veicoli.html:543
 msgid "Total Annual Kilometers (all vehicles)"
 msgstr "Chilometri Annuali Totali (tutti i veicoli)"
 
-#: templates/components/tab_veicoli.html:552
+#: templates/components/tab_veicoli.html:549
 msgid "Annual Expense by Category (all vehicles)"
-msgstr "Spese per Categoria"
+msgstr "Spese Annuali per Categoria (tutti i veicoli)"
 
-#: templates/components/tab_veicoli.html:562
-#: templates/components/tab_veicoli.html:883
+#: templates/components/tab_veicoli.html:559
+#: templates/components/tab_veicoli.html:880
 msgid "New Vehicle"
-msgstr "Veicoli"
+msgstr "Nuovo Veicolo"
 
-#: templates/components/tab_veicoli.html:602
-#: templates/components/tab_veicoli.html:737
+#: templates/components/tab_veicoli.html:599
+#: templates/components/tab_veicoli.html:734
 msgid "Odometer (km) *"
 msgstr "Contachilometri (km) *"
 
-#: templates/components/tab_veicoli.html:603
+#: templates/components/tab_veicoli.html:600
 msgid "e.g., 45000"
 msgstr "Esempio: 45000"
 
-#: templates/components/tab_veicoli.html:608
+#: templates/components/tab_veicoli.html:605
 msgid "Fuel Type *"
 msgstr "Tipo Carburante *"
 
-#: templates/components/tab_veicoli.html:618
+#: templates/components/tab_veicoli.html:615
 msgid "Volume (Liters)"
 msgstr "Volume (Litri)"
 
-#: templates/components/tab_veicoli.html:619
-#: templates/components/tab_veicoli.html:752
+#: templates/components/tab_veicoli.html:616
+#: templates/components/tab_veicoli.html:749
 msgid "Automatically calculated"
 msgstr "Calcolato in automatico"
 
-#: templates/components/tab_veicoli.html:624
+#: templates/components/tab_veicoli.html:621
 msgid "Price per Liter (€) *"
-msgstr "Prezzo Quota (€)"
+msgstr "Prezzo al Litro (€) *"
 
-#: templates/components/tab_veicoli.html:625
+#: templates/components/tab_veicoli.html:622
 msgid "e.g., 1.849"
 msgstr "Esempio: 1.849"
 
-#: templates/components/tab_veicoli.html:628
+#: templates/components/tab_veicoli.html:625
 msgid "Total Cost (€) *"
-msgstr "Costo Totale"
+msgstr "Costo Totale (€) *"
 
-#: templates/components/tab_veicoli.html:629
+#: templates/components/tab_veicoli.html:626
 msgid "e.g., 50.00"
 msgstr "Esempio: 50.00"
 
-#: templates/components/tab_veicoli.html:635
+#: templates/components/tab_veicoli.html:632
 msgid "Starting Battery"
 msgstr "Batteria all'avvio"
 
-#: templates/components/tab_veicoli.html:636
+#: templates/components/tab_veicoli.html:633
 msgid "e.g., 20"
-msgstr "Esempio: 120"
+msgstr "Es: 20"
 
-#: templates/components/tab_veicoli.html:639
+#: templates/components/tab_veicoli.html:636
 msgid "Ending Battery"
 msgstr "Batteria al termine"
 
-#: templates/components/tab_veicoli.html:646
+#: templates/components/tab_veicoli.html:643
 msgid "Full Tank (recommended for consumption calculation)"
 msgstr "Serbatoio Pieno (consigliato per calcolo consumi)"
 
-#: templates/components/tab_veicoli.html:652
+#: templates/components/tab_veicoli.html:649
 msgid "Missed previous refueling? (avoids efficiency calculation for this tank)"
 msgstr ""
 "Mancato rifornimento precedente? (evita calcolo efficienza per questo "
 "pieno)"
 
-#: templates/components/tab_veicoli.html:657
+#: templates/components/tab_veicoli.html:654
 msgid "Gas station (optional)"
 msgstr "Distributore di benzina (opzionale)"
 
-#: templates/components/tab_veicoli.html:658
+#: templates/components/tab_veicoli.html:655
 msgid "e.g., Eni, Q8"
 msgstr "Esempio: Eni, Q8"
 
-#: templates/components/tab_veicoli.html:661
-#: templates/components/tab_veicoli.html:714
-#: templates/components/tab_veicoli.html:763
+#: templates/components/tab_veicoli.html:658
+#: templates/components/tab_veicoli.html:711
+#: templates/components/tab_veicoli.html:760
 msgid "Driver (optional)"
 msgstr "Guidatore (opzionale)"
 
-#: templates/components/tab_veicoli.html:662
-#: templates/components/tab_veicoli.html:715
-#: templates/components/tab_veicoli.html:764
+#: templates/components/tab_veicoli.html:659
+#: templates/components/tab_veicoli.html:712
+#: templates/components/tab_veicoli.html:761
 msgid "Driver name"
-msgstr "Rinomina"
+msgstr "Nome guidatore"
 
-#: templates/components/tab_veicoli.html:667
-#: templates/components/tab_veicoli.html:720
+#: templates/components/tab_veicoli.html:664
+#: templates/components/tab_veicoli.html:717
 msgid "Reason (optional)"
 msgstr "Motivo (opzionale)"
 
-#: templates/components/tab_veicoli.html:668
+#: templates/components/tab_veicoli.html:665
 msgid "e.g., Work trip"
 msgstr "Esempio: Viaggio lavoro"
 
-#: templates/components/tab_veicoli.html:671
-#: templates/components/tab_veicoli.html:724
-#: templates/components/tab_veicoli.html:767
+#: templates/components/tab_veicoli.html:668
+#: templates/components/tab_veicoli.html:721
+#: templates/components/tab_veicoli.html:764
 msgid "Payment method (optional)"
 msgstr "Metodo di pagamento (opzionale)"
 
-#: templates/components/tab_veicoli.html:672
-#: templates/components/tab_veicoli.html:725
-#: templates/components/tab_veicoli.html:768
+#: templates/components/tab_veicoli.html:669
+#: templates/components/tab_veicoli.html:722
+#: templates/components/tab_veicoli.html:765
 msgid "e.g., Card, Cash"
 msgstr "Esempio: Carta, Contanti"
 
-#: templates/components/tab_veicoli.html:684
+#: templates/components/tab_veicoli.html:681
 msgid "Expense Category *"
-msgstr "Spese per Categoria"
+msgstr "Categoria Spesa *"
 
-#: templates/components/tab_veicoli.html:686
+#: templates/components/tab_veicoli.html:683
 msgid "Insurance"
 msgstr "Assicurazione"
 
-#: templates/components/tab_veicoli.html:687
+#: templates/components/tab_veicoli.html:684
 msgid "Tax / Stamp Duty"
 msgstr "Bollo / Tasse"
 
-#: templates/components/tab_veicoli.html:688
+#: templates/components/tab_veicoli.html:685
 msgid "Parking"
-msgstr "Attenzione:"
+msgstr "Parcheggio"
 
-#: templates/components/tab_veicoli.html:689
+#: templates/components/tab_veicoli.html:686
 msgid "Toll"
-msgstr "Guadagno Totale"
+msgstr "Pedaggio"
 
-#: templates/components/tab_veicoli.html:690
+#: templates/components/tab_veicoli.html:687
 msgid "Car Wash"
-msgstr "Liquidità"
+msgstr "Autolavaggio"
 
-#: templates/components/tab_veicoli.html:691
+#: templates/components/tab_veicoli.html:688
 msgid "Fine"
 msgstr "Multa"
 
-#: templates/components/tab_veicoli.html:692
+#: templates/components/tab_veicoli.html:689
 msgid "Loan / Lease"
 msgstr "Finanziamento / Leasing"
 
-#: templates/components/tab_veicoli.html:693
+#: templates/components/tab_veicoli.html:690
 msgid "Tires"
 msgstr "Acquisto Pneumatici"
 
-#: templates/components/tab_veicoli.html:700
+#: templates/components/tab_veicoli.html:697
 msgid "Expense Cost (€) *"
-msgstr "Uscite"
+msgstr "Costo Spesa (€) *"
 
-#: templates/components/tab_veicoli.html:701
+#: templates/components/tab_veicoli.html:698
 msgid "e.g., 12.50"
 msgstr "Esempio: 12.50"
 
-#: templates/components/tab_veicoli.html:704
-#: templates/components/tab_veicoli.html:796
+#: templates/components/tab_veicoli.html:701
+#: templates/components/tab_veicoli.html:793
 msgid "Odometer (km, optional)"
 msgstr "Contachilometri (km, opzionale)"
 
-#: templates/components/tab_veicoli.html:705
+#: templates/components/tab_veicoli.html:702
 msgid "e.g., 45200"
 msgstr "Esempio: 45200"
 
-#: templates/components/tab_veicoli.html:710
+#: templates/components/tab_veicoli.html:707
 msgid "Local expense (optional)"
 msgstr "Spesa locale (opzionale)"
 
-#: templates/components/tab_veicoli.html:711
+#: templates/components/tab_veicoli.html:708
 msgid "e.g., Rome Car Wash"
 msgstr "Esempio: Autolavaggio Roma"
 
-#: templates/components/tab_veicoli.html:721
+#: templates/components/tab_veicoli.html:718
 msgid "Reason for expense"
-msgstr "Spese Periodo"
+msgstr "Motivo della spesa"
 
-#: templates/components/tab_veicoli.html:738
+#: templates/components/tab_veicoli.html:735
 msgid "Odometer at time of maintenance"
 msgstr "Chilometri al momento della manutenzione"
 
-#: templates/components/tab_veicoli.html:743
+#: templates/components/tab_veicoli.html:740
 msgid "Maintenance Detail (Select parts/works and specify cost) *"
 msgstr "Dettaglio Manutenzione (Seleziona ricambi/lavori e specifica il costo) *"
 
-#: templates/components/tab_veicoli.html:751
+#: templates/components/tab_veicoli.html:748
 msgid "Maintenance Cost (€) *"
 msgstr "Costo Manutenzione (€) *"
 
-#: templates/components/tab_veicoli.html:757
+#: templates/components/tab_veicoli.html:754
 msgid "Workshop / Provider (optional)"
 msgstr "Officina / Fornitore (opzionale)"
 
-#: templates/components/tab_veicoli.html:758
+#: templates/components/tab_veicoli.html:755
 msgid "Workshop or dealership name"
 msgstr "Nome officina o concessionaria"
 
-#: templates/components/tab_veicoli.html:780
+#: templates/components/tab_veicoli.html:777
 msgid "Income Category *"
-msgstr "Dati mancanti"
+msgstr "Categoria Entrata *"
 
-#: templates/components/tab_veicoli.html:782
+#: templates/components/tab_veicoli.html:779
 msgid "Passenger Service (Taxi/Uber)"
 msgstr "Corse (NCC, Uber, Taxi)"
 
-#: templates/components/tab_veicoli.html:783
+#: templates/components/tab_veicoli.html:780
 msgid "Deliveries (Glovo, UberEats, etc.)"
 msgstr "Consegne (Glovo, Deliveroo, ecc.)"
 
-#: templates/components/tab_veicoli.html:784
+#: templates/components/tab_veicoli.html:781
 msgid "Mileage Reimbursement"
 msgstr "Rimborso chilometrico aziendale"
 
-#: templates/components/tab_veicoli.html:785
+#: templates/components/tab_veicoli.html:782
 msgid "Rental"
-msgstr "Rinomina"
+msgstr "Noleggio"
 
-#: templates/components/tab_veicoli.html:793
+#: templates/components/tab_veicoli.html:790
 msgid "Gross income realized"
 msgstr "Entrate lorde realizzate"
 
-#: templates/components/tab_veicoli.html:797
+#: templates/components/tab_veicoli.html:794
 msgid "e.g., 45350"
 msgstr "Esempio: 45350"
 
-#: templates/components/tab_veicoli.html:807
+#: templates/components/tab_veicoli.html:804
 msgid "Reminder Description *"
 msgstr "Descrizione Promemoria *"
 
-#: templates/components/tab_veicoli.html:809
+#: templates/components/tab_veicoli.html:806
 msgid "-- Select an item --"
 msgstr "-- Seleziona una voce --"
 
-#: templates/components/tab_veicoli.html:815
+#: templates/components/tab_veicoli.html:812
 msgid "Reminder Frequency *"
 msgstr "Frequenza Promemoria *"
 
-#: templates/components/tab_veicoli.html:817
+#: templates/components/tab_veicoli.html:814
 msgid "Single (one time)"
 msgstr "Obbligazioni Singole"
 
-#: templates/components/tab_veicoli.html:818
+#: templates/components/tab_veicoli.html:815
 msgid "Repeated (recurring)"
 msgstr "Ripetuto (ricorrente)"
 
-#: templates/components/tab_veicoli.html:822
+#: templates/components/tab_veicoli.html:819
 msgid "Alert Type *"
 msgstr "Tipo Asset:"
 
-#: templates/components/tab_veicoli.html:824
+#: templates/components/tab_veicoli.html:821
 msgid "Due by Date"
 msgstr "Scadenza per Data"
 
-#: templates/components/tab_veicoli.html:825
+#: templates/components/tab_veicoli.html:822
 msgid "Due by Odometer (Odo)"
 msgstr "Scadenza per Chilometri (Odo)"
 
-#: templates/components/tab_veicoli.html:826
+#: templates/components/tab_veicoli.html:823
 msgid "Both (whichever comes first)"
 msgstr "Entrambi (quello che arriva prima)"
 
-#: templates/components/tab_veicoli.html:832
+#: templates/components/tab_veicoli.html:829
 msgid "Due Date"
-msgstr "Data Prezzo"
+msgstr "Data Scadenza"
 
-#: templates/components/tab_veicoli.html:836
+#: templates/components/tab_veicoli.html:833
 msgid "Due Odometer (km)"
 msgstr "Chilometri Scadenza (km)"
 
-#: templates/components/tab_veicoli.html:837
+#: templates/components/tab_veicoli.html:834
 msgid "e.g., 60000"
 msgstr "Esempio: 60000"
 
-#: templates/components/tab_veicoli.html:842
+#: templates/components/tab_veicoli.html:839
 msgid "Repeat every (Time)"
-msgstr "Andamento durante il tempo"
+msgstr "Ripeti ogni (Tempo)"
 
-#: templates/components/tab_veicoli.html:844
+#: templates/components/tab_veicoli.html:841
 msgid "e.g. 12"
 msgstr "Es: 12"
 
-#: templates/components/tab_veicoli.html:846
+#: templates/components/tab_veicoli.html:843
 msgid "Days"
 msgstr "Giorni"
 
-#: templates/components/tab_veicoli.html:847
+#: templates/components/tab_veicoli.html:844
 msgid "Months"
-msgstr "Mese"
+msgstr "Mesi"
 
-#: templates/components/tab_veicoli.html:848
+#: templates/components/tab_veicoli.html:845
 msgid "Years"
-msgstr "Anno"
+msgstr "Anni"
 
-#: templates/components/tab_veicoli.html:853
+#: templates/components/tab_veicoli.html:850
 msgid "Repeat every (Kilometers)"
 msgstr "Ripeti ogni (Chilometri)"
 
-#: templates/components/tab_veicoli.html:854
+#: templates/components/tab_veicoli.html:851
 msgid "e.g. 15000"
 msgstr "Es: 15000"
 
-#: templates/components/tab_veicoli.html:859
+#: templates/components/tab_veicoli.html:856
 msgid "Next Date"
 msgstr "Prossima data"
 
-#: templates/components/tab_veicoli.html:867
+#: templates/components/tab_veicoli.html:864
 msgid "Notes / Additional details"
 msgstr "Note / Dettagli aggiuntivi"
 
-#: templates/components/tab_veicoli.html:868
+#: templates/components/tab_veicoli.html:865
 msgid "Write any additional notes here..."
 msgstr "Scrivi qui eventuali note aggiuntive..."
 
-#: templates/components/tab_veicoli.html:890
+#: templates/components/tab_veicoli.html:887
 msgid "Brand *"
 msgstr "Marca *"
 
-#: templates/components/tab_veicoli.html:891
+#: templates/components/tab_veicoli.html:888
 msgid "e.g., Fiat, Ford, Honda..."
 msgstr "Esempio: Fiat, Ford, Honda..."
 
-#: templates/components/tab_veicoli.html:894
+#: templates/components/tab_veicoli.html:891
 msgid "Model *"
 msgstr "Modello *"
 
-#: templates/components/tab_veicoli.html:895
+#: templates/components/tab_veicoli.html:892
 msgid "e.g., Panda, Fiesta, Civic..."
 msgstr "Esempio: Panda, Fiesta, Civic..."
 
-#: templates/components/tab_veicoli.html:900
+#: templates/components/tab_veicoli.html:897
 msgid "Vehicle Type *"
-msgstr "Veicoli"
+msgstr "Tipo Veicolo *"
 
-#: templates/components/tab_veicoli.html:902
+#: templates/components/tab_veicoli.html:899
 msgid "Car"
 msgstr "Auto"
 
-#: templates/components/tab_veicoli.html:904
+#: templates/components/tab_veicoli.html:901
 msgid "Truck"
 msgstr "Camion"
 
-#: templates/components/tab_veicoli.html:905
+#: templates/components/tab_veicoli.html:902
 msgid "Van"
 msgstr "Furgone"
 
-#: templates/components/tab_veicoli.html:906
+#: templates/components/tab_veicoli.html:903
 msgid "Bicycle"
 msgstr "Bicicletta"
 
-#: templates/components/tab_veicoli.html:911
+#: templates/components/tab_veicoli.html:908
 msgid "Main Fuel *"
 msgstr "Carburante Principale *"
 
-#: templates/components/tab_veicoli.html:918
+#: templates/components/tab_veicoli.html:915
 msgid "None (Manual Bicycles)"
 msgstr "Nessuno (Bici Muscolari)"
 
-#: templates/components/tab_veicoli.html:925
+#: templates/components/tab_veicoli.html:922
 msgid "Battery Capacity"
 msgstr "Capacità Batteria"
 
-#: templates/components/tab_veicoli.html:926
+#: templates/components/tab_veicoli.html:923
 msgid "e.g., 500 (Wh) or 75 (kWh)"
-msgstr ""
+msgstr "Es: 500 (Wh) o 75 (kWh)"
 
-#: templates/components/tab_veicoli.html:929
+#: templates/components/tab_veicoli.html:926
 msgid "Battery Unit"
 msgstr "Unità Batteria"
 
-#: templates/components/tab_veicoli.html:938
+#: templates/components/tab_veicoli.html:935
 msgid "Battery Capacity (Ah) - Optional"
 msgstr "Capacità Batteria (Ah) - Opzionale"
 
-#: templates/components/tab_veicoli.html:939
+#: templates/components/tab_veicoli.html:936
 msgid "e.g., 14"
-msgstr "Esempio: 45"
+msgstr "Es: 14"
 
-#: templates/components/tab_veicoli.html:942
+#: templates/components/tab_veicoli.html:939
 msgid "Battery Voltage (V) - Optional"
 msgstr "Voltaggio Batteria (V) - Opzionale"
 
-#: templates/components/tab_veicoli.html:943
+#: templates/components/tab_veicoli.html:940
 msgid "e.g., 36"
-msgstr "Esempio: 3.5"
+msgstr "Es: 36"
 
-#: templates/components/tab_veicoli.html:948
+#: templates/components/tab_veicoli.html:945
 msgid "Plate (optional)"
 msgstr "Targa (opzionale)"
 
-#: templates/components/tab_veicoli.html:949
+#: templates/components/tab_veicoli.html:946
 msgid "e.g., AB 123 CD"
 msgstr "Esempio: AB 123 CD"
 
-#: templates/components/tab_veicoli.html:952
+#: templates/components/tab_veicoli.html:949
 msgid "Chassis Number / VIN (optional)"
 msgstr "Numero di Telaio / VIN (opzionale)"
 
-#: templates/components/tab_veicoli.html:953
+#: templates/components/tab_veicoli.html:950
 msgid "e.g., ZFA31200000123456"
 msgstr "Esempio: ZFA31200000123456"
 
-#: templates/components/tab_veicoli.html:958
+#: templates/components/tab_veicoli.html:955
 msgid "Year of Manufacture (optional)"
 msgstr "Anno Fabbricazione (opzionale)"
 
-#: templates/components/tab_veicoli.html:959
+#: templates/components/tab_veicoli.html:956
 msgid "e.g., 2020"
 msgstr "Esempio: 2020"
 
-#: templates/components/tab_veicoli.html:962
+#: templates/components/tab_veicoli.html:959
 msgid "Euro Class (optional)"
 msgstr "Classe Ambientale (Euro - opzionale)"
 
-#: templates/components/tab_veicoli.html:964
+#: templates/components/tab_veicoli.html:961
 msgid "-- Select Euro Class --"
 msgstr "-- Seleziona Classe Euro --"
 
-#: templates/components/tab_veicoli.html:976
+#: templates/components/tab_veicoli.html:973
 msgid "Not applicable (Electric / Bicycle)"
 msgstr "Non applicabile (Elettrico / Bicicletta)"
 
-#: templates/components/tab_veicoli.html:982
+#: templates/components/tab_veicoli.html:979
 msgid "Displacement (cc / cm³ - optional)"
 msgstr "Cilindrata (cc / cm³ - opzionale)"
 
-#: templates/components/tab_veicoli.html:983
+#: templates/components/tab_veicoli.html:980
 msgid "e.g., 999"
 msgstr "Esempio: 999"
 
-#: templates/components/tab_veicoli.html:986
+#: templates/components/tab_veicoli.html:983
 msgid "Fiscal HP (optional)"
 msgstr "Cavalli Fiscali / HP (opzionale)"
 
-#: templates/components/tab_veicoli.html:987
+#: templates/components/tab_veicoli.html:984
 msgid "e.g., 13"
 msgstr "Esempio: 13"
 
-#: templates/components/tab_veicoli.html:992
+#: templates/components/tab_veicoli.html:989
 msgid "Power (kW - optional)"
 msgstr "Potenza (kW - opzionale)"
 
-#: templates/components/tab_veicoli.html:993
+#: templates/components/tab_veicoli.html:990
 msgid "e.g., 51.5"
 msgstr "Esempio: 51.5"
 
-#: templates/components/tab_veicoli.html:996
+#: templates/components/tab_veicoli.html:993
 msgid "Horsepower (CV - optional)"
 msgstr "Cavalli Vapore (CV - opzionale)"
 
-#: templates/components/tab_veicoli.html:997
+#: templates/components/tab_veicoli.html:994
 msgid "e.g., 70"
 msgstr "Esempio: 70"
 
-#: templates/components/tab_veicoli.html:1002
+#: templates/components/tab_veicoli.html:999
 msgid "Initial Odometer (km) *"
 msgstr "Chilometri Iniziali (km) *"
 
-#: templates/components/tab_veicoli.html:1006
+#: templates/components/tab_veicoli.html:1003
 msgid "Tank Capacity (Liters / kWh / kg - optional)"
 msgstr "Capacità Serbatoio (Litri / kWh / kg - opzionale)"
 
-#: templates/components/tab_veicoli.html:1007
+#: templates/components/tab_veicoli.html:1004
 msgid "e.g., 45"
 msgstr "Esempio: 45"
 
-#: templates/components/tab_veicoli.html:1013
+#: templates/components/tab_veicoli.html:1010
 msgid "Archive this vehicle (hide it from lists and main dashboard)"
 msgstr ""
 "Archivia questo veicolo (nascondilo dalle liste e dalla dashboard "
 "principale)"
 
-#: templates/components/tab_veicoli.html:1018
+#: templates/components/tab_veicoli.html:1015
 msgid "Save Vehicle"
-msgstr "Veicoli"
+msgstr "Salva Veicolo"
 
-#: templates/components/tab_veicoli.html:1040
-msgid "Veicolo:"
+#: templates/components/tab_veicoli.html:1037
+msgid "Vehicle:"
 msgstr "Veicolo:"
 
-#: templates/components/tab_veicoli.html:1047
-msgid "Stampa / Salva come PDF"
+#: templates/components/tab_veicoli.html:1044
+msgid "Print / Save as PDF"
 msgstr "Stampa / Salva come PDF"
 
-#: templates/components/tab_veicoli.html:1053
-msgid "Stampa"
+#: templates/components/tab_veicoli.html:1050
+msgid "Print"
 msgstr "Stampa"
 
 #: templates/components/tab_wallet.html:5
@@ -5889,19 +5884,15 @@ msgstr "SPESE"
 #: templates/components/tab_wallet.html:129
 #: templates/components/tab_wallet.html:577
 msgid "Balance Trend"
-msgstr "Tendenza del saldo"
+msgstr "Andamento del saldo"
 
 #: templates/components/tab_wallet.html:131
 msgid "Manage wallet events"
-msgstr "Gestione Prestiti"
-
-#: templates/components/tab_wallet.html:132
-msgid "Eventi"
-msgstr "Eventi"
+msgstr "Gestisci eventi del wallet"
 
 #: templates/components/tab_wallet.html:134
 msgid "Add wallet event"
-msgstr "Gestione Portafogli"
+msgstr "Aggiungi evento wallet"
 
 #: templates/components/tab_wallet.html:137
 msgid "Expand chart"
@@ -5912,27 +5903,27 @@ msgid "Cash Flow"
 msgstr "Flusso di cassa"
 
 #: templates/components/tab_wallet.html:167
-msgid "Medie Ultimi 12 Mesi"
+msgid "Last 12 Months Averages"
 msgstr "Medie Ultimi 12 Mesi"
 
 #: templates/components/tab_wallet.html:170
-msgid "Media Entrate"
+msgid "Average Income"
 msgstr "Media Entrate"
 
 #: templates/components/tab_wallet.html:174
-msgid "Media Uscite"
+msgid "Average Expenses"
 msgstr "Media Uscite"
 
 #: templates/components/tab_wallet.html:178
-msgid "Media Risparmio"
+msgid "Average Savings"
 msgstr "Media Risparmio"
 
 #: templates/components/tab_wallet.html:186
-msgid "Andamento Risparmio"
+msgid "Savings Trend"
 msgstr "Andamento Risparmio"
 
 #: templates/components/tab_wallet.html:189
-msgid "Risparmio medio degli ultimi 12 mesi"
+msgid "Average savings over the last 12 months"
 msgstr "Risparmio medio degli ultimi 12 mesi"
 
 #: templates/components/tab_wallet.html:197
@@ -5981,7 +5972,7 @@ msgstr "Saldo Finale (Stimato)"
 
 #: templates/components/tab_wallet.html:239
 msgid "Wallet Management"
-msgstr "Gestione Portafogli"
+msgstr "Gestione Wallet"
 
 #: templates/components/tab_wallet.html:257
 msgid "Sync Previous Month"
@@ -6002,7 +5993,7 @@ msgstr "Sincronizzazione automatica mese scorso il 20"
 #: templates/components/tab_wallet.html:286
 #: templates/components/tab_wallet.html:411
 msgid "Transfer"
-msgstr "Trasferimenti (Netto)"
+msgstr "Trasferimento"
 
 #: templates/components/tab_wallet.html:290
 msgid "Note (optional)"
@@ -6102,66 +6093,32 @@ msgid "Start Sync"
 msgstr "Avvia Sincronizzazione"
 
 #: templates/components/tab_wallet.html:503
-msgid "Eventi Importanti del Wallet"
-msgstr ""
-
-#: templates/components/tab_wallet.html:507
-msgid "Nuovo Evento"
-msgstr "Nuovo Evento"
+msgid "Key Wallet Events"
+msgstr "Eventi Importanti del Wallet"
 
 #: templates/components/tab_wallet.html:513
 msgid ""
+"Registered events will appear as vertical lines with badges on the "
+"balance trend chart."
+msgstr ""
 "Gli eventi registrati appariranno come linee verticali con badge sul "
 "grafico dell'andamento del saldo."
-msgstr ""
-
-#: templates/components/tab_wallet.html:519
-msgid "Data / Mese"
-msgstr "Finanziamento / Leasing"
-
-#: templates/components/tab_wallet.html:520
-msgid "Titolo Evento"
-msgstr "Modifica Evento"
-
-#: templates/components/tab_wallet.html:521
-msgid "Conto"
-msgstr "Carico"
-
-#: templates/components/tab_wallet.html:527
-msgid "Nessun evento registrato."
-msgstr "Nessun pagamento registrato."
 
 #: templates/components/tab_wallet.html:542
-msgid "Nuovo Evento Wallet"
-msgstr "Elimina Wallet"
-
-#: templates/components/tab_wallet.html:549
-msgid "Data / Mese *"
-msgstr "Data / Mese *"
-
-#: templates/components/tab_wallet.html:553
-msgid "Titolo Evento *"
-msgstr "Modifica Evento"
+msgid "New Wallet Event"
+msgstr "Nuovo Evento Wallet"
 
 #: templates/components/tab_wallet.html:554
-msgid "es. Rogito casa, Acquisto auto, Rimborso tasse"
-msgstr ""
+msgid "e.g. House deed, Car purchase, Tax refund"
+msgstr "es. Rogito casa, Acquisto auto, Rimborso tasse"
 
 #: templates/components/tab_wallet.html:557
-msgid "Conto (Opzionale)"
-msgstr "Note (opzionale)"
+msgid "Account (Optional)"
+msgstr "Conto (opzionale)"
 
 #: templates/components/tab_wallet.html:562
-msgid "Dettagli opzionali sull'evento..."
-msgstr ""
-
-#: templates/components/tab_wallet.html:565
-msgid "Annulla"
-msgstr "Gennaio"
-
-#: templates/components/tab_wallet.html:566
-msgid "Salva"
-msgstr "Salva"
+msgid "Optional details about the event..."
+msgstr "Dettagli opzionali sull'evento..."
 
 #~ msgid "Custom"
 #~ msgstr "Personalizzato"
@@ -6287,4 +6244,393 @@ msgstr "Salva"
 #~ "corrispettivi incassati dal GSE per la"
 #~ " produzione e scambio di energia."
 #~ msgstr ""
+
+#~ msgid "Tutto il gruppo"
+#~ msgstr "Tutto il periodo"
+
+#~ msgid "Media ultimi 12 mesi"
+#~ msgstr "Media ultimi 12 mesi"
+
+#~ msgid "Ciao! Sono il tuo assistente finanziario CoTrack."
+#~ msgstr "Ciao! Sono il tuo assistente finanziario CoTrack."
+
+#~ msgid ""
+#~ "Fammi una domanda sui tuoi dati "
+#~ "nel contesto selezionato, oppure clicca "
+#~ "su uno dei suggerimenti in alto."
+#~ msgstr ""
+#~ "Fammi una domanda sui tuoi dati "
+#~ "nel contesto selezionato, oppure clicca "
+#~ "su uno dei suggerimenti in alto."
+
+#~ msgid ""
+#~ "Interroga direttamente il database: risposte"
+#~ " su qualsiasi periodo o dettaglio"
+#~ msgstr ""
+
+#~ msgid "Modalità libera (SQL)"
+#~ msgstr ""
+
+#~ msgid "Scrivi una domanda... (es: quanto ho speso in veicoli lo scorso mese?)"
+#~ msgstr "Scrivi una domanda... (es: quanto ho speso in veicoli lo scorso mese?)"
+
+#~ msgid "Invia"
+#~ msgstr "Invia"
+
+#~ msgid ""
+#~ "Track individual appliance consumptions, "
+#~ "measure home energy share and estimated"
+#~ " costs."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Traccia acconti, conguagli, incentivi e "
+#~ "corrispettivi incassati dal GSE per "
+#~ "produzione, scambio e ritiro dedicato di"
+#~ " energia."
+#~ msgstr ""
+#~ "Traccia acconti, conguagli, incentivi e "
+#~ "corrispettivi incassati dal GSE per "
+#~ "produzione, scambio e ritiro dedicato di"
+#~ " energia."
+
+#~ msgid ""
+#~ "Summary of contributions paid and "
+#~ "performance of your complementary pension "
+#~ "fund."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "View the calculated monthly amortization "
+#~ "schedule for the loan, integrating the"
+#~ " registered extra repayments."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Record and manage monthly payslips. You"
+#~ " can import from PDF for automatic"
+#~ " recognition."
+#~ msgstr ""
+
+#~ msgid "Eventi"
+#~ msgstr "Eventi"
+
+#~ msgid "Medie Ultimi 12 Mesi"
+#~ msgstr "Medie Ultimi 12 Mesi"
+
+#~ msgid "Media Entrate"
+#~ msgstr "Media Entrate"
+
+#~ msgid "Media Uscite"
+#~ msgstr "Media Uscite"
+
+#~ msgid "Media Risparmio"
+#~ msgstr "Media Risparmio"
+
+#~ msgid "Andamento Risparmio"
+#~ msgstr "Andamento Risparmio"
+
+#~ msgid "Risparmio medio degli ultimi 12 mesi"
+#~ msgstr "Risparmio medio degli ultimi 12 mesi"
+
+#~ msgid "Eventi Importanti del Wallet"
+#~ msgstr ""
+
+#~ msgid "Nuovo Evento"
+#~ msgstr "Nuovo Evento"
+
+#~ msgid ""
+#~ "Gli eventi registrati appariranno come "
+#~ "linee verticali con badge sul grafico"
+#~ " dell'andamento del saldo."
+#~ msgstr ""
+
+#~ msgid "Data / Mese"
+#~ msgstr "Finanziamento / Leasing"
+
+#~ msgid "Titolo Evento"
+#~ msgstr "Modifica Evento"
+
+#~ msgid "Conto"
+#~ msgstr "Carico"
+
+#~ msgid "Nessun evento registrato."
+#~ msgstr "Nessun pagamento registrato."
+
+#~ msgid "Nuovo Evento Wallet"
+#~ msgstr "Elimina Wallet"
+
+#~ msgid "Data / Mese *"
+#~ msgstr "Data / Mese *"
+
+#~ msgid "Titolo Evento *"
+#~ msgstr "Modifica Evento"
+
+#~ msgid "es. Rogito casa, Acquisto auto, Rimborso tasse"
+#~ msgstr ""
+
+#~ msgid "Conto (Opzionale)"
+#~ msgstr "Note (opzionale)"
+
+#~ msgid "Dettagli opzionali sull'evento..."
+#~ msgstr ""
+
+#~ msgid "Annulla"
+#~ msgstr "Gennaio"
+
+#~ msgid "Salva"
+#~ msgstr "Salva"
+
+#~ msgid "Tutti"
+#~ msgstr "Tutti"
+
+#~ msgid "Nuovo Pagamento"
+#~ msgstr ""
+
+#~ msgid "Totale Incassato GSE"
+#~ msgstr "Costo Totale"
+
+#~ msgid "Data Pagamento"
+#~ msgstr "Extra Rimborso"
+
+#~ msgid "Categoria"
+#~ msgstr "Categoria"
+
+#~ msgid "Tipo Corrispettivo / Descrizione"
+#~ msgstr ""
+
+#~ msgid "Importo Incassato"
+#~ msgstr "Importa CSV"
+
+#~ msgid "Azioni"
+#~ msgstr "Azioni"
+
+#~ msgid "Nessun pagamento registrato."
+#~ msgstr "Nessun pagamento registrato."
+
+#~ msgid "Somma valori per il consumo totale"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Se selezionato, i consumi di questo "
+#~ "elettrodomestico verranno conteggiati nel "
+#~ "totale della ripartizione energetica."
+#~ msgstr ""
+
+#~ msgid "Nuovo Pagamento GSE"
+#~ msgstr ""
+
+#~ msgid "Categoria Pagamento"
+#~ msgstr ""
+
+#~ msgid "Conto Energia (Incentivo Fotovoltaico)"
+#~ msgstr ""
+
+#~ msgid "es. Conguaglio 2023, acconto Contributo in conto scambio, ecc."
+#~ msgstr ""
+
+#~ msgid "Importo Incassato (€)"
+#~ msgstr "Importa CSV"
+
+#~ msgid "Note (Opzionale)"
+#~ msgstr "Note (opzionale)"
+
+#~ msgid "Eventuali annotazioni..."
+#~ msgstr ""
+
+#~ msgid "Visualizza ed esporta Certificato Meccanico"
+#~ msgstr "Visualizza ed esporta Certificato Meccanico"
+
+#~ msgid "Certificato Meccanico"
+#~ msgstr "Certificato Meccanico"
+
+#~ msgid "Veicolo:"
+#~ msgstr "Veicolo:"
+
+#~ msgid "Stampa / Salva come PDF"
+#~ msgstr "Stampa / Salva come PDF"
+
+#~ msgid "Stampa"
+#~ msgstr "Stampa"
+
+#~ msgid "Chiudi"
+#~ msgstr "Chiudi"
+
+#~ msgid "Mesi Rimanenti"
+#~ msgstr ""
+
+#~ msgid "Investimento Alternativo (Confronto)"
+#~ msgstr ""
+
+#~ msgid "Strumento di Investimento / Tassazione"
+#~ msgstr ""
+
+#~ msgid "Obbligazioni Statali (Tassazione 12.5%%)"
+#~ msgstr ""
+
+#~ msgid "Obbligazioni Corporate (Tassazione 26%%)"
+#~ msgstr ""
+
+#~ msgid "ETF / Azioni (Tassazione 26%%)"
+#~ msgstr ""
+
+#~ msgid "Personalizzato"
+#~ msgstr "Personalizza"
+
+#~ msgid "Aliquota Tassazione Personalizzata (%%)"
+#~ msgstr ""
+
+#~ msgid "Rendimento Annuo Lordo Atteso (%%)"
+#~ msgstr ""
+
+#~ msgid "Durata Investimento (Anni)"
+#~ msgstr ""
+
+#~ msgid "Usa durata residua mutuo"
+#~ msgstr ""
+
+#~ msgid "Detrazione IRPEF 19%% su interessi mutuo (es. Prima Casa)"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Riducendo gli interessi del mutuo con"
+#~ " l'estinzione anticipata, si riduce la "
+#~ "detrazione IRPEF del 19%% (max "
+#~ "4.000€/anno d'interessi)."
+#~ msgstr ""
+
+#~ msgid "Convenienza: Estinzione VS Investimento"
+#~ msgstr ""
+
+#~ msgid "Estinzione Anticipata Mutuo"
+#~ msgstr ""
+
+#~ msgid "Risparmio Interessi Lordo:"
+#~ msgstr ""
+
+#~ msgid "Persa Detrazione IRPEF (19%%):"
+#~ msgstr ""
+
+#~ msgid "Beneficio Netto Estinzione:"
+#~ msgstr ""
+
+#~ msgid "Investimento Alternativo"
+#~ msgstr ""
+
+#~ msgid "Capitale Investito Totale:"
+#~ msgstr "Tassa Capital Gain:"
+
+#~ msgid "Rendimento Lordo Accumulato:"
+#~ msgstr ""
+
+#~ msgid "Tasse Plusvalenza:"
+#~ msgstr ""
+
+#~ msgid "Guadagno Netto Investimento:"
+#~ msgstr ""
+
+#~ msgid "Contributo Persone"
+#~ msgstr "Contributo Persone"
+
+#~ msgid "Aggiungi Evento"
+#~ msgstr ""
+
+#~ msgid "Andamento Annuale (Lordo, Netto, Lordo Lavoro, Netto Lavoro)"
+#~ msgstr "Andamento Annuale (Lordo, Netto, Lordo Lavoro, Netto Lavoro)"
+
+#~ msgid "Dettagli Aggiuntivi (Scorporo)"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Inserisci solo i valori presenti in "
+#~ "busta. Lordo e netto da lavoro "
+#~ "vengono calcolati automaticamente."
+#~ msgstr ""
+
+#~ msgid "Rimborso Spese (€)"
+#~ msgstr ""
+
+#~ msgid "Conguaglio 730 (€)"
+#~ msgstr ""
+
+#~ msgid "Premio Produzione Lordo (€)"
+#~ msgstr ""
+
+#~ msgid "Premio Produzione Netto (€)"
+#~ msgstr ""
+
+#~ msgid "TFR Liquidato (€)"
+#~ msgstr ""
+
+#~ msgid "Contiene 13ª / 14ª"
+#~ msgstr ""
+
+#~ msgid "Lordo lavoro"
+#~ msgstr ""
+
+#~ msgid "Netto lavoro"
+#~ msgstr "Stipendio Netto (€) *"
+
+#~ msgid "Periodo"
+#~ msgstr "Periodo"
+
+#~ msgid "Mese corrente"
+#~ msgstr "Mese corrente"
+
+#~ msgid "Mese precedente"
+#~ msgstr "Mese precedente"
+
+#~ msgid "Ultimo mese"
+#~ msgstr "Ultimo mese"
+
+#~ msgid "Ultimi 3 mesi"
+#~ msgstr "Ultimi 3 mesi"
+
+#~ msgid "Ultimi 6 mesi"
+#~ msgstr "Ultimi 6 mesi"
+
+#~ msgid "Ultimo anno"
+#~ msgstr "Ultimo anno"
+
+#~ msgid "Tutto il periodo"
+#~ msgstr "Tutto il periodo"
+
+#~ msgid "Personalizza"
+#~ msgstr "Personalizza"
+
+#~ msgid "Dal"
+#~ msgstr "Dal"
+
+#~ msgid "Al"
+#~ msgstr "Vendita"
+
+#~ msgid "Aggiorna Dati Storici"
+#~ msgstr "Aggiorna Dati Storici"
+
+#~ msgid "Controvalore"
+#~ msgstr ""
+
+#~ msgid "Numero Quote"
+#~ msgstr "Numero Quote"
+
+#~ msgid "Valore Quota (€)"
+#~ msgstr "Valore Quota (€)"
+
+#~ msgid "Spese (€)"
+#~ msgstr "Spese (€)"
+
+#~ msgid "Svuota Cronologia"
+#~ msgstr "Svuota Cronologia"
+
+#~ msgid "Valore Quota"
+#~ msgstr "Valore Quota"
+
+#~ msgid "Spese"
+#~ msgstr "Spese"
+
+#~ msgid "Chiedi all'AI"
+#~ msgstr "Chiedi all'AI"
+
+#~ msgid "Income/Expenses (Wallet)"
+#~ msgstr "Entrate/Spese (Wallet)"
 

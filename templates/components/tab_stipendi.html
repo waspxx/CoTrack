@@ -9,7 +9,7 @@
         <button onclick="window.eliminaGruppoStipendi()" style="background:#ffebee;border:1px solid #ffcdd2;font-size:1em;cursor:pointer;color:#c62828;padding:5px 10px;border-radius:6px;">🗑️ {{ _('Delete') }}</button>
         <div style="margin-left: auto;">
             <button type="button" onclick="window.apriModalAiChat('salaries')" class="btn-ask-ai" title="{{ _('Ask AI about your salaries') }}">
-                ✨ {{ _("Chiedi all'AI") }}
+                ✨ {{ _('Ask AI') }}
             </button>
         </div>
     </div>
@@ -40,7 +40,7 @@
 
             <!-- Filtro Contributo Persone Gruppo -->
             <div id="stip-group-members-filter" class="hidden" style="margin-top: 16px; width: 100%; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
-                <label class="nav-label" style="padding-left: 4px;">{{ _('Contributo Persone') }}</label>
+                <label class="nav-label" style="padding-left: 4px;">{{ _('People Contribution') }}</label>
                 <div id="stip-group-members-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding: 0 8px;">
                     <!-- Popolato dinamicamente da JS -->
                 </div>
@@ -48,26 +48,26 @@
 
             <!-- Filtro Periodo -->
             <div class="period-filter-container" style="margin-top: 16px; width: 100%;">
-                <label class="nav-label" for="stip-period-filter-select">{{ _('Periodo') }}</label>
+                <label class="nav-label" for="stip-period-filter-select">{{ _('Period') }}</label>
                 <div class="custom-select-container" style="margin-top: 8px;">
                     <select class="vehicle-select" id="stip-period-filter-select" style="width: 100%;">
-                        <option value="current-month">{{ _('Mese corrente') }}</option>
-                        <option value="previous-month">{{ _('Mese precedente') }}</option>
-                        <option value="last-month">{{ _('Ultimo mese') }}</option>
-                        <option value="last-3-months">{{ _('Ultimi 3 mesi') }}</option>
-                        <option value="last-6-months">{{ _('Ultimi 6 mesi') }}</option>
-                        <option value="last-year">{{ _('Ultimo anno') }}</option>
-                        <option value="all-time" selected>{{ _('Tutto il periodo') }}</option>
-                        <option value="custom">{{ _('Personalizza') }}</option>
+                        <option value="current-month">{{ _('Current month') }}</option>
+                        <option value="previous-month">{{ _('Previous month') }}</option>
+                        <option value="last-month">{{ _('Last month') }}</option>
+                        <option value="last-3-months">{{ _('Last 3 months') }}</option>
+                        <option value="last-6-months">{{ _('Last 6 months') }}</option>
+                        <option value="last-year">{{ _('Last year') }}</option>
+                        <option value="all-time" selected>{{ _('All time') }}</option>
+                        <option value="custom">{{ _('Custom') }}</option>
                     </select>
                 </div>
                 <div id="stip-custom-date-inputs" class="hidden" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label class="nav-label" for="stip-filter-date-from" style="font-size: 10px;">{{ _('Dal') }}</label>
+                        <label class="nav-label" for="stip-filter-date-from" style="font-size: 10px;">{{ _('From') }}</label>
                         <input type="date" id="stip-filter-date-from" class="vehicle-select" style="font-size: 13px; padding: 6px 10px; width: 100%;" />
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label class="nav-label" for="stip-filter-date-to" style="font-size: 10px;">{{ _('Al') }}</label>
+                        <label class="nav-label" for="stip-filter-date-to" style="font-size: 10px;">{{ _('To') }}</label>
                         <input type="date" id="stip-filter-date-to" class="vehicle-select" style="font-size: 13px; padding: 6px 10px; width: 100%;" />
                     </div>
                 </div>
@@ -129,11 +129,10 @@
                 <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
                     <div>
                         <h1 id="stip-dashboard-title">{{ _('Salary Dashboard') }}</h1>
-                        <p class="description">{{ _('Gross/net summary and main items for the selected period.') }}</p>
                     </div>
                     <div>
                         <button type="button" class="btn btn-secondary" onclick="window.openSalaryEventModal()" style="display:inline-flex; align-items:center; gap:6px; font-weight:600; padding:8px 14px; font-size:0.85em; border-radius:6px;">
-                            <span>📌</span> {{ _('Aggiungi Evento') }}
+                            <span>📌</span> {{ _('Add Event') }}
                         </button>
                     </div>
                 </div>
@@ -245,7 +244,7 @@
                         </div>
                     </div>
                     <div class="card report-card" style="grid-column: 1 / -1;">
-                        <h3>{{ _('Andamento Annuale (Lordo, Netto, Lordo Lavoro, Netto Lavoro)') }}</h3>
+                        <h3>{{ _('Annual Trend (Gross, Net, Gross Work, Net Work)') }}</h3>
                         <div class="chart-container" style="height:280px;">
                             <canvas id="chart-stip-annuale"></canvas>
                         </div>
@@ -277,7 +276,6 @@
             <section class="stip-tab-content" id="stip-tab-buste">
                 <div class="dashboard-header">
                     <h1>{{ _('Payslips') }}</h1>
-                    <p class="description">{{ _('Record and manage monthly payslips. You can import from PDF for automatic recognition.') }}</p>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;">
@@ -309,44 +307,44 @@
                                 <!-- Sezione dettagli aggiuntivi collassabile -->
                                 <details id="stip-extra-details" style="border:1px solid var(--border-color); border-radius:8px; padding:12px; background:var(--bg-app);">
                                     <summary style="cursor:pointer; font-weight:600; font-size:0.9em; color:var(--text-secondary); user-select:none;">
-                                        ⚙️ {{ _('Dettagli Aggiuntivi (Scorporo)') }}
+                                        ⚙️ {{ _('Additional Details (Breakdown)') }}
                                     </summary>
                                     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
                                         <p style="font-size:0.78em;color:var(--text-muted);margin:0;line-height:1.4;">
-                                            {{ _('Inserisci solo i valori presenti in busta. Lordo e netto da lavoro vengono calcolati automaticamente.') }}
+                                            {{ _('Enter only the values shown on the payslip. Gross and net work pay are calculated automatically.') }}
                                         </p>
                                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                                             <div class="form-group">
-                                                <label for="stip-rimborso-spese" style="font-size:0.82em;">{{ _('Rimborso Spese (€)') }}</label>
+                                                <label for="stip-rimborso-spese" style="font-size:0.82em;">{{ _('Expense Reimbursement (€)') }}</label>
                                                 <input type="number" id="stip-rimborso-spese" step="0.01" min="0" value="0" placeholder="0.00" oninput="window.updateStipPreview()">
                                             </div>
                                             <div class="form-group">
-                                                <label for="stip-conguaglio-fiscale" style="font-size:0.82em;">{{ _('Conguaglio 730 (€)') }} <span style="color:var(--text-muted);font-size:0.85em;">+/−</span></label>
+                                                <label for="stip-conguaglio-fiscale" style="font-size:0.82em;">{{ _('Tax Settlement 730 (€)') }} <span style="color:var(--text-muted);font-size:0.85em;">+/−</span></label>
                                                 <input type="number" id="stip-conguaglio-fiscale" step="0.01" value="0" placeholder="0.00" oninput="window.updateStipPreview()">
                                             </div>
                                             <div class="form-group">
-                                                <label for="stip-premio-lordo" style="font-size:0.82em;">{{ _('Premio Produzione Lordo (€)') }}</label>
+                                                <label for="stip-premio-lordo" style="font-size:0.82em;">{{ _('Gross Production Bonus (€)') }}</label>
                                                 <input type="number" id="stip-premio-lordo" step="0.01" min="0" value="0" placeholder="0.00" oninput="window.updateStipPreview()">
                                             </div>
                                             <div class="form-group">
-                                                <label for="stip-premio-netto" style="font-size:0.82em;">{{ _('Premio Produzione Netto (€)') }}</label>
+                                                <label for="stip-premio-netto" style="font-size:0.82em;">{{ _('Net Production Bonus (€)') }}</label>
                                                 <input type="number" id="stip-premio-netto" step="0.01" min="0" value="0" placeholder="0.00" oninput="window.updateStipPreview()">
                                             </div>
                                             <div class="form-group">
-                                                <label for="stip-tfr-liquidato" style="font-size:0.82em;">{{ _('TFR Liquidato (€)') }}</label>
+                                                <label for="stip-tfr-liquidato" style="font-size:0.82em;">{{ _('Paid TFR (€)') }}</label>
                                                 <input type="number" id="stip-tfr-liquidato" step="0.01" min="0" value="0" placeholder="0.00" oninput="window.updateStipPreview()">
                                             </div>
                                             <div class="form-group" style="display:flex;flex-direction:column;justify-content:flex-end;">
                                                 <label style="font-size:0.82em;display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:auto;padding-bottom:6px;">
                                                     <input type="checkbox" id="stip-tredicesima" style="width:16px;height:16px;accent-color:var(--primary-color);">
-                                                    {{ _('Contiene 13ª / 14ª') }}
+                                                    {{ _('Includes 13th / 14th month') }}
                                                 </label>
                                             </div>
                                         </div>
                                         <!-- Anteprima lordo/netto da lavoro -->
                                         <div id="stip-lavoro-preview" style="background:var(--bg-card);border-radius:6px;padding:10px 14px;display:flex;gap:24px;font-size:0.83em;">
-                                            <span>💼 <strong>{{ _('Lordo lavoro') }}:</strong> <span id="stip-preview-lordo" style="color:var(--primary-color);font-weight:700;">€ 0,00</span></span>
-                                            <span>💵 <strong>{{ _('Netto lavoro') }}:</strong> <span id="stip-preview-netto" style="color:var(--success-color);font-weight:700;">€ 0,00</span></span>
+                                            <span>💼 <strong>{{ _('Gross Work') }}:</strong> <span id="stip-preview-lordo" style="color:var(--primary-color);font-weight:700;">€ 0,00</span></span>
+                                            <span>💵 <strong>{{ _('Net Work') }}:</strong> <span id="stip-preview-netto" style="color:var(--success-color);font-weight:700;">€ 0,00</span></span>
                                         </div>
                                     </div>
                                 </details>
@@ -387,7 +385,7 @@
                     <div class="card" style="padding:20px;">
                         <div class="card-header-actions" style="margin-bottom:12px;">
                             <h3>{{ _('Payslips History') }}</h3>
-                            <button class="btn btn-secondary btn-delete" onclick="window.clearSalaryHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; font-size: 0.85em; padding: 6px 12px; border-radius: 6px; cursor:pointer;" type="button">🗑️ {{ _('Svuota Cronologia') }}</button>
+                            <button class="btn btn-secondary btn-delete" onclick="window.clearSalaryHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; font-size: 0.85em; padding: 6px 12px; border-radius: 6px; cursor:pointer;" type="button">🗑️ {{ _('Clear Timeline') }}</button>
                         </div>
                         <div style="overflow-x:auto;">
                             <table class="table">

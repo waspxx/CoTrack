@@ -8,7 +8,7 @@
         <button onclick="eliminaGruppoPrestiti()" style="background: #ffebee; border: 1px solid #ffcdd2; font-size: 1em; cursor: pointer; color: #c62828; padding: 5px 10px; border-radius: 6px;" title="{{ _('Delete Group') }}">🗑️ {{ _('Delete') }}</button>
         <div style="margin-left: auto;">
             <button type="button" onclick="window.apriModalAiChat('loans')" class="btn-ask-ai" title="{{ _('Ask AI about your loans') }}">
-                ✨ {{ _("Chiedi all'AI") }}
+                ✨ {{ _('Ask AI') }}
             </button>
         </div>
     </div>
@@ -44,26 +44,26 @@
 
             <!-- Filtro Periodo -->
             <div class="period-filter-container" style="margin-top: 16px; width: 100%;">
-                <label class="nav-label" for="pres-period-filter-select">{{ _('Periodo') }}</label>
+                <label class="nav-label" for="pres-period-filter-select">{{ _('Period') }}</label>
                 <div class="custom-select-container" style="margin-top: 8px;">
                     <select class="vehicle-select" id="pres-period-filter-select" style="width: 100%;">
-                        <option value="current-month">{{ _('Mese corrente') }}</option>
-                        <option value="previous-month">{{ _('Mese precedente') }}</option>
-                        <option value="last-month">{{ _('Ultimo mese') }}</option>
-                        <option value="last-3-months">{{ _('Ultimi 3 mesi') }}</option>
-                        <option value="last-6-months">{{ _('Ultimi 6 mesi') }}</option>
-                        <option value="last-year">{{ _('Ultimo anno') }}</option>
-                        <option value="all-time" selected>{{ _('Tutto il periodo') }}</option>
-                        <option value="custom">{{ _('Personalizza') }}</option>
+                        <option value="current-month">{{ _('Current month') }}</option>
+                        <option value="previous-month">{{ _('Previous month') }}</option>
+                        <option value="last-month">{{ _('Last month') }}</option>
+                        <option value="last-3-months">{{ _('Last 3 months') }}</option>
+                        <option value="last-6-months">{{ _('Last 6 months') }}</option>
+                        <option value="last-year">{{ _('Last year') }}</option>
+                        <option value="all-time" selected>{{ _('All time') }}</option>
+                        <option value="custom">{{ _('Custom') }}</option>
                     </select>
                 </div>
                 <div id="pres-custom-date-inputs" class="hidden" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label class="nav-label" for="pres-filter-date-from" style="font-size: 10px;">{{ _('Dal') }}</label>
+                        <label class="nav-label" for="pres-filter-date-from" style="font-size: 10px;">{{ _('From') }}</label>
                         <input type="date" id="pres-filter-date-from" class="vehicle-select" style="font-size: 13px; padding: 6px 10px; width: 100%;" />
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label class="nav-label" for="pres-filter-date-to" style="font-size: 10px;">{{ _('Al') }}</label>
+                        <label class="nav-label" for="pres-filter-date-to" style="font-size: 10px;">{{ _('To') }}</label>
                         <input type="date" id="pres-filter-date-to" class="vehicle-select" style="font-size: 13px; padding: 6px 10px; width: 100%;" />
                     </div>
                 </div>
@@ -129,7 +129,7 @@
                         <span class="stat-value" id="kpi-loan-savings" style="color: #2e7d32;">€ 0,00</span>
                     </div>
                     <div class="card stat-card">
-                        <span class="stat-label">{{ _('Mesi Rimanenti') }}</span>
+                        <span class="stat-label">{{ _('Remaining Months') }}</span>
                         <span class="stat-value" id="kpi-loan-months-remaining" style="color: var(--primary-color);">–</span>
                         <span style="font-size: 0.75em; color: var(--text-muted); margin-top: 4px; display: block;" id="kpi-loan-end-date-label"></span>
                     </div>
@@ -217,34 +217,34 @@
                             <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 10px 0 5px 0;" />
                             
                             <h4 style="margin: 0; color: var(--primary-color); display: flex; align-items: center; gap: 6px; font-size: 0.95em;">
-                                📈 {{ _('Investimento Alternativo (Confronto)') }}
+                                📈 {{ _('Alternative Investment (Comparison)') }}
                             </h4>
 
                             <div class="form-group">
-                                <label for="sim-inv-asset-type">{{ _('Strumento di Investimento / Tassazione') }}</label>
+                                <label for="sim-inv-asset-type">{{ _('Investment Instrument / Taxation') }}</label>
                                 <select id="sim-inv-asset-type" onchange="window.onSimInvAssetTypeChange()" style="width:100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-app); color: var(--text-primary);">
-                                    <option value="obbligazioni_stato" selected>{{ _('Obbligazioni Statali (Tassazione 12.5%%)') }}</option>
-                                    <option value="obbligazioni_corp">{{ _('Obbligazioni Corporate (Tassazione 26%%)') }}</option>
-                                    <option value="etf">{{ _('ETF / Azioni (Tassazione 26%%)') }}</option>
-                                    <option value="custom">{{ _('Personalizzato') }}</option>
+                                    <option value="obbligazioni_stato" selected>{{ _('Government Bonds (12.5%% Tax)') }}</option>
+                                    <option value="obbligazioni_corp">{{ _('Corporate Bonds (26%% Tax)') }}</option>
+                                    <option value="etf">{{ _('ETFs / Stocks (26%% Tax)') }}</option>
+                                    <option value="custom">{{ _('Custom') }}</option>
                                 </select>
                             </div>
 
                             <div class="form-group" id="sim-inv-custom-tax-container" style="display: none;">
-                                <label for="sim-inv-tax-rate">{{ _('Aliquota Tassazione Personalizzata (%%)') }}</label>
+                                <label for="sim-inv-tax-rate">{{ _('Custom Tax Rate (%%)') }}</label>
                                 <input type="number" id="sim-inv-tax-rate" min="0" max="100" step="0.1" value="26.0" oninput="runSimulation()" style="width:100%;" />
                             </div>
 
                             <div class="form-group">
-                                <label for="sim-inv-return-rate">{{ _('Rendimento Annuo Lordo Atteso (%%)') }}</label>
+                                <label for="sim-inv-return-rate">{{ _('Expected Gross Annual Return (%%)') }}</label>
                                 <input type="number" id="sim-inv-return-rate" min="-100" max="100" step="0.1" value="4.0" placeholder="{{ _('e.g. 4.0') }}" oninput="runSimulation()" style="width:100%;" />
                             </div>
 
                             <div class="form-group">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                                    <label for="sim-inv-duration-years" style="margin-bottom: 0;">{{ _('Durata Investimento (Anni)') }}</label>
+                                    <label for="sim-inv-duration-years" style="margin-bottom: 0;">{{ _('Investment Duration (Years)') }}</label>
                                     <button type="button" onclick="window.syncInvDurationWithLoan()" class="btn-link" style="background: none; border: none; color: var(--primary-color); font-size: 0.78em; cursor: pointer; text-decoration: underline; padding: 0;">
-                                        {{ _('Usa durata residua mutuo') }}
+                                        {{ _('Use remaining loan term') }}
                                     </button>
                                 </div>
                                 <input type="number" id="sim-inv-duration-years" min="1" max="50" step="1" placeholder="{{ _('e.g. 10') }}" oninput="runSimulation()" style="width:100%;" />
@@ -253,10 +253,10 @@
                             <div class="form-group" style="margin-top: 2px;">
                                 <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.85em; cursor: pointer; color: var(--text-primary); line-height: 1.3;">
                                     <input type="checkbox" id="sim-tax-deduction-19" checked onchange="runSimulation()" style="margin-top: 2px;" />
-                                    <span>{{ _('Detrazione IRPEF 19%% su interessi mutuo (es. Prima Casa)') }}</span>
+                                    <span>{{ _('19%% IRPEF deduction on mortgage interest (e.g. Primary Home)') }}</span>
                                 </label>
                                 <p style="font-size: 0.75em; color: var(--text-muted); margin: 4px 0 0 24px;">
-                                    {{ _('Riducendo gli interessi del mutuo con l\'estinzione anticipata, si riduce la detrazione IRPEF del 19%% (max 4.000€/anno d\'interessi).') }}
+                                    {{ _('Reducing mortgage interest via early repayment reduces the 19%% IRPEF deduction (max €4,000/year of interest).') }}
                                 </p>
                             </div>
                         </div>
@@ -291,7 +291,7 @@
                         <!-- Estinzione vs Investimento Comparison Card -->
                         <div class="card" style="padding: 20px;" id="sim-comparison-verdict-card">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
-                                <h3 style="margin: 0;">⚖️ {{ _('Convenienza: Estinzione VS Investimento') }}</h3>
+                                <h3 style="margin: 0;">⚖️ {{ _('Comparison: Early Repayment vs Investment') }}</h3>
                                 <span id="sim-verdict-badge" style="padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.85em; display: inline-flex; align-items: center; gap: 6px;"></span>
                             </div>
 
@@ -307,20 +307,20 @@
                                 <div style="background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                                         <span style="font-size: 1.2em;">🛡️</span>
-                                        <h4 style="margin: 0; color: var(--text-primary); font-size: 0.95em;">{{ _('Estinzione Anticipata Mutuo') }}</h4>
+                                        <h4 style="margin: 0; color: var(--text-primary); font-size: 0.95em;">{{ _('Early Mortgage Repayment') }}</h4>
                                     </div>
                                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85em;">
                                         <div style="display: flex; justify-content: space-between;">
-                                            <span style="color: var(--text-muted);">{{ _('Risparmio Interessi Lordo:') }}</span>
+                                            <span style="color: var(--text-muted);">{{ _('Gross Interest Saved:') }}</span>
                                             <strong id="sim-res-repay-gross-interest" style="color: #2e7d32;">€ 0,00</strong>
                                         </div>
                                         <div style="display: flex; justify-content: space-between;">
-                                            <span style="color: var(--text-muted);">{{ _('Persa Detrazione IRPEF (19%%):') }}</span>
+                                            <span style="color: var(--text-muted);">{{ _('Lost IRPEF Deduction (19%%):') }}</span>
                                             <span id="sim-res-repay-lost-deduction" style="color: #c62828;">-€ 0,00</span>
                                         </div>
                                         <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 4px 0;" />
                                         <div style="display: flex; justify-content: space-between; font-size: 1.05em;">
-                                            <span style="font-weight: bold;">{{ _('Beneficio Netto Estinzione:') }}</span>
+                                            <span style="font-weight: bold;">{{ _('Net Repayment Benefit:') }}</span>
                                             <strong id="sim-res-repay-net-benefit" style="color: #2e7d32; font-size: 1.1em;">€ 0,00</strong>
                                         </div>
                                     </div>
@@ -330,24 +330,24 @@
                                 <div style="background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                                         <span style="font-size: 1.2em;">📈</span>
-                                        <h4 style="margin: 0; color: var(--text-primary); font-size: 0.95em;">{{ _('Investimento Alternativo') }}</h4>
+                                        <h4 style="margin: 0; color: var(--text-primary); font-size: 0.95em;">{{ _('Alternative Investment') }}</h4>
                                     </div>
                                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85em;">
                                         <div style="display: flex; justify-content: space-between;">
-                                            <span style="color: var(--text-muted);">{{ _('Capitale Investito Totale:') }}</span>
+                                            <span style="color: var(--text-muted);">{{ _('Total Invested Capital:') }}</span>
                                             <strong id="sim-res-inv-capital">€ 0,00</strong>
                                         </div>
                                         <div style="display: flex; justify-content: space-between;">
-                                            <span style="color: var(--text-muted);">{{ _('Rendimento Lordo Accumulato:') }}</span>
+                                            <span style="color: var(--text-muted);">{{ _('Gross Accumulated Return:') }}</span>
                                             <strong id="sim-res-inv-gross-return" style="color: #1565c0;">€ 0,00</strong>
                                         </div>
                                         <div style="display: flex; justify-content: space-between;">
-                                            <span style="color: var(--text-muted);" id="sim-res-inv-tax-label">{{ _('Tasse Plusvalenza:') }}</span>
+                                            <span style="color: var(--text-muted);" id="sim-res-inv-tax-label">{{ _('Capital Gains Tax:') }}</span>
                                             <span id="sim-res-inv-tax-amount" style="color: #c62828;">-€ 0,00</span>
                                         </div>
                                         <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 4px 0;" />
                                         <div style="display: flex; justify-content: space-between; font-size: 1.05em;">
-                                            <span style="font-weight: bold;">{{ _('Guadagno Netto Investimento:') }}</span>
+                                            <span style="font-weight: bold;">{{ _('Net Investment Gain:') }}</span>
                                             <strong id="sim-res-inv-net-gain" style="color: #1565c0; font-size: 1.1em;">€ 0,00</strong>
                                         </div>
                                     </div>
@@ -427,7 +427,7 @@
                     <div class="card" style="padding: 20px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                             <h3 style="margin:0;">{{ _('Registered Transactions History') }}</h3>
-                            <button class="btn btn-secondary btn-delete" onclick="window.clearLoanHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; font-size: 0.85em; padding: 6px 12px; border-radius: 6px; cursor:pointer;" type="button">🗑️ {{ _('Svuota Cronologia') }}</button>
+                            <button class="btn btn-secondary btn-delete" onclick="window.clearLoanHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; font-size: 0.85em; padding: 6px 12px; border-radius: 6px; cursor:pointer;" type="button">🗑️ {{ _('Clear Timeline') }}</button>
                         </div>
                         <div style="overflow-x: auto; margin-top: 15px;">
                             <table class="table" style="width: 100%; border-collapse: collapse;">
@@ -453,7 +453,6 @@
             <section class="loan-tab-content" id="loan-tab-schedule">
                 <div class="dashboard-header" style="margin-bottom: 24px;">
                     <h1>{{ _('Detailed Amortization Schedule') }}</h1>
-                    <p class="description">{{ _('View the calculated monthly amortization schedule for the loan, integrating the registered extra repayments.') }}</p>
                 </div>
                 
                 <div class="card" style="padding: 20px;">

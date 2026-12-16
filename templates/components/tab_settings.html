@@ -1,7 +1,6 @@
 <div id="tab-settings" class="tab-content" style="padding: 28px 32px; background-color: var(--bg-app); min-height: calc(100vh - 120px);">
     <div class="dashboard-header" style="margin-bottom: 24px;">
         <h1 style="font-size: 1.65em; font-weight: 800; letter-spacing: -0.5px; color: var(--text-primary); margin: 0 0 4px;">{{ _('Settings') }}</h1>
-        <p class="description" style="color: var(--text-muted); font-size: 0.9em; margin: 0;">{{ _('Manage application general preferences and dashboard visibility.') }}</p>
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 800px;">
@@ -25,7 +24,7 @@
                 </label>
                 <label style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; font-size: 0.95em;">
                     <input type="checkbox" id="setting-tab-wallet" onchange="window.toggleTabSetting('tab_wallet_active', this.checked)" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-color);">
-                    {{ _('Income/Expenses (Wallet)') }}
+                    {{ _('Wallet') }}
                 </label>
                 <label style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; font-size: 0.95em;">
                     <input type="checkbox" id="setting-tab-bollette" onchange="window.toggleTabSetting('tab_bollette_active', this.checked)" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-color);">
@@ -68,7 +67,7 @@
                 <label for="setting-default-tab" style="font-weight: 600; color: var(--text-secondary); text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.05em;">{{ _('Landing Tab') }}</label>
                 <select id="setting-default-tab" onchange="window.saveDefaultTabSetting(this.value)" style="padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); background: var(--bg-app); color: var(--text-primary); outline: none; cursor: pointer; font-size: 0.95em;">
                     <option value="tab-investimenti">{{ _('Investments') }}</option>
-                    <option value="tab-wallet">{{ _('Income/Expenses (Wallet)') }}</option>
+                    <option value="tab-wallet">{{ _('Wallet') }}</option>
                     <option value="tab-bollette">{{ _('Bills') }}</option>
                     <option value="tab-veicoli">{{ _('Vehicles') }}</option>
                     <option value="tab-prestiti">{{ _('Loans') }}</option>
@@ -76,7 +75,6 @@
                     <option value="tab-fondopensione">{{ _('Pension Fund') }}</option>
                     <option value="tab-partitaiva">{{ _('VAT & Activities') }}</option>
                 </select>
-                <p style="font-size: 0.8em; color: var(--text-muted); margin: 4px 0 0;">{{ _('Choose which tab is displayed by default when you open CoTrack.') }}</p>
             </div>
         </div>
 

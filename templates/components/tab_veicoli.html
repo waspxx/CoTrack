@@ -8,7 +8,7 @@
         <button onclick="eliminaGarage()" style="background: #ffebee; border: 1px solid #ffcdd2; font-size: 1em; cursor: pointer; color: #c62828; padding: 5px 10px; border-radius: 6px;" title="{{ _('Delete Garage') }}">🗑️ {{ _('Delete') }}</button>
         <div style="margin-left: auto;">
             <button type="button" onclick="window.apriModalAiChat('vehicles')" class="btn-ask-ai" title="{{ _('Ask AI about your vehicles') }}">
-                ✨ {{ _("Chiedi all'AI") }}
+                ✨ {{ _('Ask AI') }}
             </button>
         </div>
     </div>
@@ -35,26 +35,26 @@
 
 <!-- Filtro Periodo -->
 <div class="period-filter-container" style="margin-top: 16px;">
-<label class="nav-label" for="period-filter-select">{{ _('Periodo') }}</label>
+<label class="nav-label" for="period-filter-select">{{ _('Period') }}</label>
 <div class="custom-select-container" style="margin-top: 8px;">
 <select class="vehicle-select" id="period-filter-select">
-<option value="current-month">{{ _('Mese corrente') }}</option>
-<option value="previous-month">{{ _('Mese precedente') }}</option>
-<option value="last-month">{{ _('Ultimo mese') }}</option>
-<option value="last-3-months">{{ _('Ultimi 3 mesi') }}</option>
-<option value="last-6-months">{{ _('Ultimi 6 mesi') }}</option>
-<option value="last-year">{{ _('Ultimo anno') }}</option>
-<option value="all-time" selected>{{ _('Tutto il periodo') }}</option>
-<option value="custom">{{ _('Personalizza') }}</option>
+<option value="current-month">{{ _('Current month') }}</option>
+<option value="previous-month">{{ _('Previous month') }}</option>
+<option value="last-month">{{ _('Last month') }}</option>
+<option value="last-3-months">{{ _('Last 3 months') }}</option>
+<option value="last-6-months">{{ _('Last 6 months') }}</option>
+<option value="last-year">{{ _('Last year') }}</option>
+<option value="all-time" selected>{{ _('All time') }}</option>
+<option value="custom">{{ _('Custom') }}</option>
 </select>
 </div>
 <div id="custom-date-inputs" class="hidden" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
 <div style="display: flex; flex-direction: column; gap: 4px;">
-<label class="nav-label" for="filter-date-from" style="font-size: 10px;">{{ _('Dal') }}</label>
+<label class="nav-label" for="filter-date-from" style="font-size: 10px;">{{ _('From') }}</label>
 <input type="date" id="filter-date-from" class="vehicle-select" style="font-size: 13px; padding: 6px 10px;" />
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px;">
-<label class="nav-label" for="filter-date-to" style="font-size: 10px;">{{ _('Al') }}</label>
+<label class="nav-label" for="filter-date-to" style="font-size: 10px;">{{ _('To') }}</label>
 <input type="date" id="filter-date-to" class="vehicle-select" style="font-size: 13px; padding: 6px 10px;" />
 </div>
 </div>
@@ -169,9 +169,9 @@
 <div class="vehicle-card-info">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
 <div class="vehicle-card-badge" id="dash-veh-type-badge" style="margin-bottom: 0;">AUTO</div>
-<button class="btn-cert-quick" onclick="openMechanicalCertificate()" title="{{ _('Visualizza ed esporta Certificato Meccanico') }}">
+<button class="btn-cert-quick" onclick="openMechanicalCertificate()" title="{{ _('View and export Mechanical Certificate') }}">
 <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: -2px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-<span>{{ _('Certificato Meccanico') }}</span>
+<span>{{ _('Mechanical Certificate') }}</span>
 </button>
 </div>
 <h2 class="vehicle-card-title" id="dash-veh-name">Fiat Panda</h2>
@@ -294,7 +294,7 @@
 <option value="service">{{ _('Maintenances') }}</option>
 <option value="income">{{ _('Incomes') }}</option>
 </select>
-<button class="btn btn-secondary btn-delete" onclick="window.clearVehicleHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; border-radius: 6px; padding: 6px 12px; font-size: 0.9em; cursor:pointer;" type="button">🗑️ {{ _('Svuota Cronologia') }}</button>
+<button class="btn btn-secondary btn-delete" onclick="window.clearVehicleHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; border-radius: 6px; padding: 6px 12px; font-size: 0.9em; cursor:pointer;" type="button">🗑️ {{ _('Clear Timeline') }}</button>
 </div>
 </div>
 <div class="timeline-container" id="timeline-list">
@@ -415,7 +415,6 @@
 <section class="tab-content" id="tab-config-maint">
     <div class="card">
         <h3>{{ _('Manage Parts and Works') }}</h3>
-        <p class="description">{{ _('Manage the list of parts and works types available for maintenance.') }}</p>
         <div style="margin-top: 15px;">
             <div class="category-input-row">
                 <input type="text" id="config-maint-input" placeholder="{{ _('New part/work (e.g. Brake Pads)') }}" />
@@ -430,7 +429,6 @@
 <section class="tab-content" id="tab-config-expense">
     <div class="card">
         <h3>{{ _('Manage Expense Categories') }}</h3>
-        <p class="description">{{ _('Manage the list of categories available for recording expenses.') }}</p>
         <div style="margin-top: 15px;">
             <div class="category-input-row">
                 <input type="text" id="config-expense-input" placeholder="{{ _('New expense category (e.g. Parking)') }}" />
@@ -445,7 +443,6 @@
 <section class="tab-content" id="tab-config-income">
     <div class="card">
         <h3>{{ _('Manage Income Categories') }}</h3>
-        <p class="description">{{ _('Manage the list of categories available for recording income.') }}</p>
         <div style="margin-top: 15px;">
             <div class="category-input-row">
                 <input type="text" id="config-income-input" placeholder="{{ _('New income category (e.g. Deliveries)') }}" />
@@ -1034,25 +1031,25 @@
 <line x1="16" y1="17" x2="8" y2="17"></line>
 <polyline points="10 9 9 9 8 9"></polyline>
 </svg>
-<h2>{{ _('Certificato Meccanico') }}</h2>
+<h2>{{ _('Mechanical Certificate') }}</h2>
 </div>
 <div class="cert-vehicle-picker">
-<label for="cert-vehicle-select">{{ _('Veicolo:') }}</label>
+<label for="cert-vehicle-select">{{ _('Vehicle:') }}</label>
 <select id="cert-vehicle-select" onchange="renderMechanicalCertificate(this.value)">
 <!-- Dynamically populated -->
 </select>
 </div>
 </div>
 <div class="cert-header-actions">
-<button class="btn btn-primary btn-small btn-print-cert" onclick="printCertificate()" title="{{ _('Stampa / Salva come PDF') }}">
+<button class="btn btn-primary btn-small btn-print-cert" onclick="printCertificate()" title="{{ _('Print / Save as PDF') }}">
 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
 <polyline points="6 9 6 2 18 2 18 9"></polyline>
 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
 <rect x="6" y="14" width="12" height="8"></rect>
 </svg>
-<span>{{ _('Stampa') }}</span>
+<span>{{ _('Print') }}</span>
 </button>
-<button class="modal-close" onclick="closeMechanicalCertificateModal()" title="{{ _('Chiudi') }}">×</button>
+<button class="modal-close" onclick="closeMechanicalCertificateModal()" title="{{ _('Close') }}">×</button>
 </div>
 </div>
 

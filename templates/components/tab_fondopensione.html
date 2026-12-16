@@ -9,7 +9,7 @@
         <button onclick="window.eliminaGruppoFP()" style="background:#ffebee;border:1px solid #ffcdd2;font-size:1em;cursor:pointer;color:#c62828;padding:5px 10px;border-radius:6px;">🗑️ {{ _('Delete') }}</button>
         <div style="margin-left: auto;">
             <button type="button" onclick="window.apriModalAiChat('pension')" class="btn-ask-ai" title="{{ _('Ask AI about your pension fund') }}">
-                ✨ {{ _("Chiedi all'AI") }}
+                ✨ {{ _('Ask AI') }}
             </button>
         </div>
     </div>
@@ -39,26 +39,26 @@
 
             <!-- Filtro Periodo -->
             <div class="period-filter-container" style="margin-top: 16px; width: 100%;">
-                <label class="nav-label" for="fp-period-filter-select">{{ _('Periodo') }}</label>
+                <label class="nav-label" for="fp-period-filter-select">{{ _('Period') }}</label>
                 <div class="custom-select-container" style="margin-top: 8px;">
                     <select class="vehicle-select" id="fp-period-filter-select" style="width: 100%;">
-                        <option value="current-month">{{ _('Mese corrente') }}</option>
-                        <option value="previous-month">{{ _('Mese precedente') }}</option>
-                        <option value="last-month">{{ _('Ultimo mese') }}</option>
-                        <option value="last-3-months">{{ _('Ultimi 3 mesi') }}</option>
-                        <option value="last-6-months">{{ _('Ultimi 6 mesi') }}</option>
-                        <option value="last-year">{{ _('Ultimo anno') }}</option>
-                        <option value="all-time" selected>{{ _('Tutto il periodo') }}</option>
-                        <option value="custom">{{ _('Personalizza') }}</option>
+                        <option value="current-month">{{ _('Current month') }}</option>
+                        <option value="previous-month">{{ _('Previous month') }}</option>
+                        <option value="last-month">{{ _('Last month') }}</option>
+                        <option value="last-3-months">{{ _('Last 3 months') }}</option>
+                        <option value="last-6-months">{{ _('Last 6 months') }}</option>
+                        <option value="last-year">{{ _('Last year') }}</option>
+                        <option value="all-time" selected>{{ _('All time') }}</option>
+                        <option value="custom">{{ _('Custom') }}</option>
                     </select>
                 </div>
                 <div id="fp-custom-date-inputs" class="hidden" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label class="nav-label" for="fp-filter-date-from" style="font-size: 10px;">{{ _('Dal') }}</label>
+                        <label class="nav-label" for="fp-filter-date-from" style="font-size: 10px;">{{ _('From') }}</label>
                         <input type="date" id="fp-filter-date-from" class="vehicle-select" style="font-size: 13px; padding: 6px 10px; width: 100%;" />
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label class="nav-label" for="fp-filter-date-to" style="font-size: 10px;">{{ _('Al') }}</label>
+                        <label class="nav-label" for="fp-filter-date-to" style="font-size: 10px;">{{ _('To') }}</label>
                         <input type="date" id="fp-filter-date-to" class="vehicle-select" style="font-size: 13px; padding: 6px 10px; width: 100%;" />
                     </div>
                 </div>
@@ -89,10 +89,9 @@
                 <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:16px; margin-bottom: 20px;">
                     <div>
                         <h1 id="fp-dashboard-title" style="margin:0;">{{ _('Pension Fund Dashboard') }}</h1>
-                        <p class="description" style="margin: 4px 0 0 0;">{{ _('Summary of contributions paid and performance of your complementary pension fund.') }}</p>
                     </div>
                     <button class="btn btn-secondary" id="fp-btn-force-update" onclick="window.forzaAggiornamentoDatiStorici()" style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:0.9em; padding: 8px 14px; height:auto; margin-top:0;">
-                        🔄 {{ _('Aggiorna Dati Storici') }}
+                        🔄 {{ _('Update Historical Data') }}
                     </button>
                 </div>
 
@@ -119,7 +118,7 @@
                             </svg>
                         </div>
                         <div class="stat-content">
-                            <span class="stat-label">{{ _('Controvalore') }}</span>
+                            <span class="stat-label">{{ _('Valuation') }}</span>
                             <h3 class="stat-value" id="fp-kpi-controvalore" style="color: #3b82f6;">€ 0,00</h3>
                             <span id="fp-kpi-controvalore-perf" style="font-size: 0.85em; font-weight: 600; margin-top: 2px; display: none;"></span>
                             <span id="fp-kpi-controvalore-details" style="font-size: 0.75em; color: var(--text-muted); margin-top: 2px; display: block;">0.00 quote</span>
@@ -211,7 +210,6 @@
             <section class="fp-tab-content" id="fp-tab-contributi">
                 <div class="dashboard-header">
                     <h1>{{ _('Record Contributions') }}</h1>
-                    <p class="description">{{ _('Enter monthly payments to the fund: TFR, worker share, and employer share.') }}</p>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;">
@@ -239,15 +237,15 @@
                                     <input type="number" id="fp-contrib-employer" step="0.01" min="0" placeholder="0.00">
                                 </div>
                                 <div class="form-group">
-                                    <label for="fp-contrib-numero-quote">{{ _('Numero Quote') }}</label>
+                                    <label for="fp-contrib-numero-quote">{{ _('Number of Shares') }}</label>
                                     <input type="number" id="fp-contrib-numero-quote" step="0.000001" min="0" placeholder="0.000000">
                                 </div>
                                 <div class="form-group">
-                                    <label for="fp-contrib-valore-quota">{{ _('Valore Quota (€)') }}</label>
+                                    <label for="fp-contrib-valore-quota">{{ _('Share Value (€)') }}</label>
                                     <input type="number" id="fp-contrib-valore-quota" step="0.000001" min="0" placeholder="0.000000">
                                 </div>
                                 <div class="form-group">
-                                    <label for="fp-contrib-spese">{{ _('Spese (€)') }}</label>
+                                    <label for="fp-contrib-spese">{{ _('Expenses (€)') }}</label>
                                     <input type="number" id="fp-contrib-spese" step="0.01" min="0" placeholder="0.00">
                                 </div>
                                 <div class="form-group">
@@ -289,7 +287,7 @@
                     <div class="card" style="padding:20px;">
                         <div class="card-header-actions" style="margin-bottom:12px;">
                             <h3>{{ _('Contributions History') }}</h3>
-                            <button class="btn btn-secondary btn-delete" onclick="window.clearFPHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; font-size: 0.85em; padding: 6px 12px; border-radius: 6px; cursor:pointer;" type="button">🗑️ {{ _('Svuota Cronologia') }}</button>
+                            <button class="btn btn-secondary btn-delete" onclick="window.clearFPHistory()" style="background:#ffebee; border:1px solid #ffcdd2; color:#c62828; font-weight:bold; font-size: 0.85em; padding: 6px 12px; border-radius: 6px; cursor:pointer;" type="button">🗑️ {{ _('Clear Timeline') }}</button>
                         </div>
                         <div style="overflow-x:auto;">
                             <table class="table">
@@ -300,9 +298,9 @@
                                         <th style="text-align:right;">{{ _('Worker') }}</th>
                                         <th style="text-align:right;">{{ _('Employer') }}</th>
                                         <th style="text-align:right;">{{ _('Total') }}</th>
-                                        <th style="text-align:right;">{{ _('Numero Quote') }}</th>
-                                        <th style="text-align:right;">{{ _('Valore Quota') }}</th>
-                                        <th style="text-align:right;">{{ _('Spese') }}</th>
+                                        <th style="text-align:right;">{{ _('Number of Shares') }}</th>
+                                        <th style="text-align:right;">{{ _('Share Value') }}</th>
+                                        <th style="text-align:right;">{{ _('Expenses') }}</th>
                                         <th style="text-align:center;">{{ _('Actions') }}</th>
                                     </tr>
                                 </thead>

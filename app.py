@@ -119,6 +119,7 @@ import time
 
 # Istanza globale per tvdatafeed e cache in memoria per minimizzare le richieste
 tv_instance = None
+tv_lock = threading.Lock()
 tv_cache = {}
 CACHE_TTL = 300  # Tempo di validità della cache in secondi (5 minuti)
 
@@ -129,37 +130,47 @@ def get_tv_hist_cached(ticker):
         cached_val = tv_cache[ticker][0]
         if cached_val is not None and not cached_val.empty:
             return cached_val
-        
-    data = None
-    for attempt in range(2):
-        try:
-            if tv_instance is None:
-                from tvDatafeed import TvDatafeed
-                tv_instance = TvDatafeed()
-                
-            from tvDatafeed import Interval
-            # Scarichiamo 5000 barre, usate poi sia per il prezzo attuale che per lo storico
-            data = tv_instance.get_hist(symbol=ticker, exchange='OTCB', interval=Interval.in_daily, n_bars=5000)
-            if data is not None and not data.empty and 'close' in data.columns:
-                tv_cache[ticker] = (data, now)
-                return data
-            else:
+
+    with tv_lock:
+        # Ricontrolla la cache dopo aver acquisito il lock
+        now = time.time()
+        if ticker in tv_cache and (now - tv_cache[ticker][1]) < CACHE_TTL:
+            cached_val = tv_cache[ticker][0]
+            if cached_val is not None and not cached_val.empty:
+                return cached_val
+
+        for attempt in range(2):
+            try:
+                if tv_instance is None:
+                    from tvDatafeed import TvDatafeed
+                    tv_instance = TvDatafeed()
+
+                from tvDatafeed import Interval
+                # Scarichiamo 5000 barre, usate poi sia per il prezzo attuale che per lo storico
+                data = tv_instance.get_hist(symbol=ticker, exchange='OTCB', interval=Interval.in_daily, n_bars=5000)
+                if data is not None and not data.empty and 'close' in data.columns:
+                    tv_cache[ticker] = (data, time.time())
+                    return data
+                else:
+                    tv_instance = None
+            except Exception as e:
+                print(f"Errore tvdatafeed tentativo {attempt + 1} per {ticker}: {e}")
                 tv_instance = None
-        except Exception as e:
-            print(f"Errore tvdatafeed tentativo {attempt + 1} per {ticker}: {e}")
-            tv_instance = None
-            
+            if attempt == 0:
+                time.sleep(0.5)
+
     return None
 
 def get_borsa_italiana_bond_price(isin: str):
     """Recupera la quotazione ufficiale più recente per un BTP o obbligazione da Borsa Italiana."""
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
-    urls = [
+    mot_urls = [
         f'https://www.borsaitaliana.it/borsa/obbligazioni/mot/btp/scheda/{isin}.html?lang=it',
         f'https://www.borsaitaliana.it/borsa/obbligazioni/mot/bot/scheda/{isin}.html?lang=it',
         f'https://www.borsaitaliana.it/borsa/obbligazioni/mot/cct/scheda/{isin}.html?lang=it',
-        f'https://www.borsaitaliana.it/borsa/obbligazioni/eurotlx/scheda/{isin}.html?lang=it',
     ]
+    tlx_url = f'https://www.borsaitaliana.it/borsa/obbligazioni/eurotlx/scheda/{isin}.html?lang=it'
+    urls = (mot_urls + [tlx_url]) if isin.upper().startswith('IT') else ([tlx_url] + mot_urls)
     for url in urls:
         try:
             r = requests.get(url, headers=headers, timeout=5)
@@ -1207,7 +1218,7 @@ def generate_snapshot_for_portfolio(portfolio_id):
              data_btp = get_tv_hist_cached(fetch_ticker)
              if data_btp is not None and not data_btp.empty and 'close' in data_btp.columns:
                  prezzo_reale = float(data_btp['close'].iloc[-1])
-             elif fetch_ticker.startswith('IT'):
+             else:
                  p_bi, _ = get_borsa_italiana_bond_price(fetch_ticker)
                  if p_bi is not None:
                      prezzo_reale = float(p_bi)
@@ -1309,7 +1320,7 @@ def get_portfolio_snapshot_at_date(portfolio_id, target_date=None):
                  data_btp = get_tv_hist_cached(fetch_ticker)
                  if data_btp is not None and not data_btp.empty and 'close' in data_btp.columns:
                      prezzo_reale = float(data_btp['close'].iloc[-1])
-                 elif fetch_ticker.startswith('IT'):
+                 else:
                      p_bi, _ = get_borsa_italiana_bond_price(fetch_ticker)
                      if p_bi is not None:
                          prezzo_reale = float(p_bi)
@@ -5273,6 +5284,25 @@ def ottieni_prezzo(ticker):
             fetch_symbol = resolve_ticker_from_isin(ticker)
             
         if re.match(r'^[A-Z]{2}[A-Z0-9]{10}$', fetch_symbol):
+            # 1a: Scraping diretto da Borsa Italiana (MOT / EuroTLX) per quotazione odierna più recente
+            try:
+                prezzo_bi, data_bi = get_borsa_italiana_bond_price(ticker)
+                if prezzo_bi is not None:
+                    try:
+                        conn = get_db_connection()
+                        conn.execute(
+                            'INSERT OR REPLACE INTO price_history (date, ticker, price) VALUES (?, ?, ?)',
+                            (data_bi, ticker, float(prezzo_bi))
+                        )
+                        conn.commit()
+                        conn.close()
+                    except Exception:
+                        pass
+                    return jsonify({"prezzo": float(prezzo_bi), "data": data_bi})
+            except Exception as e:
+                print(f"Errore scraping Borsa Italiana per {ticker}: {e}")
+
+            # Fallback 1b: tvdatafeed (se non quotato su MOT / EuroTLX)
             try:
                 # Recupera i dati storici completi dalla cache (o li scarica se non presenti/scaduti)
                 data_btp = get_tv_hist_cached(fetch_symbol)
@@ -5282,25 +5312,6 @@ def ottieni_prezzo(ticker):
                     return jsonify({"prezzo": float(prezzo), "data": data_ultima})
             except Exception as e:
                 print(f"Errore tvdatafeed (live) per {fetch_symbol}: {e}")
-
-            # Fallback 1b: Scraping da Borsa Italiana per BTP / obbligazioni italiane
-            if ticker.startswith('IT'):
-                try:
-                    prezzo_bi, data_bi = get_borsa_italiana_bond_price(ticker)
-                    if prezzo_bi is not None:
-                        try:
-                            conn = get_db_connection()
-                            conn.execute(
-                                'INSERT OR REPLACE INTO price_history (date, ticker, price) VALUES (?, ?, ?)',
-                                (data_bi, ticker, float(prezzo_bi))
-                            )
-                            conn.commit()
-                            conn.close()
-                        except Exception:
-                            pass
-                        return jsonify({"prezzo": float(prezzo_bi), "data": data_bi})
-                except Exception as e:
-                    print(f"Errore scraping Borsa Italiana per {ticker}: {e}")
             
     # 2. Fallback su Yahoo Finance (per ticker azioni/ETF o ISIN risolti)
     yahoo_ticker = ticker
@@ -5476,6 +5487,7 @@ def historical_performance():
                     start_fetch = (valid_dates.max() + pd.Timedelta(days=1)).strftime('%Y-%m-%d')
 
             if start_fetch <= oggi_str:
+                downloaded = False
                 try:
                     data_btp = get_tv_hist_cached(ticker)
                     if data_btp is not None and not data_btp.empty and 'close' in data_btp.columns:
@@ -5485,34 +5497,22 @@ def historical_performance():
                         btp_series = btp_series[btp_series.index >= start_fetch]
                         if not btp_series.empty:
                             new_data_frames.append(btp_series)
+                        downloaded = True
                         print(f"Dati storici per BTP {ticker} scaricati con successo.")
-                    else:
-                        downloaded = False
-                        if ticker.startswith('IT'):
-                            p_bi, d_bi = get_borsa_italiana_bond_price(ticker)
-                            if p_bi is not None:
-                                bi_series = pd.Series([float(p_bi)], index=[pd.to_datetime(d_bi)], name=ticker)
-                                bi_series = bi_series[bi_series.index >= start_fetch]
-                                if not bi_series.empty:
-                                    new_data_frames.append(bi_series)
-                                downloaded = True
-                                print(f"Prezzo odierno per BTP {ticker} scaricato da Borsa Italiana.")
-                        if not downloaded:
-                            api_errors.append(f"tvdatafeed ({ticker})")
                 except Exception as e:
                     print(f"Errore tvdatafeed per {ticker}: {e}. Tentativo con Borsa Italiana...")
-                    downloaded = False
-                    if ticker.startswith('IT'):
-                        p_bi, d_bi = get_borsa_italiana_bond_price(ticker)
-                        if p_bi is not None:
-                            bi_series = pd.Series([float(p_bi)], index=[pd.to_datetime(d_bi)], name=ticker)
-                            bi_series = bi_series[bi_series.index >= start_fetch]
-                            if not bi_series.empty:
-                                new_data_frames.append(bi_series)
-                            downloaded = True
-                            print(f"Prezzo odierno per BTP {ticker} scaricato da Borsa Italiana.")
-                    if not downloaded:
-                        api_errors.append(f"tvdatafeed ({ticker})")
+
+                if not downloaded:
+                    p_bi, d_bi = get_borsa_italiana_bond_price(ticker)
+                    if p_bi is not None:
+                        bi_series = pd.Series([float(p_bi)], index=[pd.to_datetime(d_bi)], name=ticker)
+                        bi_series = bi_series[bi_series.index >= start_fetch]
+                        if not bi_series.empty:
+                            new_data_frames.append(bi_series)
+                        downloaded = True
+                        print(f"Prezzo odierno per BTP {ticker} scaricato da Borsa Italiana.")
+                if not downloaded:
+                    api_errors.append(f"tvdatafeed ({ticker})")
 
     # Combiniamo tutte le serie in un unico DataFrame
     dati_mercato_nuovi = pd.DataFrame()
