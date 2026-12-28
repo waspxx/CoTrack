@@ -770,9 +770,15 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
     net_cash_savings = tot_inflow - tot_outflow
     savings_rate = (net_cash_savings / tot_inflow * 100) if tot_inflow > 0 else 0.0
 
-    # Liquidità conti registrata in saldi_conto
-    cash_row = conn.execute("SELECT SUM(saldo) as tot_saldo FROM saldi_conto WHERE data LIKE ?", (f"{year}-%",)).fetchone()
-    cash_balance = cash_row['tot_saldo'] if cash_row and cash_row['tot_saldo'] else 0.0
+    # Liquidità conti registrata in saldi_conto (tabella presente solo nei DB meno recenti): ultimo saldo
+    # dell'anno per conto. Non indica il proprietario, quindi e' attribuibile solo se l'utente e' unico.
+    cash_balance = 0.0
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'saldi_conto'").fetchone():
+        cash_balance = conn.execute("""
+            SELECT SUM(s.saldo) FROM saldi_conto s
+            WHERE s.data = (SELECT MAX(l.data) FROM saldi_conto l WHERE l.account_id = s.account_id AND l.data LIKE ?)
+              AND (SELECT COUNT(*) FROM users) = 1
+        """, (f"{year}-%",)).fetchone()[0] or 0.0
 
     # Patrimonio netto stimato
     # (Attivi: Investimenti + Fondi Pensione + Liquidità) - (Passivi: Debito Residuo Prestiti)

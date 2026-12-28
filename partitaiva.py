@@ -161,6 +161,11 @@ def _money(value):
     return round(float(value or 0.0), 2)
 
 
+def _revenue(invoice):
+    """Ricavo di una fattura: totale documento al netto dell'IVA, che va versata e non e' reddito."""
+    return _money(_money(invoice.get('totale')) - _money(invoice.get('iva')))
+
+
 def _pct(part, whole):
     if not whole:
         return 0.0
@@ -190,9 +195,9 @@ def compute_summary(activity, params, invoices, expenses, payments, accruals, ye
         and (_year_of(i.get('data_emissione')) or 0) <= year
     ]
 
-    revenue_issued = _money(sum(_money(i.get('totale')) for i in issued))
-    revenue_collected = _money(sum(_money(i.get('totale')) for i in collected))
-    revenue_previous_year = _money(sum(_money(i.get('totale')) for i in previous_collected))
+    revenue_issued = _money(sum(_revenue(i) for i in issued))
+    revenue_collected = _money(sum(_revenue(i) for i in collected))
+    revenue_previous_year = _money(sum(_revenue(i) for i in previous_collected))
 
     method = str(params.get('accounting_method') or 'cash').strip().lower()
     revenue_relevant = revenue_issued if method == 'accrual' else revenue_collected
@@ -201,7 +206,7 @@ def compute_summary(activity, params, invoices, expenses, payments, accruals, ye
     by_category = {}
     by_month = {f'{m:02d}': 0.0 for m in range(1, 13)}
     for inv in collected:
-        amount = _money(inv.get('totale'))
+        amount = _revenue(inv)
         client = (inv.get('cliente') or '').strip() or '-'
         category = (inv.get('categoria') or '').strip() or '-'
         by_client[client] = round(by_client.get(client, 0.0) + amount, 2)
@@ -274,7 +279,8 @@ def compute_summary(activity, params, invoices, expenses, payments, accruals, ye
     ))
     vat_paid = _money(sum(_money(p.get('importo')) for p in paid if (p.get('tipo') or '') == 'iva'))
     advances_paid = _money(sum(
-        _money(p.get('importo')) for p in paid if (p.get('periodo') or '') == 'acconto'
+        _money(p.get('importo')) for p in paid
+        if (p.get('periodo') or '') == 'acconto' and (p.get('tipo') or '') != 'iva'
     ))
 
     tax_base = _money(gross_income - contributions_paid - float(params.get('prior_losses') or 0.0))

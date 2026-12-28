@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from flask import Flask, render_template, request, jsonify, make_response, send_file, session
+from flask import Flask, g, has_request_context, render_template, request, jsonify, make_response, send_file, session
 from flask_babel import Babel, _
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
@@ -291,7 +291,15 @@ def resolve_ticker_from_isin(isin_code: str, preferred_exchange: str = None) -> 
 def get_db_connection():
     conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row 
+    if has_request_context():
+        g.setdefault('db_connections', []).append(conn)
     return conn
+
+@app.teardown_request
+def close_db_connections(exc=None):
+    """Chiude le connessioni rimaste aperte se una route fallisce: terrebbero il DB bloccato in scrittura."""
+    for conn in g.pop('db_connections', []):
+        conn.close()
 
 def init_db():
     # Assicura che la cartella del DB esista
@@ -697,6 +705,11 @@ def init_db():
         conn.execute("ALTER TABLE loans ADD COLUMN rate_type TEXT DEFAULT 'fixed'")
     except sqlite3.OperationalError:
         pass
+    for col, coldef in (('additional_charges', 'REAL DEFAULT 0.0'), ('payment_day', "TEXT DEFAULT 'last'")):
+        try:
+            conn.execute(f"ALTER TABLE loans ADD COLUMN {col} {coldef}")
+        except sqlite3.OperationalError:
+            pass
 
     # Loan payments table
     conn.execute('''
@@ -1636,6 +1649,78 @@ AI_SQL_SCOPES = {
     'piva_payments': ('activity_id', 'piva_activities'),
 }
 AI_SQL_TABLES = set(AI_SQL_SCOPES)
+
+# --- PROPRIETA' DELLE RISORSE ---
+OWNER_SCOPES = {**AI_SQL_SCOPES, 'salary_items': ('salary_id', 'salaries')}
+
+# Nome del parametro (URL, query string o riferimenti annidati nel JSON) -> tabella della risorsa
+OWNED_PARAMS = {
+    'portfolio_id': 'portfolios', 'wallet_id': 'wallets', 'transaction_id': 'wallet_transactions',
+    'trigger_id': 'wallet_triggers', 'bills_id': 'bills_profiles', 'bill_id': 'bills',
+    'appliance_id': 'bills_appliances', 'incentive_id': 'bills_solar_incentives', 'garage_id': 'garages',
+    'vehicle_id': 'vehicles', 'entry_id': 'vehicle_activities', 'loan_group_id': 'loan_groups',
+    'loan_id': 'loans', 'payment_id': 'loan_payments', 'salary_group_id': 'salary_groups',
+    'salary_id': 'salaries', 'item_id': 'salary_items', 'fund_id': 'pension_funds',
+    'contrib_id': 'pension_contributions', 'comp_id': 'pension_fund_compartments', 'activity_id': 'piva_activities',
+}
+
+
+def get_resource_owner(conn, table, row_id):
+    """Risale la catena dei padri fino all'utente proprietario. None se la risorsa non esiste."""
+    while table != 'users':
+        column, parent = OWNER_SCOPES[table]
+        row = conn.execute(f"SELECT {column} FROM {table} WHERE id = ?", (row_id,)).fetchone()
+        if not row:
+            return None
+        table, row_id = parent, row[0]
+    return row_id
+
+
+def _json_resource_refs(body):
+    """Riferimenti nel corpo JSON che la singola route non verifica."""
+    if not isinstance(body, dict):
+        return []
+    # Un record puo' essere spostato sotto un altro padre
+    refs = [('vehicles', body.get('vehicleId')), ('loan_groups', body.get('loan_group_id'))]
+    config = body.get('target_config')
+    if isinstance(config, str):
+        try:
+            config = json.loads(config)
+        except ValueError:
+            config = None
+    nested = [config]
+    for key in ('appliances', 'consumptions'):
+        if isinstance(body.get(key), list):
+            nested += body[key]
+    for item in nested:
+        if isinstance(item, dict):
+            refs += [(OWNED_PARAMS[k], v) for k, v in item.items() if k in OWNED_PARAMS]
+    return refs
+
+
+@app.before_request
+def enforce_resource_ownership():
+    """Blocca l'accesso alle risorse di altri utenti, qualunque sia la route."""
+    if 'user_id' not in session:
+        return None
+    params = [*request.args.items(multi=True), *(request.view_args or {}).items()]
+    refs = [(OWNED_PARAMS[k], v) for k, v in params if k in OWNED_PARAMS]
+    if request.is_json:
+        refs += _json_resource_refs(request.get_json(silent=True))
+    refs = [(table, row_id) for table, row_id in refs if row_id not in (None, '')]
+    if not refs:
+        return None
+
+    conn = get_db_connection()
+    try:
+        for table, row_id in refs:
+            owner = get_resource_owner(conn, table, row_id)
+            # In lettura un id inesistente resta gestito dalla route (di solito un elenco vuoto)
+            if owner != session['user_id'] and not (owner is None and request.method == 'GET'):
+                return jsonify({"errore": _("Record not found or unauthorized")}), 404
+    finally:
+        conn.close()
+    return None
 
 AI_SQL_MAX_ROWS = 200
 AI_SQL_MAX_ITERATIONS = 4
@@ -4950,7 +5035,14 @@ def backup_db():
     
     if not os.path.exists(DATABASE_PATH):
         return jsonify({"errore": _("Database not found")}), 404
-        
+
+    # Il file contiene i dati di tutti: lo scarica solo chi ha creato l'installazione
+    conn = get_db_connection()
+    first_user_id = conn.execute("SELECT MIN(id) FROM users").fetchone()[0]
+    conn.close()
+    if session['user_id'] != first_user_id:
+        return jsonify({"errore": _("Record not found or unauthorized")}), 403
+
     data_str = datetime.today().strftime('%Y%m%d')
     filename = f"{data_str}_portafoglio_backup.db"
     
@@ -5299,6 +5391,11 @@ def analyze_portfolio():
     portfolio_id = data.get('portfolio_id')
     past_snapshot = None
     if portfolio_id:
+        conn = get_db_connection()
+        owner = get_resource_owner(conn, 'portfolios', portfolio_id)
+        conn.close()
+        if owner != user_id:
+            return jsonify({"errore": _("Portfolio not found or unauthorized")}), 404
         try:
             target_date = (datetime.today() - timedelta(days=30)).strftime('%Y-%m-%d')
             past_snapshot = get_portfolio_snapshot_at_date(int(portfolio_id), target_date)
@@ -8527,8 +8624,13 @@ def vehicle_import_backup():
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (v['id'], v['brand'], v['model'], v['type'], v['fuel'], v.get('plate'), v.get('year'), v.get('odometer', 0.0), v.get('tankSize'), garage_id))
             
+        # I nomi delle colonne finiscono nella query: accetta solo quelli reali
+        valid_cols = {row['name'] for row in conn.execute("PRAGMA table_info(vehicle_activities)")}
+        vehicle_ids = {v['id'] for v in vehicles}
         for e in entries:
-            keys = [k for k in e.keys() if k != 'garage_id' and k != 'portfolio_id']
+            if e.get('vehicleId') not in vehicle_ids:
+                continue
+            keys = [k for k in e.keys() if k in valid_cols]
             vals = []
             for k in keys:
                 val = e[k]
@@ -10431,7 +10533,7 @@ def import_custom_pension_csv():
     finally: conn.close()
 
 # --- CLEAR HISTORY ENDPOINTS ---
-@app.route('/api/vehicles/<int:vehicle_id>/activities/clear', methods=['DELETE'])
+@app.route('/api/vehicles/<vehicle_id>/activities/clear', methods=['DELETE'])
 def clear_vehicle_activities(vehicle_id):
     if 'user_id' not in session:
         return jsonify({"errore": _("Not authenticated")}), 401

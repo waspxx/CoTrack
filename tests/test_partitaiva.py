@@ -128,14 +128,12 @@ def test_tax_brackets_are_sorted_and_invalid_chunks_ignored():
     assert parse_tax_brackets("0:43; 50000:35, x, 28000:23, 10:y") == [(28000, 23), (50000, 35), (0, 43)]
 
 
-# Difetti noti del regime ordinario: strict=True fa fallire la suite appena vengono corretti, cosi' il marker va tolto.
-@pytest.mark.xfail(strict=True, reason="compute_summary usa il totale documento: l'IVA incassata finisce nel reddito")
 def test_vat_is_not_income():
     result = summary(regime="ordinario", invoices=[invoice(1220, imponibile=1000, iva=220)])
     assert result["income"]["gross_income"] == 1000
+    assert result["revenue"]["collected"] == sum(result["revenue"]["by_client"].values()) == 1000
 
 
-@pytest.mark.xfail(strict=True, reason="gli acconti IVA vengono scalati dal saldo di imposte e contributi")
 def test_vat_advance_does_not_reduce_tax_balance():
     advance = {"data": "2025-12-27", "tipo": "iva", "periodo": "acconto", "stato": "pagato", "importo": 500}
     assert summary(regime="ordinario", payments=[advance])["advances"]["balance_due"] == 0
