@@ -547,6 +547,7 @@ function router() {
     // Run page specific loaders
     if (tabName === 'dashboard') {
         renderDashboard();
+        renderTiresTable();
     } else if (tabName === 'timeline') {
         renderTimeline();
     } else if (tabName === 'refuel') {
@@ -1706,6 +1707,67 @@ function renderServicesTable() {
         `;
         tbody.appendChild(tr);
     });
+}
+
+// 6b. TIRE SETS HISTORY
+// Restituisce il costo della voce "Nuovi pneumatici" se l'attività è un montaggio di gomme, altrimenti null.
+const TIRE_CHANGE_LABEL = 'nuovi pneumatici';
+
+function getTireChangeCost(e) {
+    if (e.type !== 'service') return null;
+    const desc = e.description;
+    try {
+        const parsed = JSON.parse(desc);
+        if (parsed && typeof parsed === 'object') {
+            const key = Object.keys(parsed).find(k => k.trim().toLowerCase() === TIRE_CHANGE_LABEL);
+            return key ? (parseFloat(parsed[key]) || 0) : null;
+        }
+    } catch (err) {}
+    return (typeof desc === 'string' && desc.trim().toLowerCase() === TIRE_CHANGE_LABEL) ? (parseFloat(e.cost) || 0) : null;
+}
+
+function renderTiresTable() {
+    const tbody = document.getElementById('tires-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    // Storico completo (indipendente dal filtro periodo): serve per calcolare i km di ogni treno.
+    const changes = state.entries
+        .filter(e => e.vehicleId === state.activeVehicleId && getTireChangeCost(e) !== null)
+        .sort((a, b) => (new Date(a.date) - new Date(b.date)) || ((parseInt(a.odometer) || 0) - (parseInt(b.odometer) || 0)));
+
+    if (changes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="no-data">${window.Translations.noTireSets || 'No tire set changes registered.'}</td></tr>`;
+        return;
+    }
+
+    const currentOdo = getCurrentOdometer(state.activeVehicleId, true);
+
+    const rows = changes.map((e, i) => {
+        const odo = parseInt(e.odometer) || null;
+        const isLast = (i === changes.length - 1);
+        // I km del treno si contano fino al montaggio successivo (o fino ai km attuali per l'ultimo).
+        const nextOdo = isLast ? (currentOdo || null) : (parseInt(changes[i + 1].odometer) || null);
+
+        let kmText = '---';
+        if (odo && nextOdo && nextOdo > odo) {
+            kmText = `${(nextOdo - odo).toLocaleString('it-IT')} km${isLast ? ' (in corso)' : ''}`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${formatDate(e.date)}</td>
+            <td>${odo ? `${odo.toLocaleString('it-IT')} km` : '---'}</td>
+            <td>${e.notes || '---'}</td>
+            <td>${e.provider || '---'}</td>
+            <td>${kmText}</td>
+            <td><strong>€ ${getTireChangeCost(e).toFixed(2)}</strong></td>
+        `;
+        return tr;
+    });
+
+    // Montaggi più recenti in alto
+    rows.reverse().forEach(tr => tbody.appendChild(tr));
 }
 
 // 7. ROUTES TABLE

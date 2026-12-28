@@ -341,7 +341,7 @@ CoTrack leverages Google Gemini AI via the `google-genai` SDK (`from google impo
   - `update_pension_fund_prices_job`: Scrapes pension fund unit prices (Monthly on the 10th at 02:00).
   - `sync_budgetbakers_monthly_job`: Auto-syncs BudgetBakers transactions for the prior month (Monthly on the 20th at 06:00).
   - `check_vehicle_recalls_monthly_job`: Checks VIN recall campaigns for fleet vehicles (Monthly on the 1st at 04:00).
-  - `send_annual_report_job` (`id='job_annual_report'`): Compiles and sends the consolidated annual report (December 31st at 21:00).
+  - `send_annual_report_job` (`id='job_annual_report'`): Compiles and sends the consolidated annual report (January 21st at 21:00, covering only the previous year's data).
 - **Gunicorn Concurrency Rule**: Gunicorn MUST run with `--workers 1 --threads 4` (as defined in `Dockerfile`). Do NOT increase the worker count, otherwise APScheduler will be instantiated across multiple processes and send duplicate email notifications.
 
 ---

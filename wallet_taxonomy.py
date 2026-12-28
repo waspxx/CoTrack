@@ -60,7 +60,19 @@ WALLET_TAXONOMY = {
         "Servizi postali"
     ],
     "Spese finanziarie": [
-        "Lavoro Elisa",
+        {
+            "name": "Lavoro Elisa",
+            "children": [
+                "Affitto locale",
+                "Attrezzatura locale",
+                "Bollette locale",
+                "Tasse attività",
+                "Commercialista attività",
+                "Formazione Elisa",
+                "Pubblicità",
+                "Lavori locale"
+            ]
+        },
         "Lavoro Mattia",
         "Commissioni",
         "Assicurazioni",
@@ -95,14 +107,38 @@ WALLET_TAXONOMY = {
     ]
 }
 
+def _iter_subcategories(subs):
+    """Yield (subcategory, children) pairs for both plain strings and nested dicts."""
+    for sub in subs:
+        if isinstance(sub, dict):
+            yield sub["name"], sub.get("children", [])
+        else:
+            yield sub, []
+
+
 MACRO_CATEGORIES = list(WALLET_TAXONOMY.keys())
 
 # Build fast lookup dictionary: Subcategory -> Macro (and Macro -> Macro)
 CATEGORY_TO_MACRO = {}
+# Build intermediate-level lookup: Child -> Parent subcategory
+CATEGORY_TO_GROUP = {}
 for macro, subs in WALLET_TAXONOMY.items():
     CATEGORY_TO_MACRO[macro.lower()] = macro
-    for sub in subs:
+    for sub, children in _iter_subcategories(subs):
         CATEGORY_TO_MACRO[sub.lower()] = macro
+        for child in children:
+            CATEGORY_TO_MACRO[child.lower()] = macro
+            CATEGORY_TO_GROUP[child.lower()] = sub
+
+
+def get_category_group(category_name: str, default: str = None) -> str:
+    """
+    Returns the intermediate-level parent (e.g. "Lavoro Elisa") for a nested
+    subcategory, or default when the category has no parent group.
+    """
+    if not category_name:
+        return default
+    return CATEGORY_TO_GROUP.get(str(category_name).strip().lower(), default)
 
 
 def get_macro_category(category_name: str, default: str = None) -> str:
@@ -122,10 +158,22 @@ def get_taxonomy_hierarchy():
     Returns a structured hierarchy useful for frontend UI select/optgroups:
     [
         {"macro": "Shopping", "subcategories": [...]},
+        {"macro": "Spese finanziarie", "subcategories": [...], "children": {"Lavoro Elisa": [...]}},
         ...
     ]
+    Subcategories with nested children are returned as names in "subcategories"
+    and their children in the parallel "children" dict.
     """
-    return [
-        {"macro": macro, "subcategories": subs}
-        for macro, subs in WALLET_TAXONOMY.items()
-    ]
+    hierarchy = []
+    for macro, subs in WALLET_TAXONOMY.items():
+        subcategories = []
+        children = {}
+        for sub, sub_children in _iter_subcategories(subs):
+            subcategories.append(sub)
+            if sub_children:
+                children[sub] = sub_children
+        item = {"macro": macro, "subcategories": subcategories}
+        if children:
+            item["children"] = children
+        hierarchy.append(item)
+    return hierarchy

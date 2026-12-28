@@ -278,6 +278,28 @@
 </button>
 </div>
 </div>
+<!-- Storico treni di gomme -->
+<div class="card">
+<h3>{{ _('Tire Sets History') }}</h3>
+<p class="header-subtitle" style="margin: 6px 0 14px 0;">{{ _('Chronological history of tire set changes and mileage covered by each set.') }}</p>
+<div class="table-container">
+<table class="data-table">
+<thead>
+<tr>
+<th>{{ _('Date') }}</th>
+<th>{{ _('Odometer (km)') }}</th>
+<th>{{ _('Brand / Details') }}</th>
+<th>{{ _('Provider') }}</th>
+<th>{{ _('Km Covered with this Set') }}</th>
+<th>{{ _('Cost') }}</th>
+</tr>
+</thead>
+<tbody id="tires-table-body">
+<!-- Dynamic rows -->
+</tbody>
+</table>
+</div>
+</div>
 </section>
 <!-- Timeline/Cronologia Tab -->
 <section class="tab-content" id="tab-timeline">

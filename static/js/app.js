@@ -1322,7 +1322,7 @@ function disegnaGraficoCiambella(datiRaggruppati) {
         options: {
             responsive: true, maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'right' },
+                legend: { position: (ctx) => (ctx.chart.width < 500 ? 'bottom' : 'right') },
                 tooltip: {
                     callbacks: {
                         label: function (context) {
@@ -1372,7 +1372,7 @@ function disegnaGraficoAssetType(datiRaggruppati) {
         options: {
             responsive: true, maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'right' },
+                legend: { position: (ctx) => (ctx.chart.width < 500 ? 'bottom' : 'right') },
                 tooltip: {
                     callbacks: {
                         label: function (context) {
@@ -2848,6 +2848,11 @@ function toggleEsclusioneSaldoWallet(conto, isChecked) {
 }
 
 window.walletTaxonomy = null;
+window.getGroupForCategory = function(cat) {
+    if (!cat || !window.walletTaxonomy || !window.walletTaxonomy.categoryToGroup) return null;
+    let clean = cat.replace(' (Trasf.)', '').trim();
+    return window.walletTaxonomy.categoryToGroup[clean.toLowerCase()] || null;
+};
 window.getMacroForCategory = function(cat) {
     if (!cat) return 'Altro';
     let clean = cat.replace(' (Trasf.)', '').trim();
@@ -2866,6 +2871,9 @@ window.getMacroForCategory = function(cat) {
         "libri e abbonamenti": "Vita", "lotterie": "Vita", "sport adulti": "Vita", "tv": "Vita", "vacanze": "Vita", "vita": "Vita",
         "internet": "Computer", "software": "Computer", "telefono": "Computer", "servizi postali": "Computer", "computer": "Computer",
         "lavoro elisa": "Spese finanziarie", "lavoro mattia": "Spese finanziarie", "commissioni": "Spese finanziarie", "assicurazioni": "Spese finanziarie",
+        "affitto locale": "Spese finanziarie", "attrezzatura locale": "Spese finanziarie", "bollette locale": "Spese finanziarie",
+        "tasse attività": "Spese finanziarie", "commercialista attività": "Spese finanziarie", "formazione elisa": "Spese finanziarie",
+        "pubblicità": "Spese finanziarie", "lavori locale": "Spese finanziarie",
         "multe": "Spese finanziarie", "prestiti": "Spese finanziarie", "tasse": "Spese finanziarie", "consulenza": "Spese finanziarie", "spese finanziarie": "Spese finanziarie",
         "scuola": "Figli", "salute figli": "Figli", "spesa e utilita figli": "Figli", "sport e svago figli": "Figli", "vestiti e scarpe figli": "Figli", "figli": "Figli",
         "ricariche buoni pasto": "Entrate", "dividendi": "Entrate", "assegno unico": "Entrate", "regali entrate": "Entrate",
@@ -2887,10 +2895,20 @@ async function caricaTaxonomyWallet() {
                     c2m[item.macro.toLowerCase()] = item.macro;
                     item.subcategories.forEach(sub => {
                         c2m[sub.toLowerCase()] = item.macro;
+                        (item.children && item.children[sub] || []).forEach(child => {
+                            c2m[child.toLowerCase()] = item.macro;
+                        });
                     });
                 });
             }
             window.walletTaxonomy.categoryToMacro = c2m;
+            if (data.categoryToGroup) {
+                let c2g = {};
+                Object.keys(data.categoryToGroup).forEach(k => {
+                    c2g[k.toLowerCase()] = data.categoryToGroup[k];
+                });
+                window.walletTaxonomy.categoryToGroup = c2g;
+            }
         }
     } catch (e) {
         console.warn("Could not load wallet taxonomy API:", e);
@@ -2900,7 +2918,8 @@ async function caricaTaxonomyWallet() {
 async function caricaDatiWallet() {
     if (!activeWalletId) return;
     if (!window.walletTaxonomy) {
-        caricaTaxonomyWallet();
+        // Attende la tassonomia: il raggruppamento delle categorie dipende da essa
+        await caricaTaxonomyWallet();
     }
     try {
         let risposta = await fetch('/api/wallet/transactions?wallet_id=' + activeWalletId);
@@ -2923,7 +2942,12 @@ async function caricaDatiWallet() {
                 if (window.walletTaxonomy && window.walletTaxonomy.taxonomy) {
                     window.walletTaxonomy.taxonomy.forEach(item => {
                         catHtml += `<option value="${item.macro}">📁 ${item.macro} (Macro)</option>`;
-                        item.subcategories.forEach(sub => { catHtml += `<option value="${sub}">${sub} — [${item.macro}]</option>`; });
+                        item.subcategories.forEach(sub => {
+                            catHtml += `<option value="${sub}">${sub} — [${item.macro}]</option>`;
+                            (item.children && item.children[sub] || []).forEach(child => {
+                                catHtml += `<option value="${child}">${child} — [${sub} / ${item.macro}]</option>`;
+                            });
+                        });
                     });
                 } else {
                     let uniqueCats = [...new Set(transazioniWalletGlobal.map(item => (item.category || '').replace(' (Trasf.)', '')).filter(Boolean))].sort();
@@ -3064,6 +3088,9 @@ function modificaTransazioneWallet(id) {
                 optionsHtml += `<option value="${item.macro}">📁 ${item.macro} (Macro)</option>`;
                 item.subcategories.forEach(sub => {
                     optionsHtml += `<option value="${sub}">${sub} — [${item.macro}]</option>`;
+                    (item.children && item.children[sub] || []).forEach(child => {
+                        optionsHtml += `<option value="${child}">${child} — [${sub} / ${item.macro}]</option>`;
+                    });
                 });
             });
         } else {
@@ -3263,8 +3290,10 @@ function toggleWalletChartVista(vista) {
 
 function aggiornaBottoniVistaGraficoWallet() {
     let btnMacro = document.getElementById('btn-wallet-chart-macro');
+    let btnGruppo = document.getElementById('btn-wallet-chart-gruppo');
     let btnDettaglio = document.getElementById('btn-wallet-chart-dettaglio');
     if (btnMacro) btnMacro.className = walletChartVista === 'macro' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline-secondary';
+    if (btnGruppo) btnGruppo.className = walletChartVista === 'gruppo' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline-secondary';
     if (btnDettaglio) btnDettaglio.className = walletChartVista === 'dettaglio' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline-secondary';
 }
 
@@ -3327,8 +3356,8 @@ function aggiornaDashboardWallet() {
     let entrateCur = 0, speseCur = 0;
     let entratePrev = 0, spesePrev = 0;
 
-    let entrateMensili = {}, speseMensili = {}, spesePerCategoria = {}, spesePerMacro = {};
-    let spesePrevPerCategoria = {}, spesePrevPerMacro = {};
+    let entrateMensili = {}, speseMensili = {}, spesePerCategoria = {}, spesePerMacro = {}, spesePerGruppo = {};
+    let spesePrevPerCategoria = {}, spesePrevPerMacro = {}, spesePrevPerGruppo = {};
     let entratePerConto = {}, spesePerConto = {}, trasferimentiPerConto = {};
     let entratePreConto = {}, spesePreConto = {}, trasferimentiPreConto = {};
     let nettoMensileCur = {};
@@ -3341,6 +3370,7 @@ function aggiornaDashboardWallet() {
     currentFiltertestoWallet = "";
     currentFilterContoWallet = [];
     currentFilterCategoriaWallet = [];
+    currentFilterMacroWallet = [];
     
     const filtroTestoDOM = document.getElementById('filtroWalletTesto');
     if (filtroTestoDOM) filtroTestoDOM.value = "";
@@ -3365,6 +3395,7 @@ function aggiornaDashboardWallet() {
         let mese = dataStr.substring(0, 7);
         let cat = t.category || "Altro";
         let macroCat = t.macro_category || getMacroForCategory(cat);
+        let gruppoCat = getGroupForCategory(cat) || cat;
 
         let isTransfer = t.type === 'Transfer' ||
             (t.type && t.type.toLowerCase().match(/(transfer|trasferiment|trasferisci|preleva|giroconto)/)) ||
@@ -3412,6 +3443,7 @@ function aggiornaDashboardWallet() {
                     speseMensili[mese] = (speseMensili[mese] || 0) + spesaAssoluta;
                     spesePerCategoria[cat] = (spesePerCategoria[cat] || 0) + spesaAssoluta;
                     spesePerMacro[macroCat] = (spesePerMacro[macroCat] || 0) + spesaAssoluta;
+                    spesePerGruppo[gruppoCat] = (spesePerGruppo[gruppoCat] || 0) + spesaAssoluta;
                     spesePerConto[conto] = (spesePerConto[conto] || 0) + spesaAssoluta;
                     nettoMensileCur[mese] = (nettoMensileCur[mese] || 0) - spesaAssoluta;
                 }
@@ -3436,6 +3468,7 @@ function aggiornaDashboardWallet() {
                     spesePrev += spesaPrevAssoluta;
                     spesePrevPerCategoria[cat] = (spesePrevPerCategoria[cat] || 0) + spesaPrevAssoluta;
                     spesePrevPerMacro[macroCat] = (spesePrevPerMacro[macroCat] || 0) + spesaPrevAssoluta;
+                    spesePrevPerGruppo[gruppoCat] = (spesePrevPerGruppo[gruppoCat] || 0) + spesaPrevAssoluta;
                 }
             }
         }
@@ -3457,7 +3490,6 @@ function aggiornaDashboardWallet() {
         popolaFiltroPills('macro', Array.from(macroUniche).sort());
         popolaFiltroPills('categoria', Array.from(categorieUniche).sort());
     }
-
     renderTabellaWallet();
 
     let mesi = Array.from(new Set([...Object.keys(entrateMensili), ...Object.keys(speseMensili)])).sort();
@@ -3492,9 +3524,13 @@ function aggiornaDashboardWallet() {
         }
     });
 
-    // Ordiniamo le voci per importo speso decrescente (vista Macro o Dettaglio)
-    let datiChart = walletChartVista === 'macro' ? spesePerMacro : spesePerCategoria;
-    let datiChartPrev = walletChartVista === 'macro' ? spesePrevPerMacro : spesePrevPerCategoria;
+    // Ordiniamo le voci per importo speso decrescente (vista Macro, Gruppo o Dettaglio)
+    let datiChart = walletChartVista === 'macro' ? spesePerMacro
+                  : walletChartVista === 'gruppo' ? spesePerGruppo
+                  : spesePerCategoria;
+    let datiChartPrev = walletChartVista === 'macro' ? spesePrevPerMacro
+                      : walletChartVista === 'gruppo' ? spesePrevPerGruppo
+                      : spesePrevPerCategoria;
     let catOrdinate = Object.entries(datiChart).sort((a, b) => b[1] - a[1]);
     let totaleChart = catOrdinate.reduce((acc, c) => acc + c[1], 0);
     let hasPrevPeriod = endPrev > startPrev;
@@ -3531,7 +3567,14 @@ function aggiornaDashboardWallet() {
                                 let delta = ((ctx.raw - prev) / prev) * 100;
                                 riga += ` — ${delta >= 0 ? '+' : ''}${delta.toFixed(1)}% vs prec. (${formatEuro(prev)})`;
                             }
-                            return riga;
+                            let righe = [riga];
+                            if (walletChartVista === 'gruppo') {
+                                let figli = Object.entries(spesePerCategoria)
+                                    .filter(([c]) => getGroupForCategory(c) === nome)
+                                    .sort((a, b) => b[1] - a[1]);
+                                figli.forEach(([c, v]) => righe.push(`   ↳ ${c}: ${formatEuro(v)}`));
+                            }
+                            return righe;
                         }
                     }
                 }
@@ -4400,11 +4443,49 @@ function popolaFiltroPills(tipo, opzioni) {
     else labelTutti = document.documentElement.lang === 'it' ? 'Tutte le Categorie' : 'All Categories';
     
     let html = `<div onclick="toggleFiltroPill('${tipo}', '')" data-value="" style="padding: 4px 10px; border-radius: 12px; border: 1px solid #ced4da; font-size: 0.85em; cursor: pointer; user-select: none; transition: 0.2s;">${labelTutti}</div>`;
-    
+
+    const pillStyle = 'padding: 4px 10px; border-radius: 12px; border: 1px solid #ced4da; cursor: pointer; user-select: none; transition: 0.2s;';
+    const pill = (val, label, extra, title) =>
+        `<div onclick="toggleFiltroPill('${tipo}', this.dataset.value)" data-value="${escapeHtml(val)}"${title ? ` title="${escapeHtml(title)}"` : ''} style="${pillStyle} ${extra || ''}">${label}</div>`;
+
+    if (tipo !== 'categoria') {
+        opzioni.forEach(opt => { html += pill(opt, escapeHtml(opt)); });
+        container.innerHTML = html;
+        renderFiltroPills(tipo);
+        return;
+    }
+
+    // Categoria: le sottocategorie di secondo livello vengono raggruppate sotto il padre
+    let gruppi = {}, libere = [];
     opzioni.forEach(opt => {
-        html += `<div onclick="toggleFiltroPill('${tipo}', '${opt}')" data-value="${opt}" style="padding: 4px 10px; border-radius: 12px; border: 1px solid #ced4da; font-size: 0.85em; cursor: pointer; user-select: none; transition: 0.2s;">${opt}</div>`;
+        let padre = getGroupForCategory(opt);
+        if (padre) {
+            if (!gruppi[padre]) gruppi[padre] = [];
+            gruppi[padre].push(opt);
+        } else {
+            libere.push(opt);
+        }
     });
-    
+    // Un padre che ha anche transazioni proprie compare come primo chip del suo gruppo
+    libere = libere.filter(opt => {
+        if (!gruppi[opt]) return true;
+        gruppi[opt].unshift(opt);
+        return false;
+    });
+
+    const titoloPadre = document.documentElement.lang === 'it' ? 'Include le sottocategorie' : 'Includes subcategories';
+    Object.keys(gruppi).sort((a, b) => a.localeCompare(b, 'it')).forEach(padre => {
+        let figli = gruppi[padre];
+        let nFigli = figli.filter(f => f !== padre).length;
+        html += pill(padre, `▾ ${escapeHtml(padre)}`, 'font-size: 0.85em;', `${titoloPadre} (${nFigli})`);
+        figli.forEach(f => {
+            if (f === padre) return;
+            html += pill(f, escapeHtml(f), 'font-size: 0.8em; margin-left: 10px;');
+        });
+    });
+    libere.sort((a, b) => a.localeCompare(b, 'it')).forEach(opt => {
+        html += pill(opt, escapeHtml(opt), 'font-size: 0.85em;');
+    });
     container.innerHTML = html;
     renderFiltroPills(tipo);
 }
@@ -4421,7 +4502,9 @@ function renderTabellaWallet() {
         filtrate = filtrate.filter(t => {
             let dParts = t.dataStr.split('-');
             let dataVis = dParts.length === 3 ? `${dParts[2]}/${dParts[1]}/${dParts[0]}` : t.dataStr;
-            let fullText = `${dataVis} ${t.conto} ${t.cat} ${t.note || ''} ${t.importo}`.toLowerCase();
+            let gruppoT = getGroupForCategory(t.cat.replace(' (Trasf.)', '')) || '';
+            let macroT = t.macro || getMacroForCategory(t.cat.replace(' (Trasf.)', ''));
+            let fullText = `${dataVis} ${t.conto} ${t.cat} ${gruppoT} ${macroT} ${t.note || ''} ${t.importo}`.toLowerCase();
             return fullText.includes(currentFiltertestoWallet);
         });
     }
@@ -4432,7 +4515,10 @@ function renderTabellaWallet() {
         filtrate = filtrate.filter(t => currentFilterMacroWallet.includes(t.macro || getMacroForCategory(t.cat.replace(' (Trasf.)', ''))));
     }
     if (currentFilterCategoriaWallet && currentFilterCategoriaWallet.length > 0) {
-        filtrate = filtrate.filter(t => currentFilterCategoriaWallet.includes(t.cat));
+        filtrate = filtrate.filter(t => {
+            let cat = t.cat.replace(' (Trasf.)', '');
+            return currentFilterCategoriaWallet.some(sel => sel === cat || getGroupForCategory(cat) === sel);
+        });
     }
 
 
@@ -4451,7 +4537,18 @@ function renderTabellaWallet() {
     let end = start + itemsPerPageWallet;
     let paginated = filtrate.slice(start, end);
 
-    let tutteCategorie = [...new Set(transazioniWalletGlobal.map(tg => tg.category || "Altro"))].sort();
+    // Unione delle categorie presenti nei dati e di tutta la tassonomia (così le
+    // sottocategorie ancora vuote restano selezionabili dalla tabella)
+    let catSet = new Set(transazioniWalletGlobal.map(tg => tg.category || "Altro"));
+    if (window.walletTaxonomy && window.walletTaxonomy.taxonomy) {
+        window.walletTaxonomy.taxonomy.forEach(item => {
+            item.subcategories.forEach(sub => {
+                catSet.add(sub);
+                (item.children && item.children[sub] || []).forEach(child => catSet.add(child));
+            });
+        });
+    }
+    let tutteCategorie = Array.from(catSet).sort();
 
     let isIt = document.documentElement.lang === 'it';
     let htmlRighe = "";
@@ -4468,10 +4565,21 @@ function renderTabellaWallet() {
         let selectCat = `<select onchange="aggiornaCategoriaWallet(${t.id}, this.value)" style="border: 1px solid #ced4da; border-radius: 4px; padding: 4px; font-size: 0.9em; cursor: pointer; max-width: 150px;">`;
         let catAttuale = t.cat.replace(' (Trasf.)', '');
         let optionTrovata = false;
+        // Raggruppa le opzioni per macro (optgroup) e, dove esiste, per livello intermedio
+        let perMacro = {};
         tutteCategorie.forEach(c => {
-            let selected = (c === catAttuale) ? 'selected' : '';
-            if (c === catAttuale) optionTrovata = true;
-            selectCat += `<option value="${c.replace(/"/g, '&quot;')}" ${selected}>${c}</option>`;
+            let m = getMacroForCategory(c);
+            if (!perMacro[m]) perMacro[m] = [];
+            perMacro[m].push(c);
+        });
+        Object.keys(perMacro).sort((a, b) => a.localeCompare(b, 'it')).forEach(macro => {
+            selectCat += `<optgroup label="${macro.replace(/"/g, '&quot;')}">`;
+            perMacro[macro].sort((a, b) => a.localeCompare(b, 'it')).forEach(c => {
+                let selected = (c === catAttuale) ? 'selected' : '';
+                if (c === catAttuale) optionTrovata = true;
+                selectCat += `<option value="${c.replace(/"/g, '&quot;')}" ${selected}>${c}</option>`;
+            });
+            selectCat += `</optgroup>`;
         });
         if (!optionTrovata) {
             selectCat += `<option value="${catAttuale.replace(/"/g, '&quot;')}" selected>${catAttuale}</option>`;
@@ -4481,7 +4589,10 @@ function renderTabellaWallet() {
             selectCat += ' <span style="font-size:0.8em; color:#6c757d;">(Trasf.)</span>';
         } else {
             let macroLabel = t.macro || getMacroForCategory(catAttuale);
-            if (macroLabel && macroLabel !== catAttuale) {
+            let groupLabel = getGroupForCategory(catAttuale);
+            if (groupLabel && groupLabel !== catAttuale) {
+                selectCat += ` <span title="${isIt ? 'Sottocategoria di' : 'Subcategory of'}: ${groupLabel}" style="display:inline-block; font-size:0.72em; color:#0b5ed7; background:#cfe2ff; border-radius:10px; padding:1px 7px; margin-left:4px; vertical-align:middle;">${groupLabel}</span>`;
+            } else if (macroLabel && macroLabel !== catAttuale) {
                 selectCat += ` <span title="${isIt ? 'Macro-categoria' : 'Macro-category'}: ${macroLabel}" style="display:inline-block; font-size:0.72em; color:#495057; background:#e9ecef; border-radius:10px; padding:1px 7px; margin-left:4px; vertical-align:middle;">${macroLabel}</span>`;
             }
         }

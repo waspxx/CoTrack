@@ -44,7 +44,7 @@ except ImportError:
 
 from drivvo_sync import drivvo_service
 from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
-from wallet_taxonomy import get_macro_category, WALLET_TAXONOMY, MACRO_CATEGORIES, get_taxonomy_hierarchy
+from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
 from scraping.scrape_engine import check_vin_recall
 from annual_report import get_annual_report_data, render_annual_report_html, send_annual_report_email
 from partitaiva import (
@@ -489,6 +489,15 @@ def init_db():
     ''')
     try:
         conn.execute("ALTER TABLE wallet_transactions ADD COLUMN macro_category TEXT")
+    except sqlite3.OperationalError:
+        pass
+    # Migration: realign stored macro categories after taxonomy changes
+    try:
+        righe = conn.execute("SELECT id, category, macro_category FROM wallet_transactions WHERE category IS NOT NULL AND category != ''").fetchall()
+        for r in righe:
+            macro_corretta = get_macro_category(r['category'])
+            if (r['macro_category'] or '') != macro_corretta:
+                conn.execute("UPDATE wallet_transactions SET macro_category = ? WHERE id = ?", (macro_corretta, r['id']))
     except sqlite3.OperationalError:
         pass
     conn.execute('''
@@ -2827,12 +2836,13 @@ def send_weekly_report():
         conn.close()
 
 def send_annual_report_job(year=None):
-    """Job programmabile per inviare il resoconto annuale consolidato via email (31 Dicembre alle 21:00)."""
+    """Job programmabile per inviare il resoconto annuale consolidato via email (21 Gennaio alle 21:00, anno appena passato)."""
     with app.app_context():
         conn = get_db_connection()
         try:
             users = conn.execute("SELECT * FROM users").fetchall()
-            target_year = year or datetime.now().year
+            # Spedito il 21 gennaio: il report copre l'anno appena passato.
+            target_year = year or (datetime.now().year - 1)
             for user in users:
                 user_id = user['id']
                 # Verifica se l'utente ha impostato una mail personalizzata per il report annuale
@@ -3498,7 +3508,7 @@ scheduler.add_job(func=send_daily_reminders, trigger="cron", hour=8, minute=0)
 scheduler.add_job(func=update_pension_fund_prices_job, trigger="cron", day=10, hour=2, minute=0)
 scheduler.add_job(func=sync_budgetbakers_monthly_job, trigger="cron", day=20, hour=6, minute=0)
 scheduler.add_job(func=check_vehicle_recalls_monthly_job, trigger="cron", day=1, hour=4, minute=0)
-scheduler.add_job(func=send_annual_report_job, trigger="cron", month=12, day=31, hour=21, minute=0, id='job_annual_report')
+scheduler.add_job(func=send_annual_report_job, trigger="cron", month=1, day=21, hour=21, minute=0, id='job_annual_report')
 scheduler.start()
 atexit.register(lambda: scheduler.shutdown())
 
@@ -5656,7 +5666,8 @@ def get_wallet_categories():
     if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
     return jsonify({
         "taxonomy": get_taxonomy_hierarchy(),
-        "macros": MACRO_CATEGORIES
+        "macros": MACRO_CATEGORIES,
+        "categoryToGroup": CATEGORY_TO_GROUP
     })
 
 @app.route('/api/wallet/transactions', methods=['GET', 'POST'])
@@ -7992,6 +8003,66 @@ def check_and_handle_triggered_reminders(conn, vehicle_id, activity_data, vehicl
 
     return updated_reminders
 
+def ensure_tire_rotation_reminder(conn, vehicle_id, activity_data, vehicle_odometer=0):
+    """
+    When a 'Nuovi pneumatici' maintenance is recorded, automatically create (or refresh)
+    a recurring 'Inversione gomme' reminder every 10000 km.
+    Returns the created/updated reminder row as a dict, or None if not applicable.
+    """
+    if activity_data.get('type') != 'service':
+        return None
+
+    raw_desc = activity_data.get('description') or ''
+    is_tire_change = False
+    if raw_desc.startswith('{') and raw_desc.endswith('}'):
+        try:
+            parsed = json.loads(raw_desc)
+            if isinstance(parsed, dict):
+                is_tire_change = any(k.strip().lower() == 'nuovi pneumatici' for k in parsed.keys())
+        except Exception:
+            pass
+    if not is_tire_change:
+        return None
+
+    date_str = str(activity_data.get('date') or datetime.now().strftime('%Y-%m-%d')).split('T')[0].split(' ')[0]
+    odometer_val = activity_data.get('odometer')
+    if odometer_val is None:
+        odometer_val = vehicle_odometer or 0.0
+    else:
+        try:
+            odometer_val = float(odometer_val)
+        except (ValueError, TypeError):
+            odometer_val = vehicle_odometer or 0.0
+
+    reminder_label = 'Inversione gomme'
+    existing = conn.execute(
+        "SELECT * FROM vehicle_activities WHERE type = 'reminder' AND vehicleId = ? AND lower(description) = ?",
+        (vehicle_id, reminder_label.lower())
+    ).fetchone()
+
+    target_odometer = odometer_val + 10000
+
+    if existing:
+        conn.execute('''
+            UPDATE vehicle_activities
+            SET targetOdometer = ?, recurrenceKm = ?, isRecurring = 1,
+                triggerType = 'odometer', targetDate = NULL, nextTargetDate = NULL
+            WHERE id = ?
+        ''', (target_odometer, 10000, existing['id']))
+        reminder_id = existing['id']
+    else:
+        reminder_id = f"ent-reminder-{secrets.token_hex(8)}"
+        conn.execute('''
+            INSERT INTO vehicle_activities
+                (id, vehicleId, type, date, description, triggerType, targetOdometer,
+                 isRecurring, recurrenceKm, notes)
+            VALUES (?, ?, 'reminder', ?, ?, 'odometer', ?, 1, ?, ?)
+        ''', (reminder_id, vehicle_id, date_str, reminder_label, target_odometer, 10000,
+              'Generato automaticamente dopo il montaggio di nuovi pneumatici.'))
+
+    row = conn.execute("SELECT * FROM vehicle_activities WHERE id = ?", (reminder_id,)).fetchone()
+    return dict(row) if row else None
+
 @app.route('/api/vehicle-entries', methods=['GET', 'POST'])
 def vehicle_entries_route():
     if 'user_id' not in session:
@@ -8057,7 +8128,19 @@ def vehicle_entries_route():
                 )
             except Exception as rem_err:
                 app.logger.error(f"Errore gestione promemoria ricorrenti: {rem_err}")
-                
+
+        # Auto-creazione del promemoria "Inversione gomme" dopo un montaggio di nuovi pneumatici
+        auto_reminder = None
+        if v_type == 'service':
+            try:
+                auto_reminder = ensure_tire_rotation_reminder(
+                    conn, vehicle_id, data, vehicle_odometer=v['odometer']
+                )
+                if auto_reminder:
+                    updated_reminders.append(auto_reminder)
+            except Exception as tire_err:
+                app.logger.error(f"Errore creazione promemoria inversione gomme: {tire_err}")
+
         conn.commit()
         row = conn.execute("SELECT * FROM vehicle_activities WHERE id = ?", (act_id,)).fetchone()
         row_dict = dict(row) if row else {}

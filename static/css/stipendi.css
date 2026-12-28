@@ -73,6 +73,7 @@
     display: flex;
     width: 100%;
     min-height: calc(100vh - 120px);
+    min-height: calc(100dvh - 120px);
 }
 
 /* ── Sidebar ─────────────────────────────────────────────────────────────── */
@@ -434,9 +435,36 @@
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-    #tab-stipendi .sidebar { display: none; }
+    #tab-stipendi .app-container { flex-direction: column; }
+    #tab-stipendi .sidebar {
+        display: flex;
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    #tab-stipendi .sidebar-brand { display: none; }
+    /* Sub-navigazione: striscia orizzontale scorrevole */
+    #tab-stipendi .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        flex-grow: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 0 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 12px;
+    }
+    #tab-stipendi .sidebar-nav::-webkit-scrollbar { display: none; }
+    #tab-stipendi .sidebar-nav > .nav-label { display: none; }
+    #tab-stipendi .nav-link { flex: 0 0 auto; white-space: nowrap; }
     #tab-stipendi .main-content { padding: 16px; }
     #tab-stipendi .form-row { grid-template-columns: 1fr; }
+
+    #tab-stipendi .modal-card { max-height: 90dvh; }
 }
 
 #tab-stipendi .hidden { display: none !important; }

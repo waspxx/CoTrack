@@ -9,6 +9,6 @@ google-genai
 python-dotenv
 Flask-Babel
 APScheduler==3.10.4
-git+https://github.com/rongardF/tvdatafeed.git
+tvdatafeed-enhanced==2.2.1
 git+https://github.com/druzsan/justetf-scraping.git
 gunicorn==21.2.0

@@ -2,6 +2,7 @@
 <html lang="{{ get_locale() }}">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <title>CoTrack</title>
     <!-- Importiamo Chart.js e i plugin per lo zoom (Hammer.js è necessario per i comandi touch/mouse) -->
@@ -92,6 +93,7 @@
             noExpenses: {{ _('No expenses registered.') | tojson }},
             noIncomes: {{ _('No incomes registered.') | tojson }},
             noMaintenances: {{ _('No maintenances registered.') | tojson }},
+            noTireSets: {{ _('No tire set changes registered.') | tojson }},
             noRemindersRegistered: {{ _('No reminders registered.') | tojson }},
             noOdoData: {{ _('No odometer data available.') | tojson }},
             noExpensesChart: {{ _('No expenses registered to generate chart.') | tojson }},

@@ -116,6 +116,7 @@
 .app-container {
     display: flex;
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100vw;
 }
 
@@ -322,6 +323,7 @@
     margin-left: 280px; /* Offset for desktop sidebar */
     padding: 32px;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -1608,69 +1610,79 @@
    RESPONSIVENESS AND MEDIA QUERIES
 ------------------------------------------------------------- */
 @media (max-width: 768px) {
-    /* Hide desktop sidebar */
-    .sidebar {
+    /* Hide desktop sidebar, replaced by bottom navigation inside this tab */
+    #tab-veicoli .sidebar {
         display: none;
     }
-    
+
     /* Modify main content offset */
-    .main-content {
+    #tab-veicoli .main-content {
         margin-left: 0;
         padding: 20px;
         padding-bottom: 96px; /* Offset for bottom nav */
     }
-    
+
     /* Show bottom navigation */
-    .bottom-nav {
+    #tab-veicoli .bottom-nav {
         display: flex;
     }
-    
-    .mobile-vehicle-selector {
+
+    #tab-veicoli .mobile-vehicle-selector {
         display: block;
     }
-    
-    .mobile-vehicle-selector select {
+
+    #tab-veicoli .mobile-vehicle-selector select {
         padding: 6px 12px;
         font-size: 13px;
     }
 
-    #header-add-btn {
+    #tab-veicoli #header-add-btn {
         display: none; /* Hide header add btn, use mobile bottom action button instead */
     }
-    
-    .dashboard-details-grid {
+
+    #tab-veicoli .dashboard-details-grid {
         grid-template-columns: 1fr;
     }
-    
-    .reports-grid {
+
+    #tab-veicoli .reports-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Modali: la barra indirizzi di iOS non deve tagliare la scheda (dvh) */
+    #tab-veicoli .modal-card {
+        max-height: 90vh;
+        max-height: 90dvh;
+    }
+
+    /* Le azioni di salvataggio restano raggiungibili senza scorrere il form */
+    /* Le azioni di salvataggio restano raggiungibili senza scorrere il form.
+       Solo dentro i modali: questo tab ha form-actions anche nel flusso pagina. */
+    #tab-veicoli .modal-overlay .form-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        margin-top: 16px;
+        padding-bottom: 4px;
+        background: var(--bg-modal, #ffffff);
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
     }
 }
 
 @media (max-width: 576px) {
-    #page-title {
+    #tab-veicoli #page-title {
         font-size: 22px;
     }
-    
-    .content-header {
+
+    #tab-veicoli .content-header {
         flex-direction: row;
         align-items: center;
     }
-    
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .form-row {
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .modal-card {
+
+    #tab-veicoli .modal-card {
         width: 95%;
     }
-    
-    .modal-type-selector {
+
+    #tab-veicoli .modal-type-selector {
         justify-content: center;
     }
 }
@@ -1687,6 +1699,7 @@
     display: flex;
     width: 100%;
     min-height: calc(100vh - 120px);
+    min-height: calc(100dvh - 120px);
 }
 #tab-veicoli .sidebar {
     position: relative;

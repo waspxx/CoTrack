@@ -202,6 +202,7 @@
                     <span>{{ _('Expenses by Category') }}</span>
                     <div class="btn-group btn-group-sm" role="group" style="display: inline-flex; gap: 4px;">
                         <button type="button" class="btn btn-sm btn-primary" id="btn-wallet-chart-macro" onclick="toggleWalletChartVista('macro')" style="padding: 2px 8px; font-size: 0.78em; border-radius: 4px;">{{ _('Macro') }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-wallet-chart-gruppo" onclick="toggleWalletChartVista('gruppo')" style="padding: 2px 8px; font-size: 0.78em; border-radius: 4px;">{{ _('Group') }}</button>
                         <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-wallet-chart-dettaglio" onclick="toggleWalletChartVista('dettaglio')" style="padding: 2px 8px; font-size: 0.78em; border-radius: 4px;">{{ _('Detail') }}</button>
                     </div>
                 </div>
@@ -422,7 +423,7 @@
                 <input type="text" id="edit-wallet-note" placeholder="Note aggiuntive (opzionale)" style="width: 100%; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 8px; font-size: 0.9em; box-sizing: border-box;">
             </div>
 
-            <div style="text-align:right; margin-top:20px; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
+            <div class="form-actions" style="text-align:right; margin-top:20px; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
                 <button onclick="chiudiModalModificaWallet()" class="btn-secondary" style="background-color:#6c757d; padding: 8px 20px;">{{ _('Cancel') }}</button>
                 <button onclick="salvaModificaTransazioneWallet()" class="btn-primary" style="margin-top: 0; width: auto; padding: 8px 20px; background-color: #198754;">{{ _('Save Changes') }}</button>
             </div>
@@ -437,7 +438,7 @@
             
             <div id="wallet-mapping-fields" style="display: flex; flex-direction: column; gap: 15px;"></div>
             
-            <div style="text-align:right; margin-top:30px; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
+            <div class="form-actions" style="text-align:right; margin-top:30px; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
                 <button onclick="document.getElementById('wallet-csv-mapping-modal').style.display='none'; document.getElementById('file-wallet-csv').value='';" class="btn-secondary" style="background-color:#6c757d; padding: 8px 20px;">{{ _('Cancel') }}</button>
                 <button onclick="confermaMappingWalletCSV()" class="btn-primary" style="margin-top: 0; width: auto; padding: 8px 20px; background-color: #28a745;">{{ _('Confirm and Import') }}</button>
             </div>
@@ -460,7 +461,7 @@
                 <small id="text-budgetbakers-status-detail" style="display: block; margin-top: 6px; color: #6c757d; font-size: 0.8em;"></small>
             </div>
 
-            <div style="text-align:right; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
+            <div class="form-actions" style="text-align:right; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
                 <button type="button" onclick="chiudiModalBudgetBakers()" class="btn-secondary" style="background-color:#6c757d; padding: 8px 20px;">{{ _('Cancel') }}</button>
                 <button type="button" onclick="salvaConfigBudgetBakers()" class="btn-primary" style="margin-top: 0; width: auto; padding: 8px 20px; background-color: #0d6efd;">{{ _('Save Token') }}</button>
             </div>
@@ -488,7 +489,7 @@
                 </div>
             </div>
 
-            <div style="text-align:right; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
+            <div class="form-actions" style="text-align:right; padding-top: 15px; border-top: 1px solid #f1f3f5; display: flex; justify-content: flex-end; gap: 10px;">
                 <button type="button" onclick="chiudiModalSyncBudgetBakersCustom()" class="btn-secondary" style="background-color:#6c757d; padding: 8px 20px;">{{ _('Cancel') }}</button>
                 <button type="button" onclick="eseguiSyncBudgetBakersCustom()" class="btn-primary" style="margin-top: 0; width: auto; padding: 8px 20px; background-color: #198754;">{{ _('Start Sync') }}</button>
             </div>
@@ -561,7 +562,7 @@
                     <label for="wallet-event-notes" style="font-size:0.85em; font-weight:600; color:var(--text-secondary, #495057); margin-bottom:4px; display:block;">{{ _('Notes (Optional)') }}</label>
                     <textarea id="wallet-event-notes" rows="2" placeholder="{{ _('Optional details about the event...') }}" style="width:100%; padding:8px 10px; border:1px solid var(--border-color, #ced4da); border-radius:6px; background:var(--bg-card, #fff); color:var(--text-primary, #000); box-sizing:border-box; resize:vertical;"></textarea>
                 </div>
-                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+                <div class="form-actions" style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
                     <button type="button" onclick="document.getElementById('modal-wallet-event-form').style.display='none'" class="btn btn-secondary" style="padding:6px 16px;">{{ _('Cancel') }}</button>
                     <button type="submit" class="btn btn-primary" style="padding:6px 16px;">{{ _('Save') }}</button>
                 </div>

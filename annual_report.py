@@ -13,6 +13,8 @@ from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
+from wallet_taxonomy import get_category_group
+
 def calculate_amortization_schedule(principal, annual_rate, term_months, start_date_str, custom_monthly_payment=None, payments=None, additional_charges=0.0, payment_day='last', strategy='term'):
     """Calcola il piano di ammortamento di un prestito/mutuo compatibile con app.py e prestiti.js."""
     if payments is None:
@@ -236,6 +238,8 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
         ''', (user_id, f"{year}-%")).fetchall()
 
         cat_expenses = {}
+        # Dettaglio foglia sotto le voci raggruppate (es. "Lavoro Elisa" -> sue sottocategorie)
+        cat_children = {}
         wallet_sums = {}
 
         for t in w_rows:
@@ -253,11 +257,18 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
             wallet_data['tx_count'] += 1
             amt = abs(t['amount'] or 0.0)
 
+            # Le sottocategorie di secondo livello vengono aggregate sotto il padre
+            t_group = get_category_group(t_cat)
+            t_key = t_group or t_cat
+
             is_exp = 'uscita' in t_type or 'spesa' in t_type or 'expense' in t_type or (t['amount'] or 0.0) < 0
             if is_exp:
                 wallet_data['total_expense'] += amt
                 wallet_sums[w_name]['expense'] += amt
-                cat_expenses[t_cat] = cat_expenses.get(t_cat, 0.0) + amt
+                cat_expenses[t_key] = cat_expenses.get(t_key, 0.0) + amt
+                if t_group and t_cat != t_group:
+                    cat_children.setdefault(t_group, {})
+                    cat_children[t_group][t_cat] = cat_children[t_group].get(t_cat, 0.0) + amt
             else:
                 wallet_data['total_income'] += amt
                 wallet_sums[w_name]['income'] += amt
@@ -274,10 +285,12 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
         sorted_cats = sorted(cat_expenses.items(), key=lambda x: x[1], reverse=True)
         for cat, amt in sorted_cats[:6]:
             pct = (amt / wallet_data['total_expense'] * 100) if wallet_data['total_expense'] > 0 else 0.0
+            detail = sorted(cat_children.get(cat, {}).items(), key=lambda x: x[1], reverse=True)
             wallet_data['top_categories'].append({
                 'category': cat,
                 'amount': amt,
-                'pct': pct
+                'pct': pct,
+                'children': [{'category': c, 'amount': a} for c, a in detail]
             })
 
         for w_name, s in wallet_sums.items():
@@ -1272,9 +1285,15 @@ def render_annual_report_html(data):
             prev_cat_val = prev_cat_expenses.get(cat['category'])
             diff_cat_html = fmt_diff(cat['amount'], prev_cat_val, is_expense=True)
             prev_cat_str = fmt_eur(prev_cat_val) if prev_cat_val is not None else '-'
+            figli_html = ''
+            for figlio in cat.get('children') or []:
+                figli_html += f"""
+                                <div style="font-size:11px; color:#64748b; padding-left:10px;">
+                                    ↳ {figlio['category']}: <span style="font-weight:600;">{fmt_eur(figlio['amount'])}</span>
+                                </div>"""
             html += f"""
                             <tr>
-                                <td><strong>{cat['category']}</strong></td>
+                                <td><strong>{cat['category']}</strong>{figli_html}</td>
                                 <td class="tar neg">{fmt_eur(cat['amount'])}</td>
                                 <td class="tar">{prev_cat_str}</td>
                                 <td class="tar">{diff_cat_html}</td>

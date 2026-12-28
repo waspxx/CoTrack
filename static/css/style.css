@@ -693,3 +693,137 @@
     cursor: not-allowed;
     transform: none;
 }
+
+/* ==========================================================================
+   MOBILE / RESPONSIVE (globali)
+   Richiede il meta viewport in templates/index.html: senza di esso i browser
+   mobile renderizzano a ~980px virtuali e queste regole non si attivano.
+   ========================================================================== */
+@media (max-width: 768px) {
+    body { padding: 12px; }
+
+    /* Rete di sicurezza: contenuto largo in overflow (es. tabelle non
+       incapsulate) allargherebbe il layout viewport fino a ~800px, perche'
+       la larghezza minima del blocco contenitore e' determinata dal
+       contenuto. Il clipping alla radice tiene la pagina della larghezza
+       dello schermo; i contenitori scrollabili restano tali. */
+    html, body { overflow-x: clip; max-width: 100%; }
+
+    /* iOS: i campi con font-size < 16px provocano lo zoom automatico al focus.
+       !important e' necessario per vincere le regole scoped dei tab
+       (es. veicoli.css .modal-form input, 14px) e gli stili inline
+       (es. font-size: 13px sui filtri di periodo). */
+    input, select, textarea { font-size: 16px !important; }
+
+    /* Login: .auth-box ha width 320 + padding 40 in content-box (400px reali) */
+    .auth-box { width: 100%; max-width: 360px; padding: 24px; box-sizing: border-box; }
+
+    /* Tab bar principale: scorrevole invece di strabordare */
+    .tabs-container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tab-button { flex: 0 0 auto; white-space: nowrap; padding: 10px 14px; }
+
+    /* KPI piu' compatti */
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-card { padding: 14px; }
+    .kpi-valore { font-size: 1.3em; }
+
+    /* Header: logo + utente + lingua + logout non entrano in 351px */
+    .header-container { flex-wrap: wrap; }
+    .header-container > div { flex-wrap: wrap; }
+
+    /* Contenitori di layout desktop (flex row) che strabordano su mobile:
+       la loro larghezza minima e' dettata dal contenuto. */
+    .dashboard-container { flex-direction: column; }
+    .analisi-avanzata-container { flex-direction: column; }
+    .contenitore-dati { flex-direction: column; }
+    .tabella-header { flex-wrap: wrap; gap: 8px; }
+
+    /* I grafici non devono imporre una larghezza minima desktop */
+    .chart-box { min-width: 0; width: 100%; box-sizing: border-box; }
+    .chart-section { height: auto; min-height: 240px; }
+
+    /* Righe di form impilate (i tab scoped usano grid e restano gestiti
+       dai propri media query; questa regola copre il resto) */
+    .form-row { flex-direction: column; gap: 12px; }
+
+    /* Tabella: una sola definizione riutilizzabile per le tabelle larghe */
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+    .table-scroll table { min-width: 640px; }
+    .table-scroll thead th { position: sticky; top: 0; z-index: 1; background: #ffffff; }
+
+    /* Grafici: altezze fluide invece che fisse (i wrapper px
+       costringevano canvas alti quanto larghi su schermi bassi) */
+    /* Grafici: altezze fluide invece che fisse. Le altezze inline nei
+       template (240-350px) vincono le classi, quindi serve !important;
+       il clamp adatta l'altezza a quella reale dello schermo. */
+    .chart-container { height: clamp(190px, 30vh, 300px) !important; }
+    .line-chart-wrapper { height: clamp(190px, 30vh, 350px) !important; }
+    .bar-chart-wrapper { height: clamp(180px, 26vh, 300px) !important; }
+    .drawdown-chart-wrapper { height: clamp(170px, 25vh, 260px) !important; }
+
+    /* Colonna importo sticky: nelle tabelle larghe lo scroll orizzontale
+       nascondeva proprio l'importo (il dato piu' importante). L'ultima cella
+       di ogni riga e' sempre un importo in .tabella-transazioni e .tabella-pmc. */
+    .tabella-transazioni th:last-child,
+    .tabella-transazioni td:last-child,
+    .tabella-pmc th:last-child,
+    .tabella-pmc td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 1;
+        background: #ffffff;
+        box-shadow: inset 1px 0 0 #e9ecef;
+    }
+    .tabella-transazioni thead th:last-child,
+    .tabella-pmc thead th:last-child { z-index: 2; }
+
+    /* I pulsanti del footer restano affiancati e compatti: la regola globale
+       button.btn-primary { width: 100% } (style.css) li impilerebbe a tutta
+       larghezza dentro i modali. */
+    .form-actions { flex-wrap: wrap; }
+    .form-actions > .btn { width: auto; flex: 0 0 auto; }
+
+    /* Footer azioni sticky dentro i modali: il pulsante Salva resta visibile
+       senza dover scorrere il form. Regola centralizzata (tutti i tab) e
+       limitata ai modali, cosi' i .form-actions nel flusso pagina restano
+       normali. Copre sia i modali con .modal-overlay sia quelli legacy
+       di bollette/wallet, che usano .modal / div position:fixed senza classe. */
+    .modal-overlay .form-actions,
+    .modal .form-actions,
+    div[style*="position:fixed"] .form-actions,
+    div[style*="position: fixed"] .form-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        background: #ffffff;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+    }
+}
+
+@media (max-width: 576px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .andamento-header-row { flex-direction: column; gap: 16px; }
+    .filters-container { flex-direction: column; gap: 16px; }
+    .andamento-kpi-box { width: 100%; text-align: left; }
+    .sezione-tabella { padding: 14px; }
+    .header-container { gap: 8px; }
+
+    /* Pannello AI a schermo intero su schermi stretti */
+    .ai-modal-card {
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+}
