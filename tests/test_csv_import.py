@@ -93,12 +93,17 @@ def test_pension_contributions(owner, db, text, value):
         ("2025-01", value, 10, value + 10)]
 
 
+BACKUP = "\n".join(['##Refuelling', '"Contachilometri (km)","Data"', '"100000.0","2024-01-01 10:00:00","Metano","1.5","15","10","Sì"',
+                    '##Expense', '"100100.0","2024-01-02 10:00:00","4.5","Pedaggio"',
+                    '##Service', '"100200.0","2024-01-03 10:00:00","20","Filtro olio"', '"100200.0","2024-01-03 10:00:00","50","Manodopera"'])
+
+
+def import_backup(client, text):
+    return client.post("/api/vehicles/v1/import", json={"csvContent": text}).json["count"]
+
+
 def test_drivvo_backup(owner, db):
-    text = "\n".join(['##Refuelling', '"Contachilometri (km)","Data"', '"100000.0","2024-01-01 10:00:00","Metano","1.5","15","10","Sì"',
-                      '##Expense', '"100100.0","2024-01-02 10:00:00","4.5","Pedaggio"',
-                      '##Service', '"100200.0","2024-01-03 10:00:00","20","Filtro olio"', '"100200.0","2024-01-03 10:00:00","50","Manodopera"'])
-    response = owner.post("/api/vehicles/v1/import", json={"csvContent": text})
-    assert response.json["count"] == {"refuel": 1, "expense": 1, "service": 1}
+    assert import_backup(owner, BACKUP) == {"refuel": 1, "expense": 1, "service": 1, "duplicates": 0}
     activities = rows(db, "type, odometer, cost, totalCost, liters, isFull, description", "vehicle_activities")
     assert activities[0][:6] == ("refuel", 100000, None, 15, 10, 1)
     assert activities[1][:3] == ("expense", 100100, 4.5)
@@ -109,3 +114,40 @@ def test_drivvo_backup(owner, db):
 def test_drivvo_backup_never_lowers_odometer(owner, db, imported, expected):
     owner.post("/api/vehicles/v1/import", json={"csvContent": f'##Expense\n"{imported}","2024-01-02 10:00:00","4.5","Pedaggio"'})
     assert rows(db, "odometer", "vehicles") == [(expected,)]
+
+
+def test_drivvo_backup_skips_only_identical_activities(owner, db):
+    import_backup(owner, BACKUP)
+    assert import_backup(owner, BACKUP) == {"refuel": 0, "expense": 0, "service": 0, "duplicates": 3}
+    changed = BACKUP.replace('"4.5"', '"4.6"')  # stessa data e km, importo diverso
+    assert import_backup(owner, changed) == {"refuel": 0, "expense": 1, "service": 0, "duplicates": 2}
+
+
+def test_exported_vehicle_can_be_reimported(owner, db):
+    import_backup(owner, BACKUP)
+    db.execute("""INSERT INTO vehicle_activities (id, vehicleId, type, date, odometer, cost, description)
+                  VALUES ('a1', 'v1', 'service', '2025-01-01T10:00', 100300, 70, '{"Filtro olio": 20, "Manodopera": 50}')""")
+    db.commit()
+    exported = owner.get("/api/vehicles/v1/export").get_data(as_text=True)
+    assert import_backup(owner, exported) == {"refuel": 0, "expense": 0, "service": 0, "duplicates": 4}
+    before = rows(db, "type, date, odometer, cost, totalCost, description", "vehicle_activities")
+    db.execute("DELETE FROM vehicle_activities")
+    db.commit()
+    import_backup(owner, exported)
+    assert sorted(rows(db, "type, date, odometer, cost, totalCost, description", "vehicle_activities")) == sorted(before)
+
+
+def test_activities_without_odometer_are_imported(owner, db):
+    db.executescript("""
+        INSERT INTO vehicle_activities (id, vehicleId, type, date, cost, category) VALUES ('a1', 'v1', 'expense', '2025-01-10', 80, 'Bollo');
+        INSERT INTO vehicle_activities (id, vehicleId, type, date, totalCost, isFull) VALUES ('a2', 'v1', 'refuel', '2025-01-11', 30, 1);
+        INSERT INTO vehicle_activities (id, vehicleId, type, date, cost, description) VALUES ('a3', 'v1', 'service', '2025-01-12', 5, '{"Olio": 5}');
+    """)
+    exported = owner.get("/api/vehicles/v1/export").get_data(as_text=True)
+    assert import_backup(owner, exported)["duplicates"] == 3
+    db.execute("DELETE FROM vehicle_activities")
+    db.commit()
+    assert import_backup(owner, exported) == {"refuel": 1, "expense": 1, "service": 1, "duplicates": 0}
+    assert rows(db, "type, odometer", "vehicle_activities") == [("refuel", None), ("expense", None), ("service", None)]
+    assert import_backup(owner, '##Expense\n"","","",""\n')["expense"] == 0
+    assert rows(db, "odometer", "vehicles") == [(200000,)]

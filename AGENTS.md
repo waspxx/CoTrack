@@ -315,7 +315,7 @@ CoTrack leverages Google Gemini AI via the `google-genai` SDK (`from google impo
   - Electric / Plug-in Hybrid: `km/kWh`
   - E-Bikes: Tracks battery capacity (Ah / V), start/end charge percentages, and calculated kWh.
 - **Smart Reminders**: Supports single and recurring reminders (triggered by mileage or time). Automatically checks prior maintenance entries to calculate initial recurring due dates, and auto-completes/renews reminders when a matching maintenance or expense log is saved.
-- **Drivvo Bidirectional Auto-Sync (`drivvo_sync.py`)**: Automatically mirrors refuelings, expenses, maintenance, and reminders to Drivvo using plate matching (`clean_plate`) and credential caching.
+- **Drivvo Bidirectional Auto-Sync (`drivvo_sync.py`)**: Automatically mirrors refuelings, expenses, maintenance, and reminders to Drivvo using plate matching (`clean_plate`) and credential caching. Credentials are per user (Settings); those in `.env` apply only to the first registered user.
 - **Recall Campaign Checks**: Periodically queries official manufacturer recall databases (Škoda/VAG) by chassis number (VIN) via `check_vin_recall`, surfacing recall badges in the garage and mechanical certificates.
 
 ### 5. Bills, Photovoltaic & Smart Energy Tracking

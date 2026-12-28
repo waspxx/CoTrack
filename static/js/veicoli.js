@@ -2150,7 +2150,7 @@ async function importVehicleData(vehicleId, inputElement) {
             });
             const data = await response.json();
             if (response.ok && data.success) {
-                alert(`Importazione completata con successo!\nElementi importati:\nRifornimenti: ${data.count.refuel}\nSpese: ${data.count.expense}\nManutenzioni: ${data.count.service}`);
+                alert(`Importazione completata con successo!\nElementi importati:\nRifornimenti: ${data.count.refuel}\nSpese: ${data.count.expense}\nManutenzioni: ${data.count.service}\nDoppioni ignorati: ${data.count.duplicates}`);
                 await loadState();
                 populateVehicleSelectors();
                 router();
@@ -3935,7 +3935,7 @@ if (elImportCsvInput) {
                 });
                 const resData = await response.json();
                 if (response.ok && resData.success) {
-                    alert(`Importazione completata con successo! Rifornimenti: ${resData.count.refuel}, Spese: ${resData.count.expense}, Manutenzioni: ${resData.count.service}`);
+                    alert(`Importazione completata con successo! Rifornimenti: ${resData.count.refuel}, Spese: ${resData.count.expense}, Manutenzioni: ${resData.count.service}, Doppioni ignorati: ${resData.count.duplicates}`);
                     await refreshData();
                 } else {
                     alert("Errore durante l'importazione del file CSV: " + (resData.error || "Errore sconosciuto"));

@@ -237,8 +237,8 @@ def compute_summary(activity, params, invoices, expenses, payments, accruals, ye
         months_elapsed = today.month
     months_remaining = max(0, 12 - months_elapsed)
 
-    months_with_data = [by_month[f'{m:02d}'] for m in range(1, months_elapsed + 1)]
-    recent_months = [v for v in months_with_data[-3:] if v > 0]
+    # Media degli ultimi tre mesi trascorsi, compresi quelli senza incassi
+    recent_months = [by_month[f'{m:02d}'] for m in range(1, months_elapsed + 1)][-3:]
     average_monthly_recent = round(sum(recent_months) / len(recent_months), 2) if recent_months else 0.0
     average_monthly = round(revenue_relevant / months_elapsed, 2) if months_elapsed else 0.0
     required_monthly = round(threshold_remaining / months_remaining, 2) if months_remaining > 0 else 0.0

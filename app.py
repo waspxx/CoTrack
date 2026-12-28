@@ -42,7 +42,7 @@ try:
 except ImportError:
     justetf_scraping = None
 
-from drivvo_sync import drivvo_service
+from drivvo_sync import DrivvoSyncService, get_drivvo_service, hash_password
 from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
 from scraping.scrape_engine import check_vin_recall, parse_price
@@ -4526,10 +4526,42 @@ def ai_ask_tab():
 def drivvo_status():
     if 'user_id' not in session:
         return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    drivvo_service = get_drivvo_service(conn, session['user_id'])
+    conn.close()
+    configured = drivvo_service.is_configured()
     return jsonify({
-        "configured": drivvo_service.is_configured(),
-        "email": drivvo_service.email if drivvo_service.is_configured() else None
+        "configured": configured,
+        "email": drivvo_service.email if configured else None
     })
+
+@app.route('/api/drivvo/config', methods=['POST'])
+def drivvo_config():
+    if 'user_id' not in session:
+        return jsonify({"errore": _("Not authenticated")}), 401
+    data = request.json or {}
+    email = str(data.get('email') or '').strip()
+    password = str(data.get('password') or '').strip()
+    if bool(email) != bool(password):
+        return jsonify({"errore": _("Enter both Drivvo email and password, or leave both empty to remove them.")}), 400
+
+    prefix = f"user_config:{session['user_id']}:drivvo_"
+    values = [(f"{prefix}email", email), (f"{prefix}password_md5", hash_password(password) if password else '')]
+    if email:
+        service = DrivvoSyncService(email, values[1][1])
+        if service.is_configured() and not service.login():
+            return jsonify({"errore": _("Unable to sign in to Drivvo. Check email and password.")}), 400
+
+    conn = get_db_connection()
+    if email:
+        conn.executemany("INSERT OR REPLACE INTO configurations (key, value) VALUES (?, ?)", values)
+    else:
+        conn.executemany("DELETE FROM configurations WHERE key = ?", [(key,) for key, _value in values])
+    conn.commit()
+    conn.close()
+    if email:
+        return jsonify({"messaggio": _("Drivvo credentials saved successfully!")})
+    return jsonify({"messaggio": _("Drivvo credentials removed.")})
 
 # --- ROTTE RESOCONTO ANNUALE ---
 @app.route('/api/reports/annual/preview', methods=['GET'])
@@ -7686,8 +7718,21 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
     import json as _json
     lines = csv_content.splitlines()
     current_section = None
-    import_count = {"refuel": 0, "expense": 0, "service": 0}
+    import_count = {"refuel": 0, "expense": 0, "service": 0, "duplicates": 0}
     max_odometer = 0.0
+
+    def insert_activity(act_type, **fields):
+        """Inserisce l'attivita', salvo che ne esista una con tutti i campi uguali (vuoto, zero e NULL si equivalgono)."""
+        fields = {'vehicleId': vehicle_id, 'type': act_type, **fields}
+        same = ' AND '.join(f"COALESCE(NULLIF({col}, 0), '') = COALESCE(NULLIF(?, 0), '')" for col in fields)
+        if conn.execute(f"SELECT 1 FROM vehicle_activities WHERE {same}", list(fields.values())).fetchone():
+            import_count["duplicates"] += 1
+            return
+        rand_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=9))
+        act_id = f"act-{act_type}-{int(datetime.now().timestamp())}-{rand_suffix}"
+        conn.execute(f"INSERT INTO vehicle_activities (id, {', '.join(fields)}) VALUES (?{', ?' * len(fields)})",
+                     [act_id, *fields.values()])
+        import_count[act_type] += 1
 
     # Collect raw rows per section before inserting
     raw_refuels = []
@@ -7713,18 +7758,19 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
         except Exception:
             continue
 
-        if not row or row[0] == '':
+        # Il chilometraggio puo' mancare, purche' ci sia la data
+        if not row or (row[0] == '' and not any(row[1:2])):
             continue
         if 'Contachilometri' in row[0]:
             continue
 
-        odometer_val = 0.0
+        odometer_val = None if row[0] == '' else 0.0
         try:
             odometer_val = float(row[0])
         except ValueError:
             pass
 
-        if odometer_val > max_odometer:
+        if (odometer_val or 0.0) > max_odometer:
             max_odometer = odometer_val
 
         date_val = row[1] if len(row) > 1 and row[1] else datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -7753,8 +7799,6 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
 
     # --- INSERT REFUELS ---
     for (row, odometer_val, date_val) in raw_refuels:
-        rand_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=9))
-        act_id = f"act-refuel-{int(datetime.now().timestamp())}-{rand_suffix}"
         fuel_type = row[2] if len(row) > 2 else ''
         price_unit = float(row[3]) if len(row) > 3 and row[3] else 0.0
         total_cost = float(row[4]) if len(row) > 4 and row[4] else 0.0
@@ -7777,27 +7821,18 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
         reason = row[21] if len(row) > 21 else ''
         payment_method = row[22] if len(row) > 22 else ''
         notes = row[23] if len(row) > 23 else ''
-        conn.execute('''
-            INSERT INTO vehicle_activities (
-                id, vehicleId, type, date, odometer, notes,
-                fuelType, priceUnit, totalCost, liters, isFull,
-                fuel2, priceUnit2, totalCost2, liters2, isFull2,
-                fuel3, priceUnit3, totalCost3, liters3, isFull3,
-                consumption, distance, gasStation, driver, reason, paymentMethod
-            ) VALUES (?, ?, 'refuel', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ''', (
-            act_id, vehicle_id, date_val, odometer_val, notes,
-            fuel_type, price_unit, total_cost, liters, is_full,
-            fuel2, price_unit2, total_cost2, liters2, is_full2,
-            fuel3, price_unit3, total_cost3, liters3, is_full3,
-            consumption, distance, gas_station, driver, reason, payment_method
-        ))
-        import_count["refuel"] += 1
+        insert_activity(
+            'refuel',
+            date=date_val, odometer=odometer_val, notes=notes,
+            fuelType=fuel_type, priceUnit=price_unit, totalCost=total_cost, liters=liters, isFull=is_full,
+            fuel2=fuel2, priceUnit2=price_unit2, totalCost2=total_cost2, liters2=liters2, isFull2=is_full2,
+            fuel3=fuel3, priceUnit3=price_unit3, totalCost3=total_cost3, liters3=liters3, isFull3=is_full3,
+            consumption=consumption, distance=distance, gasStation=gas_station,
+            driver=driver, reason=reason, paymentMethod=payment_method,
+        )
 
     # --- INSERT EXPENSES ---
     for (row, odometer_val, date_val) in raw_expenses:
-        rand_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=9))
-        act_id = f"act-expense-{int(datetime.now().timestamp())}-{rand_suffix}"
         total_cost = float(row[2]) if len(row) > 2 and row[2] else 0.0
         category = row[3] if len(row) > 3 and row[3] else 'Altro'
         location = row[4] if len(row) > 4 else ''
@@ -7805,16 +7840,12 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
         reason = row[6] if len(row) > 6 else ''
         payment_method = row[7] if len(row) > 7 else ''
         notes = row[8] if len(row) > 8 else ''
-        conn.execute('''
-            INSERT INTO vehicle_activities (
-                id, vehicleId, type, date, odometer, notes,
-                cost, category, location, driver, reason, paymentMethod
-            ) VALUES (?, ?, 'expense', ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ''', (
-            act_id, vehicle_id, date_val, odometer_val, notes,
-            total_cost, category, location, driver, reason, payment_method
-        ))
-        import_count["expense"] += 1
+        insert_activity(
+            'expense',
+            date=date_val, odometer=odometer_val, notes=notes,
+            cost=total_cost, category=category, location=location,
+            driver=driver, reason=reason, paymentMethod=payment_method,
+        )
 
     # --- INSERT SERVICES (grouped by odometer+date) ---
     # In Drivvo each maintenance item is a separate row with the same odometer+date.
@@ -7823,6 +7854,15 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
     from collections import OrderedDict
     service_groups = OrderedDict()  # key=(odometer, date) -> group dict
     for s in raw_services:
+        if s['description'].startswith('{'):
+            # Esportazione di CoTrack: la riga e' gia' una manutenzione completa, con il dettaglio in JSON
+            insert_activity(
+                'service',
+                date=s['date'], odometer=s['odometer'], notes=s['notes'],
+                cost=s['cost'], description=s['description'],
+                provider=s['provider'], driver=s['driver'], paymentMethod=s['payment_method'],
+            )
+            continue
         key = (s['odometer'], s['date'])
         if key not in service_groups:
             service_groups[key] = {
@@ -7845,21 +7885,15 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
             g['notes'] = s['notes']
 
     for g in service_groups.values():
-        rand_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=9))
-        act_id = f"act-service-{int(datetime.now().timestamp())}-{rand_suffix}"
         total_cost = round(sum(g['items'].values()), 2)
         # Store items as JSON string (CoTrack multi-select format)
         description_json = _json.dumps(g['items'], ensure_ascii=False)
-        conn.execute('''
-            INSERT INTO vehicle_activities (
-                id, vehicleId, type, date, odometer, notes,
-                cost, description, provider, driver, paymentMethod
-            ) VALUES (?, ?, 'service', ?, ?, ?, ?, ?, ?, ?, ?)
-        ''', (
-            act_id, vehicle_id, g['date'], g['odometer'], g['notes'],
-            total_cost, description_json, g['provider'], g['driver'], g['payment_method']
-        ))
-        import_count["service"] += 1
+        insert_activity(
+            'service',
+            date=g['date'], odometer=g['odometer'], notes=g['notes'],
+            cost=total_cost, description=description_json,
+            provider=g['provider'], driver=g['driver'], paymentMethod=g['payment_method'],
+        )
 
     if max_odometer > 0:
         # Importare uno storico piu' vecchio non deve far tornare indietro il contachilometri
@@ -8313,6 +8347,7 @@ def vehicle_entries_route():
         conn.commit()
         row = conn.execute("SELECT * FROM vehicle_activities WHERE id = ?", (act_id,)).fetchone()
         row_dict = dict(row) if row else {}
+        drivvo_service = get_drivvo_service(conn, session['user_id'])
         conn.close()
         
         # Sincronizzazione automatica verso Drivvo

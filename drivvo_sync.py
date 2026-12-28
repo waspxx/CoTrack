@@ -45,8 +45,15 @@ def format_datetime(date_str: str) -> str:
     return date_str
 
 
+def hash_password(password: str) -> str:
+    """MD5 della password: e' il formato richiesto dal login di Drivvo, cosi' non serve conservarla in chiaro."""
+    return hashlib.md5(password.encode("utf-8")).hexdigest()
+
+
 class DrivvoSyncService:
-    def __init__(self):
+    def __init__(self, email: str, password_md5: str):
+        self.email = email
+        self.password_md5 = password_md5
         self._lock = threading.Lock()
         self._token = None
         self._token_expiry = 0
@@ -57,17 +64,9 @@ class DrivvoSyncService:
         self._service_types_cache = []
         self._income_types_cache = []
         
-    @property
-    def email(self) -> str:
-        return os.environ.get("DRIVVO_EMAIL", "").strip()
-        
-    @property
-    def password(self) -> str:
-        return os.environ.get("DRIVVO_PASSWORD", "").strip()
-        
     def is_configured(self) -> bool:
         enabled = os.environ.get("DRIVVO_ENABLED", "true").lower() in ("true", "1", "yes")
-        return enabled and bool(self.email) and bool(self.password)
+        return enabled and bool(self.email) and bool(self.password_md5)
 
     def _get_base_headers(self) -> dict:
         return {
@@ -89,11 +88,10 @@ class DrivvoSyncService:
                 return self._token
 
             try:
-                password_md5 = hashlib.md5(self.password.encode("utf-8")).hexdigest()
                 url = f"{BASE_URL}/autenticacao/login"
                 payload = {
                     "email": self.email,
-                    "senha": password_md5,
+                    "senha": self.password_md5,
                     "idioma": "it"
                 }
                 
@@ -611,4 +609,20 @@ class DrivvoSyncService:
         t.start()
 
 
-drivvo_service = DrivvoSyncService()
+_services = {}
+
+
+def get_drivvo_service(conn, user_id) -> DrivvoSyncService:
+    """Servizio con le credenziali dell'utente. Quelle in .env valgono solo per il primo utente registrato."""
+    prefix = f"user_config:{user_id}:drivvo_"
+    saved = dict(conn.execute(
+        "SELECT key, value FROM configurations WHERE key IN (?, ?)", (f"{prefix}email", f"{prefix}password_md5")
+    ).fetchall())
+    email, password_md5 = saved.get(f"{prefix}email"), saved.get(f"{prefix}password_md5")
+    if not (email and password_md5):
+        email = password_md5 = ""
+        env_password = os.environ.get("DRIVVO_PASSWORD", "").strip()
+        if env_password and user_id == conn.execute("SELECT MIN(id) FROM users").fetchone()[0]:
+            email, password_md5 = os.environ.get("DRIVVO_EMAIL", "").strip(), hash_password(env_password)
+    # Un'istanza per account, per riusare token e cataloghi gia' scaricati
+    return _services.setdefault((email, password_md5), DrivvoSyncService(email, password_md5))

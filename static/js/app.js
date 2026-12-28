@@ -6846,6 +6846,7 @@ window.caricaDatiSettings = function() {
     }
 
     caricaStatoBudgetBakers();
+    caricaStatoDrivvo();
     caricaWalletTriggers();
     if (typeof window.caricaImpostazioniNotificheEmail === 'function') {
         window.caricaImpostazioniNotificheEmail();
@@ -7023,6 +7024,46 @@ async function salvaConfigBudgetBakers() {
     } catch (e) {
         console.error("Errore salvataggio token BudgetBakers:", e);
         alert("Errore di connessione durante il salvataggio del token.");
+    }
+}
+
+async function caricaStatoDrivvo() {
+    const badge = document.getElementById('settings-drivvo-status-badge');
+    const info = document.getElementById('settings-drivvo-info');
+    if (!badge || !info) return;
+    try {
+        const res = await fetch('/api/drivvo/status');
+        if (!res.ok) return;
+        const data = await res.json();
+        const isIt = document.documentElement.lang === 'it';
+        badge.innerText = data.configured ? (isIt ? '🟢 Configurato' : '🟢 Configured') : (isIt ? '⚪ Non configurato' : '⚪ Not configured');
+        badge.style.backgroundColor = data.configured ? '#d1e7dd' : '#f8d7da';
+        badge.style.color = data.configured ? '#0f5132' : '#842029';
+        info.innerText = data.configured ? (isIt ? 'Account attivo: ' : 'Active account: ') + data.email : '';
+    } catch (e) {
+        console.error("Errore verifica stato Drivvo:", e);
+    }
+}
+
+async function salvaCredenzialiDrivvo() {
+    const email = document.getElementById('settings-drivvo-email');
+    const password = document.getElementById('settings-drivvo-password');
+    try {
+        const res = await fetch('/api/drivvo/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email.value.trim(), password: password.value })
+        });
+        const data = await res.json();
+        alert(data.messaggio || data.errore);
+        if (res.ok) {
+            email.value = '';
+            password.value = '';
+            caricaStatoDrivvo();
+        }
+    } catch (e) {
+        console.error("Errore salvataggio credenziali Drivvo:", e);
+        alert("Errore di connessione.");
     }
 }
 

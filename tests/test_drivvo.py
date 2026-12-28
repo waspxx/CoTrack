@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from drivvo_sync import DrivvoSyncService
+from drivvo_sync import DrivvoSyncService, get_drivvo_service, hash_password
 from helpers import Reply
 
 VEHICLES = [{"id_veiculo": 7, "placa": "AB-123 CD", "marca": "Marca", "modelo": "Modello", "nome": "Auto"},
@@ -18,9 +18,8 @@ CATALOG = {
 @pytest.fixture
 def drivvo(monkeypatch):
     """Servizio nuovo per ogni test, con le richieste registrate in .sent e risposte forzabili in .override."""
-    for name, value in (("ENABLED", "true"), ("EMAIL", "a@example.com"), ("PASSWORD", "segreta")):
-        monkeypatch.setenv(f"DRIVVO_{name}", value)
-    service = DrivvoSyncService()
+    monkeypatch.setenv("DRIVVO_ENABLED", "true")
+    service = DrivvoSyncService("a@example.com", hash_password("segreta"))
     service.sent, service.override, service.logins = [], {}, 0
 
     def reply(method, url, payload=None):
@@ -127,3 +126,46 @@ def test_unknown_vehicle_or_type_is_skipped(drivvo):
     assert drivvo.sync_activity({"type": "refuel"}, plate="XX000XX") is None
     assert drivvo.sync_activity({"type": "altro"}, plate="AB123CD") is None
     assert drivvo.sent == []
+
+
+def login_as(client, user_id):
+    with client.session_transaction() as session:
+        session["user_id"] = user_id
+
+
+def test_credentials_are_per_user(drivvo, owner, db, monkeypatch):
+    monkeypatch.setenv("DRIVVO_EMAIL", "env@example.com")
+    monkeypatch.setenv("DRIVVO_PASSWORD", "env")
+    db.execute("INSERT INTO users (id, username, password_hash) VALUES (2, 'b@example.com', 'x')")
+    db.commit()
+    status = lambda: owner.get("/api/drivvo/status").json
+
+    assert status() == {"configured": True, "email": "env@example.com"}  # .env vale per il primo utente
+    login_as(owner, 2)
+    assert status() == {"configured": False, "email": None}
+    assert owner.post("/api/drivvo/config", json={"email": "b@example.com", "password": "mia"}).status_code == 200
+    assert status() == {"configured": True, "email": "b@example.com"}
+    assert get_drivvo_service(db, 2).password_md5 == hash_password("mia")
+    assert "mia" not in [r["value"] for r in db.execute("SELECT value FROM configurations")]
+    login_as(owner, 1)
+    assert status()["email"] == "env@example.com"
+
+    login_as(owner, 2)
+    assert owner.post("/api/drivvo/config", json={"email": "", "password": ""}).status_code == 200
+    assert status()["configured"] is False
+
+
+@pytest.mark.parametrize("body", [{"email": "b@example.com"}, {"password": "x"}, {"email": "b@example.com", "password": "errata"}])
+def test_invalid_credentials_are_not_saved(drivvo, owner, db, body):
+    drivvo.override["/autenticacao/login"] = Reply({}, 401)
+    assert owner.post("/api/drivvo/config", json=body).status_code == 400
+    assert db.execute("SELECT COUNT(*) FROM configurations WHERE key LIKE '%drivvo%'").fetchone()[0] == 0
+
+
+def test_new_activity_uses_the_users_account(drivvo, owner, monkeypatch):
+    used = []
+    monkeypatch.setattr(DrivvoSyncService, "sync_activity_async", lambda self, entry, **kw: used.append((self.email, entry["id"])))
+    owner.post("/api/drivvo/config", json={"email": "mio@example.com", "password": "x"})
+    entry = {"garage_id": 1, "id": "act-1", "vehicleId": "v1", "type": "expense", "date": "2025-01-10", "cost": 5}
+    assert owner.post("/api/vehicle-entries", json=entry).status_code == 201
+    assert used == [("mio@example.com", "act-1")]

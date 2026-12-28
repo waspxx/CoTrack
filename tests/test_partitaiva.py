@@ -96,6 +96,12 @@ def test_projection_uses_last_three_months():
     assert result["projection"] == 28000
 
 
+def test_projection_counts_months_without_revenue():
+    result = summary(invoices=[invoice(3000, collected="2025-05-10")])["thresholds"]
+    assert result["average_monthly_recent"] == 1000  # aprile e giugno a zero
+    assert result["projection"] == 9000
+
+
 def test_advances_and_balance():
     advance = {"data": "2025-06-30", "tipo": "imposta_sostitutiva", "periodo": "acconto", "stato": "pagato",
                "importo": 500}
