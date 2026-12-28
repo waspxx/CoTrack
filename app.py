@@ -45,7 +45,7 @@ except ImportError:
 from drivvo_sync import drivvo_service
 from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
-from scraping.scrape_engine import check_vin_recall
+from scraping.scrape_engine import check_vin_recall, parse_price
 from annual_report import get_annual_report_data, render_annual_report_html, send_annual_report_email
 from partitaiva import (
     PARAM_DEFS, PAYMENT_TYPES, REGIMES,
@@ -1421,6 +1421,9 @@ def markdown_to_html(md_text):
     html = '\n'.join(lines)
     html = html.replace('\n', '<br>')
     return html
+
+# Importo con due decimali e migliaia opzionali (350,00 - 1.234,56 - 1,234.56); esclude le date 15.03.2025
+MONEY_PATTERN = r'(?<![\d.,])(?:\d{1,3}(?:[.,]\d{3})+|\d+)[.,]\d{2}(?![.,]?\d)'
 
 def strip_markdown_fences(text):
     """Rimuove i blocchi di codice markdown (es. ```json ... ``` o ```markdown ... ```)."""
@@ -5235,7 +5238,7 @@ def import_custom_csv():
             totale = abs(raw_total)
 
             if (not col_total or totale == 0.0) and qty > 0 and prezzo > 0:
-                totale = (prezzo * qty) - commissioni
+                totale = (prezzo * qty) + (commissioni if tipo == 'Buy' else -commissioni)
                 
             if (not col_price or prezzo == 0.0) and qty > 0 and totale > 0:
                 prezzo = totale / qty
@@ -6129,7 +6132,7 @@ def import_wallet_csv():
                         parsed_rows += 1
                         continue
                         
-                    records.append((wallet_id, account, category, currency, amount, data_op, note, t_type))
+                    records.append((wallet_id, account, category, currency, amount, data_op, note, t_type, get_macro_category(category)))
                     esistenti_set.add(record_tuple)
                     parsed_rows += 1
             else:
@@ -7859,7 +7862,8 @@ def parse_and_insert_csv(conn, vehicle_id, csv_content):
         import_count["service"] += 1
 
     if max_odometer > 0:
-        conn.execute("UPDATE vehicles SET odometer = ? WHERE id = ?", (max_odometer, vehicle_id))
+        # Importare uno storico piu' vecchio non deve far tornare indietro il contachilometri
+        conn.execute("UPDATE vehicles SET odometer = MAX(COALESCE(odometer, 0), ?) WHERE id = ?", (max_odometer, vehicle_id))
         
     return import_count
 
@@ -9053,24 +9057,20 @@ def parse_statement_pdf():
             lines = text.split('\n')
             for line in lines:
                 date_match = re.search(r'(\d{2})[/\.-](\d{2})[/\.-](\d{4})', line)
-                money_matches = re.findall(r'([-+]?\s*\d+[\.,]\d{2})', line)
+                money_matches = re.findall(MONEY_PATTERN, line)
                 if date_match and money_matches:
                     day, month, year = date_match.groups()
                     iso_date = f"{year}-{month}-{day}"
                     for m in money_matches:
-                        cleaned = m.replace(' ', '').replace('€', '').replace(',', '.')
-                        try:
-                            val = abs(float(cleaned))
-                            if val > 0:
-                                transactions.append({
-                                    "date": iso_date,
-                                    "amount": val,
-                                    "type": "regular",
-                                    "notes": f"Rilevato: {line.strip()[:40]}"
-                                })
-                                break
-                        except ValueError:
-                            pass
+                        val = parse_price(m)
+                        if val > 0:
+                            transactions.append({
+                                "date": iso_date,
+                                "amount": val,
+                                "type": "regular",
+                                "notes": f"Rilevato: {line.strip()[:40]}"
+                            })
+                            break
             return jsonify({"transactions": transactions, "method": "regex_fallback"})
 
         if not get_available_ai_providers():
@@ -9107,6 +9107,9 @@ def parse_statement_pdf():
         try:
             import json
             transactions = json.loads(resp_text.strip())
+            if isinstance(transactions, dict):
+                # In modalita' JSON alcuni modelli racchiudono l'elenco in un oggetto
+                transactions = next(v for v in transactions.values() if isinstance(v, list))
             return jsonify({
                 "transactions": transactions,
                 "method": res.get('provider') or "ai",
@@ -10218,20 +10221,17 @@ def parse_pension_pdf():
             
             for line in pdf_text.split('\n'):
                 if re.search(r'\b(tfr|trattamento\s+fine\s+rapporto)\b', line, re.I):
-                    m = re.search(r'(\d+[\.,]\d{2})', line)
+                    m = re.search(MONEY_PATTERN, line)
                     if m:
-                        try: t_tfr = clean_float(m.group(1))
-                        except: pass
+                        t_tfr = parse_price(m.group(0))
                 if re.search(r'\b(contrib\S*\s+dip\S*|lavoratore|aderente|c/dip\S*|quota\s+aderente)\b', line, re.I):
-                    m = re.search(r'(\d+[\.,]\d{2})', line)
+                    m = re.search(MONEY_PATTERN, line)
                     if m:
-                        try: wc = clean_float(m.group(1))
-                        except: pass
+                        wc = parse_price(m.group(0))
                 if re.search(r'\b(contrib\S*\s+az\S*|azienda|datore|c/az\S*|quota\s+datore)\b', line, re.I):
-                    m = re.search(r'(\d+[\.,]\d{2})', line)
+                    m = re.search(MONEY_PATTERN, line)
                     if m:
-                        try: ec = clean_float(m.group(1))
-                        except: pass
+                        ec = parse_price(m.group(0))
                         
             return jsonify({
                 "type": "payslip",
@@ -10379,14 +10379,7 @@ def import_custom_salaries_csv():
                 continue
                 
             def parse_float(val):
-                if not val: return 0.0
-                val = str(val).replace('€', '').replace('$', '').strip()
-                if '.' in val and ',' in val:
-                    val = val.replace('.', '').replace(',', '.')
-                elif ',' in val:
-                    val = val.replace(',', '.')
-                try: return float(val)
-                except: return 0.0
+                return parse_price(str(val or ''))
 
             gross = parse_float(row.get(mapping.get('gross')))
             net = parse_float(row.get(mapping.get('net')))
@@ -10485,14 +10478,7 @@ def import_custom_pension_csv():
                 continue
                 
             def parse_float(val):
-                if not val: return 0.0
-                val = str(val).replace('€', '').replace('$', '').strip()
-                if '.' in val and ',' in val:
-                    val = val.replace('.', '').replace(',', '.')
-                elif ',' in val:
-                    val = val.replace(',', '.')
-                try: return float(val)
-                except: return 0.0
+                return parse_price(str(val or ''))
 
             tfr = parse_float(row.get(mapping.get('tfr')))
             worker_contrib = parse_float(row.get(mapping.get('worker_contrib')))

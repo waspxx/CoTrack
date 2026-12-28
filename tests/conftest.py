@@ -64,3 +64,25 @@ def db():
 @pytest.fixture
 def client():
     return cotrack.app.test_client()
+
+
+@pytest.fixture
+def owner(client, db):
+    """Client autenticato come utente 1, proprietario di un contenitore per ogni sezione."""
+    db.executescript("""
+        INSERT INTO users (id, username, password_hash) VALUES (1, 'a@example.com', 'x');
+        INSERT INTO portfolios (id, user_id, name) VALUES (1, 1, 'p');
+        INSERT INTO wallets (id, user_id, name) VALUES (1, 1, 'w');
+        INSERT INTO bills_profiles (id, user_id, name) VALUES (1, 1, 'b');
+        INSERT INTO garages (id, user_id, name) VALUES (1, 1, 'g');
+        INSERT INTO vehicles (id, brand, model, type, garage_id, odometer) VALUES ('v1', 'Marca', 'Modello', 'car', 1, 200000);
+        INSERT INTO loans (id, name, principal, interest_rate, term_months, start_date, user_id)
+            VALUES ('l1', 'mutuo', 1000, 1, 12, '2025-01-01', 1);
+        INSERT INTO salary_groups (id, name, user_id) VALUES (1, 's', 1);
+        INSERT INTO pension_fund_groups (id, name, user_id) VALUES (1, 'pg', 1);
+        INSERT INTO pension_funds (id, pension_fund_group_id, name) VALUES ('f1', 1, 'fondo');
+        INSERT INTO pension_fund_compartments (id, fund_id, name) VALUES ('c1', 'f1', 'Garantito');
+    """)
+    with client.session_transaction() as session:
+        session["user_id"] = 1
+    return client

@@ -86,7 +86,8 @@ class BudgetBakersSyncService:
         """
         Scarica tutti i record di BudgetBakers nell'intervallo [start_date, end_date].
         start_date e end_date in formato YYYY-MM-DD.
-        Gestisce la paginazione automatica.
+        Gestisce la paginazione automatica. Solleva RuntimeError se una pagina non e' disponibile,
+        per non presentare come completa una sincronizzazione parziale.
         """
         headers = self._get_headers(token)
         all_records = []
@@ -99,7 +100,7 @@ class BudgetBakersSyncService:
                 resp = requests.get(url, headers=headers, timeout=20)
                 if resp.status_code != 200:
                     logger.error(f"Errore fetch records (status {resp.status_code}): {resp.text}")
-                    break
+                    raise RuntimeError(f"BudgetBakers ha risposto con HTTP {resp.status_code}.")
 
                 data = resp.json()
                 records = data.get('records', []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
@@ -112,9 +113,9 @@ class BudgetBakersSyncService:
                     break
 
                 offset += limit
-            except Exception as e:
+            except (requests.RequestException, ValueError) as e:
                 logger.error(f"Eccezione durante fetch records: {e}")
-                break
+                raise RuntimeError("BudgetBakers non raggiungibile o risposta non valida.") from e
 
         return all_records
 
@@ -147,7 +148,10 @@ class BudgetBakersSyncService:
         accounts_map = self.fetch_accounts(token)
         categories_map = self.fetch_categories(token)
 
-        records = self.fetch_records_for_period(token, start_date, end_date)
+        try:
+            records = self.fetch_records_for_period(token, start_date, end_date)
+        except RuntimeError as e:
+            return {"success": False, "error": str(e)}
         logger.info(f"Scaricati {len(records)} record da BudgetBakers.")
 
         # Recupera categorie esistenti nel wallet di CoTrack per normalizzare il case
@@ -546,15 +550,17 @@ def execute_wallet_triggers(conn, user_id, records):
                         vehicle_id = v_row['id'] if isinstance(v_row, dict) or hasattr(v_row, '__getitem__') else v_row[0]
 
                 if vehicle_id:
+                    act_type = t_cfg.get('activity_type', 'expense')
+                    # Il costo dei rifornimenti sta in totalCost, quello delle altre attivita' in cost
+                    cost_col = 'totalCost' if act_type == 'refuel' else 'cost'
                     exist_act = conn.execute(
-                        "SELECT id FROM vehicle_activities WHERE vehicleId = ? AND date = ? AND totalCost = ?",
+                        f"SELECT id FROM vehicle_activities WHERE vehicleId = ? AND date = ? AND {cost_col} = ?",
                         (vehicle_id, iso_date, amount_val)
                     ).fetchone()
                     if not exist_act:
                         act_id = f"act-{int(time.time()*1000)}-{random.randint(1000, 9999)}"
-                        act_type = t_cfg.get('activity_type', 'expense')
                         conn.execute(
-                            "INSERT INTO vehicle_activities (id, vehicleId, type, date, totalCost, notes) VALUES (?, ?, ?, ?, ?, ?)",
+                            f"INSERT INTO vehicle_activities (id, vehicleId, type, date, {cost_col}, notes) VALUES (?, ?, ?, ?, ?, ?)",
                             (act_id, vehicle_id, act_type, iso_date, amount_val, note_str or trg_name)
                         )
                         logger.info(f"Trigger Wallet '{trg_name}' eseguito: attività veicolo {vehicle_id} per importo {amount_val} data {iso_date}")
