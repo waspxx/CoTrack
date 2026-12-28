@@ -1593,16 +1593,49 @@ def execute_ai_completion(prompt, user_id=None, system_instruction=None, json_mo
         "error": f"Provider AI non riconosciuto: {provider}"
     }
 
-AI_SQL_TABLES = {
-    'bills', 'bills_appliance_consumptions', 'bills_appliances', 'bills_profiles', 'bills_solar_incentives',
-    'drivvo_activities', 'drivvo_vehicles', 'garages', 'loan_groups', 'loan_payments', 'loans',
-    'pension_contributions', 'pension_fund_compartments', 'pension_fund_groups', 'pension_fund_prices',
-    'pension_funds', 'portfolios', 'price_history', 'salaries', 'salary_events', 'salary_groups', 'saldi_conto',
-    'piva_accruals', 'piva_activities', 'piva_deadlines', 'piva_expenses', 'piva_groups', 'piva_invoices',
-    'piva_params', 'piva_payments',
-    'transactions', 'vehicle_activities', 'vehicles', 'wallet_account_config', 'wallet_events', 'wallet_transactions',
-    'wallet_triggers', 'wallets',
+# Tabelle interrogabili dall'AI -> (colonna, tabella padre) che ne determina il proprietario.
+# I padri precedono i figli; None = dati di mercato comuni a tutti gli utenti.
+# Una tabella senza proprietario ricostruibile (es. saldi_conto) non va esposta.
+AI_SQL_SCOPES = {
+    'portfolios': ('user_id', 'users'),
+    'transactions': ('portfolio_id', 'portfolios'),
+    'price_history': None,
+    'wallets': ('user_id', 'users'),
+    'wallet_transactions': ('wallet_id', 'wallets'),
+    'wallet_account_config': ('wallet_id', 'wallets'),
+    'wallet_events': ('wallet_id', 'wallets'),
+    'wallet_triggers': ('user_id', 'users'),
+    'bills_profiles': ('user_id', 'users'),
+    'bills': ('bills_id', 'bills_profiles'),
+    'bills_appliances': ('bills_id', 'bills_profiles'),
+    'bills_appliance_consumptions': ('bills_id', 'bills_profiles'),
+    'bills_solar_incentives': ('bills_id', 'bills_profiles'),
+    'garages': ('user_id', 'users'),
+    'vehicles': ('garage_id', 'garages'),
+    'vehicle_activities': ('vehicleId', 'vehicles'),
+    'drivvo_vehicles': ('portfolio_id', 'portfolios'),
+    'drivvo_activities': ('vehicleId', 'drivvo_vehicles'),
+    'loan_groups': ('user_id', 'users'),
+    'loans': ('user_id', 'users'),
+    'loan_payments': ('loan_id', 'loans'),
+    'salary_groups': ('user_id', 'users'),
+    'salaries': ('salary_group_id', 'salary_groups'),
+    'salary_events': ('salary_group_id', 'salary_groups'),
+    'pension_fund_groups': ('user_id', 'users'),
+    'pension_funds': ('pension_fund_group_id', 'pension_fund_groups'),
+    'pension_contributions': ('fund_id', 'pension_funds'),
+    'pension_fund_compartments': ('fund_id', 'pension_funds'),
+    'pension_fund_prices': ('compartment_id', 'pension_fund_compartments'),
+    'piva_groups': ('user_id', 'users'),
+    'piva_activities': ('piva_group_id', 'piva_groups'),
+    'piva_accruals': ('activity_id', 'piva_activities'),
+    'piva_deadlines': ('activity_id', 'piva_activities'),
+    'piva_expenses': ('activity_id', 'piva_activities'),
+    'piva_invoices': ('activity_id', 'piva_activities'),
+    'piva_params': ('activity_id', 'piva_activities'),
+    'piva_payments': ('activity_id', 'piva_activities'),
 }
+AI_SQL_TABLES = set(AI_SQL_SCOPES)
 
 AI_SQL_MAX_ROWS = 200
 AI_SQL_MAX_ITERATIONS = 4
@@ -1763,19 +1796,46 @@ def validate_ai_sql(sql):
 
 
 def _ai_sql_authorizer(action, arg1, arg2, db_name, source):
-    """Consente solo letture dalle tabelle ammesse: e' SQLite a risolvere i nomi, quindi non e' aggirabile con la sintassi."""
-    if action == sqlite3.SQLITE_READ:
-        return sqlite3.SQLITE_OK if arg1.lower() in AI_SQL_TABLES else sqlite3.SQLITE_DENY
-    if action in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE):
-        return sqlite3.SQLITE_OK
-    return sqlite3.SQLITE_DENY
+    """Consente solo la lettura: niente ATTACH, PRAGMA o scritture, qualunque sia la sintassi usata."""
+    allowed = (sqlite3.SQLITE_READ, sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE)
+    return sqlite3.SQLITE_OK if action in allowed else sqlite3.SQLITE_DENY
+
+
+def _open_ai_sql_db(user_id):
+    """
+    Copia in un DB in memoria le sole righe dell'utente e lo restituisce, scollegato dal DB reale:
+    la query dell'AI non puo' raggiungere dati altrui perche' non sono presenti.
+    """
+    conn = sqlite3.connect(':memory:', uri=True)
+    try:
+        conn.execute("ATTACH DATABASE ? AS src", (f"file:{os.path.abspath(DATABASE_PATH)}?mode=ro",))
+        existing = {r[0] for r in conn.execute("SELECT name FROM src.sqlite_master WHERE type = 'table'")}
+        for table, scope in AI_SQL_SCOPES.items():
+            # Le tabelle drivvo_* esistono solo nei database meno recenti
+            if table not in existing:
+                continue
+            # Nomi di tabelle e colonne arrivano solo da AI_SQL_SCOPES, mai dall'esterno
+            query, params = f"CREATE TABLE main.{table} AS SELECT * FROM src.{table}", ()
+            if scope:
+                column, parent = scope
+                if parent == 'users':
+                    query, params = f"{query} WHERE {column} = ?", (user_id,)
+                else:
+                    query = f"{query} WHERE {column} IN (SELECT id FROM main.{parent})"
+            conn.execute(query, params)
+        conn.commit()
+        conn.execute("DETACH DATABASE src")
+        conn.set_authorizer(_ai_sql_authorizer)
+        return conn
+    except Exception:
+        conn.close()
+        raise
 
 
 def run_ai_sql(sql, user_id):
     """
-    Esegue una query validata su una connessione in sola lettura.
-    Restituisce (righe, colonne, errore). user_id non viene usato per filtrare:
-    il DB attuale e' mono-utente e le tabelle non espongono dati di altri utenti.
+    Esegue una query validata sui soli dati dell'utente.
+    Restituisce (righe, colonne, errore).
     """
     normalized, error = validate_ai_sql(sql)
     if error:
@@ -1786,10 +1846,8 @@ def run_ai_sql(sql, user_id):
 
     conn = None
     try:
-        conn = sqlite3.connect(f"file:{os.path.abspath(DATABASE_PATH)}?mode=ro", uri=True)
+        conn = _open_ai_sql_db(user_id)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA query_only = ON")
-        conn.set_authorizer(_ai_sql_authorizer)
         # Interrompe le query troppo lunghe invece di occupare un thread a tempo indefinito.
         deadline = time.monotonic() + 5.0
         conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10000)
