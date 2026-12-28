@@ -1762,6 +1762,15 @@ def validate_ai_sql(sql):
     return normalized, None
 
 
+def _ai_sql_authorizer(action, arg1, arg2, db_name, source):
+    """Consente solo letture dalle tabelle ammesse: e' SQLite a risolvere i nomi, quindi non e' aggirabile con la sintassi."""
+    if action == sqlite3.SQLITE_READ:
+        return sqlite3.SQLITE_OK if arg1.lower() in AI_SQL_TABLES else sqlite3.SQLITE_DENY
+    if action in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE):
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
 def run_ai_sql(sql, user_id):
     """
     Esegue una query validata su una connessione in sola lettura.
@@ -1780,6 +1789,7 @@ def run_ai_sql(sql, user_id):
         conn = sqlite3.connect(f"file:{os.path.abspath(DATABASE_PATH)}?mode=ro", uri=True)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA query_only = ON")
+        conn.set_authorizer(_ai_sql_authorizer)
         # Interrompe le query troppo lunghe invece di occupare un thread a tempo indefinito.
         deadline = time.monotonic() + 5.0
         conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10000)
