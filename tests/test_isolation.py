@@ -33,3 +33,9 @@ def test_register_and_login(client):
     assert client.post("/api/auth/login", json={**credentials, "password": "no"}).status_code == 401
     assert client.post("/api/auth/login", json=credentials).status_code == 200
     assert client.get("/api/wallet/categories").status_code == 200
+
+
+@pytest.mark.parametrize("language", ["it", "en"])
+def test_home_page_renders(client, language):
+    response = client.get("/", headers={"Accept-Language": language})
+    assert response.status_code == 200 and "tab-panoramica" in response.get_data(as_text=True)

@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-from wallet_taxonomy import get_category_group
+from wallet_taxonomy import TAX_RETURN_CATEGORIES, get_category_group
 
 # Stessa regola del tab Wallet (app.js) per riconoscere i movimenti tra conti
 TRANSFER_RE = re.compile(r'transfer|trasferiment|trasferisci|preleva|giroconto')
@@ -450,6 +450,112 @@ def get_cash_accounts(conn, user_id):
 
 def get_account_balance(account, target_date):
     return account['initial_balance'] + sum(amount for date, amount in account['movements'] if date <= target_date)
+
+
+def get_net_worth_history(conn, user_id, active_tabs):
+    """
+    Patrimonio netto a fine mese (a oggi per il mese in corso): liquidità + investimenti + fondi pensione - debiti.
+    Come nel report annuale, le sezioni nascoste restano fuori.
+    """
+    today = datetime.now().strftime('%Y-%m-%d')
+    accounts = get_cash_accounts(conn, user_id) if active_tabs.get('tab_wallet_active', True) else []
+    cash = [a for a in accounts if a['included']]
+    cash_dates = sorted(date for a in cash for date, amount in a['movements'])
+    portfolios, tickers, loans, pensions = [], [], [], []
+    starts = cash_dates[:1]
+    if active_tabs.get('tab_investimenti_active', True):
+        txs = conn.execute("SELECT t.* FROM transactions t JOIN portfolios p ON t.portfolio_id = p.id WHERE p.user_id = ? ORDER BY t.date",
+                           (user_id,)).fetchall()
+        portfolios = sorted({t['portfolio_id'] for t in txs})
+        tickers = sorted({(t['ticker'] or t['asset_name']).strip().upper() for t in txs})
+        starts += [t['date'] for t in txs[:1]]
+    if active_tabs.get('tab_prestiti_active', True):
+        loans = [(l, get_loan_schedule(conn, l)) for l in conn.execute("SELECT * FROM loans WHERE user_id = ?", (user_id,)).fetchall()]
+        starts += [l['start_date'] for l, _ in loans if l['start_date']]
+    if active_tabs.get('tab_fondopensione_active', True):
+        funds = conn.execute("SELECT pf.id FROM pension_funds pf JOIN pension_fund_groups g ON pf.pension_fund_group_id = g.id WHERE g.user_id = ?",
+                             (user_id,)).fetchall()
+        pensions = [get_pension_fund_history(conn, f['id']) for f in funds]
+        starts += [h['trend_months'][0] for h in pensions if h['trend_months']]
+
+    result = {'months': [], 'cash': [], 'investments': [], 'pension': [], 'debt': [], 'net_worth': []}
+    year, month = map(int, min(starts, default=today)[:7].split('-'))
+    while f"{year}-{month:02d}" <= today[:7]:
+        key = f"{year}-{month:02d}"
+        target_date = min(f"{key}-31", today)
+        values = {
+            'cash': sum(get_account_balance(a, target_date) for a in cash),
+            'investments': sum(get_portfolio_value(conn, p, target_date)[1] for p in portfolios),
+            'pension': sum(get_pension_value(h, key) for h in pensions),
+            'debt': sum(get_remaining_debt(l, schedule, target_date) for l, schedule in loans),
+        }
+        values['net_worth'] = values['cash'] + values['investments'] + values['pension'] - values['debt']
+        result['months'].append(key)
+        for name, value in values.items():
+            result[name].append(round(value, 2))
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+
+    # Data dell'ultimo dato disponibile per sezione: i movimenti bancari possono arrivare con un mese di ritardo
+    price_date = None
+    if tickers:
+        marks = ','.join('?' * len(tickers))
+        price_date = conn.execute(f"SELECT MAX(date) FROM price_history WHERE ticker IN ({marks})", tickers).fetchone()[0]
+    result['updated'] = {
+        'cash': cash_dates[-1] if cash_dates else None,
+        'investments': price_date,
+        'pension': max((d['latest_date'] for h in pensions for d in h['current_price_details'] if d['latest_date']), default=None),
+        'debt': today if loans else None,
+    }
+    result['accounts'] = [
+        {'wallet_id': a['wallet_id'], 'wallet': a['wallet'], 'account': a['account'], 'included': a['included'],
+         'balance': round(get_account_balance(a, today), 2)}
+        for a in sorted(accounts, key=lambda a: (a['wallet'], a['account'].lower()))
+    ]
+    return result
+
+
+def get_tax_return_summary(conn, user_id, year):
+    """
+    Voci da verificare per il 730 dell'anno d'imposta indicato. 'benefit' è la detrazione del 19% stimata, oppure None
+    se dipende da dati che l'app non ha (numero di figli, contributi già dedotti in busta paga).
+    """
+    today = datetime.now().strftime('%Y-%m-%d')
+    lines = {category.lower(): key for key, categories in TAX_RETURN_CATEGORIES.items() for category in categories}
+    expenses = {key: [] for key in TAX_RETURN_CATEGORIES}
+    for t in conn.execute('''
+        SELECT t.date, t.category, t.account, t.note, t.amount, t.type
+        FROM wallet_transactions t JOIN wallets w ON t.wallet_id = w.id
+        WHERE w.user_id = ? AND t.date LIKE ? AND t.type IN ('Expense', 'Income') ORDER BY t.date
+    ''', (user_id, f"{year}-%")):
+        key = lines.get((t['category'] or '').strip().lower())
+        if key:
+            # Un'entrata nella stessa categoria è un rimborso: riduce la spesa
+            amount = abs(t['amount'] or 0.0) * (1 if t['type'] == 'Expense' else -1)
+            expenses[key].append({'date': t['date'], 'category': t['category'], 'account': t['account'] or '',
+                                  'note': t['note'] or '', 'amount': round(amount, 2)})
+
+    limits = {'medical': 129.11, 'education': 1000.0 if year >= 2025 else 800.0, 'sport': 210.0}
+    items = []
+    for key, transactions in expenses.items():
+        amount = round(sum(t['amount'] for t in transactions), 2)
+        benefit = round(max(0.0, amount - limits[key]) * 0.19, 2) if key == 'medical' else None
+        items.append({'key': key, 'name': '', 'amount': amount, 'limit': limits[key], 'benefit': benefit, 'transactions': transactions})
+
+    for loan in conn.execute("SELECT * FROM loans WHERE user_id = ?", (user_id,)).fetchall():
+        interest = round(sum(s['interest'] for s in get_loan_schedule(conn, loan) if s['date'].startswith(f"{year}-") and s['date'] <= today), 2)
+        if interest:
+            items.append({'key': 'mortgage', 'name': loan['name'], 'amount': interest, 'limit': 4000.0,
+                          'benefit': round(min(4000.0, interest) * 0.19, 2), 'transactions': []})
+
+    for fund in conn.execute('''
+        SELECT pf.name, SUM(c.worker_contrib + c.employer_contrib) AS amount FROM pension_contributions c
+        JOIN pension_funds pf ON c.fund_id = pf.id JOIN pension_fund_groups g ON pf.pension_fund_group_id = g.id
+        WHERE g.user_id = ? AND c.month LIKE ? GROUP BY pf.id ORDER BY pf.name
+    ''', (user_id, f"{year}-%")).fetchall():
+        if fund['amount']:
+            items.append({'key': 'pension', 'name': fund['name'], 'amount': round(fund['amount'], 2),
+                          'limit': get_pension_deductible_limit(year), 'benefit': None, 'transactions': []})
+    return {'year': year, 'items': items}
 
 
 def get_annual_report_data(conn, user_id, year, include_prev=True):

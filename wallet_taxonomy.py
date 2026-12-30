@@ -107,6 +107,14 @@ WALLET_TAXONOMY = {
     ]
 }
 
+# Subcategories that may qualify for the Italian 730 tax return, by deduction type
+TAX_RETURN_CATEGORIES = {
+    "medical": ["Farmacia", "Assistenza sanitaria adulti", "Salute figli"],
+    "education": ["Scuola", "Istruzione adulti"],
+    "sport": ["Sport e svago figli"]
+}
+
+
 def _iter_subcategories(subs):
     """Yield (subcategory, children) pairs for both plain strings and nested dicts."""
     for sub in subs:

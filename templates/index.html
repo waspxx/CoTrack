@@ -27,6 +27,7 @@
         {% include 'components/tabs.html' %}
 
 
+        {% include 'components/tab_panoramica.html' %}
         {% include 'components/tab_investimenti.html' %}
 
 
@@ -51,6 +52,12 @@
             singleBonds: {{ _('Single Bonds') | tojson }},
             gold: {{ _('Gold') | tojson }},
             cash: {{ _('Cash') | tojson }},
+            netWorth: {{ _('Net Worth') | tojson }},
+            investments: {{ _('Investments') | tojson }},
+            pensionFund: {{ _('Pension Fund') | tojson }},
+            debts: {{ _('Debts') | tojson }},
+            updatedTo: {{ _('Data up to') | tojson }},
+            in12Months: {{ _('in 12 months') | tojson }},
             undefinedAsset: {{ _('Undefined') | tojson }},
             deleteTransaction: {{ _('Delete transaction') | tojson }},
             liveUpdate: {{ _('Live update...') | tojson }},
@@ -140,11 +147,12 @@
     </div>
 
     <!-- JAVASCRIPT -->
-    <script src="{{ url_for('static', filename='js/app.js') }}?v=1.0.2"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=1.0.3"></script>
     <script src="{{ url_for('static', filename='js/veicoli.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/prestiti.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/stipendi.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/fondopensione.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/partitaiva.js') }}?v=1.0.0"></script>
+    <script src="{{ url_for('static', filename='js/panoramica.js') }}?v=1.0.0"></script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!-- TAB PANORAMICA: patrimonio netto e 730 -->
+<div id="tab-panoramica" class="tab-content">
+    <!-- PATRIMONIO NETTO -->
+    <div class="andamento-container">
+        <div class="andamento-title">{{ _('Net Worth') }}</div>
+        <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+            {% for key, label in [('net_worth', _('Net Worth')), ('cash', _('Cash')), ('investments', _('Investments')), ('pension', _('Pension Fund')), ('debt', _('Debts'))] %}
+            <div class="kpi-card">
+                <div class="kpi-titolo">{{ label }}</div>
+                <div class="kpi-valore" id="overview-{{ key }}">–</div>
+                <div id="overview-{{ key }}-sub" style="font-size: 0.75em; color: #6c757d; margin-top: 5px;"></div>
+            </div>
+            {% endfor %}
+        </div>
+        <p style="font-size: 0.85em; color: #6c757d; margin: 15px 0 0;">{{ _('Cash, investments and pension funds minus outstanding debts. Homes and vehicles are not included.') }}</p>
+        <div class="line-chart-wrapper" style="cursor: default;"><canvas id="overview-chart"></canvas></div>
+        <details class="spiegazione-metriche">
+            <summary>{{ _('Monthly values') }}</summary>
+            <div class="spiegazione-contenuto table-scroll" style="max-height: 400px; overflow: auto;">
+                <table class="tabella-pmc">
+                    <thead><tr><th>{{ _('Month') }}</th><th>{{ _('Cash') }}</th><th>{{ _('Investments') }}</th><th>{{ _('Pension Fund') }}</th><th>{{ _('Debts') }}</th><th>{{ _('Net Worth') }}</th></tr></thead>
+                    <tbody id="overview-months"></tbody>
+                </table>
+            </div>
+        </details>
+        <details class="spiegazione-metriche">
+            <summary>{{ _('Accounts counted as cash') }}</summary>
+            <div class="spiegazione-contenuto" style="overflow-x: auto;">
+                <p>{{ _('Leave out the accounts holding money already invested in your portfolios: it would be counted twice.') }}</p>
+                <table class="tabella-pmc">
+                    <thead><tr><th>{{ _('Account') }}</th><th>{{ _('Wallet') }}</th><th>{{ _('Balance') }}</th></tr></thead>
+                    <tbody id="overview-accounts"></tbody>
+                </table>
+            </div>
+        </details>
+    </div>
+
+    <!-- RIEPILOGO 730 -->
+    <div class="pmc-container">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <span class="andamento-title" style="margin: 0;">{{ _('Tax return (730)') }}</span>
+            <label for="overview-tax-year" style="margin: 0 0 0 auto; font-size: 0.9em; font-weight: 600; color: #495057;">{{ _('Tax year') }}</label>
+            <select id="overview-tax-year" onchange="window.carica730()" style="border: 1px solid #ced4da; border-radius: 6px; padding: 5px 10px; font-weight: bold; cursor: pointer; background: white;"></select>
+            <button type="button" onclick="window.esporta730()" style="background: #f5f5f5; border: 1px solid #e0e0e0; font-size: 1em; cursor: pointer; color: #616161; padding: 5px 10px; border-radius: 6px;">{{ _('Export CSV') }}</button>
+        </div>
+        <p style="font-size: 0.85em; color: #6c757d; margin: 0 0 10px;">{{ _('Items to check against your receipts: not every expense in these categories is deductible. Pension contributions already deducted in the payslip must not be declared again.') }}</p>
+        <div class="table-scroll">
+            <table class="tabella-pmc">
+                <thead><tr><th>{{ _('Item') }}</th><th>{{ _('Rule') }}</th><th>{{ _('Estimated tax credit') }}</th><th>{{ _('Amount') }}</th></tr></thead>
+                <tbody id="overview-tax-items"></tbody>
+            </table>
+        </div>
+        <div id="overview-tax-details"></div>
+    </div>
+</div>

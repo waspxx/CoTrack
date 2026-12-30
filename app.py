@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from flask import Flask, g, has_request_context, render_template, request, jsonify, make_response, send_file, session
-from flask_babel import Babel, _
+from flask_babel import Babel, _, format_currency
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 import requests
@@ -47,8 +47,8 @@ from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
 from scraping.scrape_engine import check_vin_recall, parse_price
 from annual_report import (
-    get_annual_report_data, get_pension_deductible_limit, get_pension_fund_history, get_pension_value,
-    render_annual_report_html, send_annual_report_email
+    get_annual_report_data, get_net_worth_history, get_pension_deductible_limit, get_pension_fund_history,
+    get_pension_value, get_tax_return_summary, render_annual_report_html, send_annual_report_email
 )
 from partitaiva import (
     PARAM_DEFS, PAYMENT_TYPES, REGIMES,
@@ -3860,7 +3860,7 @@ def settings_tabs():
     tabs_keys = [
         'tab_investimenti_active', 'tab_wallet_active', 'tab_bollette_active',
         'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active',
-        'tab_partitaiva_active'
+        'tab_partitaiva_active', 'tab_panoramica_active'
     ]
     if request.method == 'POST':
         data = request.json or {}
@@ -4549,6 +4549,57 @@ def drivvo_config():
     if email:
         return jsonify({"messaggio": _("Drivvo credentials saved successfully!")})
     return jsonify({"messaggio": _("Drivvo credentials removed.")})
+
+# --- PANORAMICA: PATRIMONIO NETTO E 730 ---
+@app.route('/api/overview/net_worth', methods=['GET'])
+def overview_net_worth():
+    if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    data = get_net_worth_history(conn, session['user_id'], get_user_active_tabs(conn, session['user_id']))
+    conn.close()
+    return jsonify(data)
+
+def get_localized_tax_return(user_id, year):
+    """Voci del 730 con etichetta e regola tradotte, usate sia dalla pagina sia dal CSV."""
+    conn = get_db_connection()
+    data = get_tax_return_summary(conn, user_id, year)
+    conn.close()
+    texts = {
+        'medical': (_('Medical expenses'), _('19%% on the part above %(limit)s')),
+        'education': (_('School and education'), _('19%%, up to %(limit)s per student')),
+        'sport': (_("Children's sports"), _('19%%, up to %(limit)s per child aged 5 to 18')),
+        'mortgage': (_('Loan interest'), _('19%%, up to %(limit)s, only for the mortgage on the main home')),
+        'pension': (_('Pension fund contributions'), _('Deductible from income up to %(limit)s per person, employer share included')),
+    }
+    for item in data['items']:
+        label, rule = texts[item['key']]
+        item['label'] = f"{label}: {item['name']}" if item['name'] else label
+        item['rule'] = rule % {'limit': format_currency(item['limit'], 'EUR')}
+    return data
+
+@app.route('/api/overview/tax_return', methods=['GET'])
+def overview_tax_return():
+    if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
+    year = request.args.get('year', type=int) or datetime.now().year
+    return jsonify(get_localized_tax_return(session['user_id'], year))
+
+@app.route('/api/overview/tax_return/export', methods=['GET'])
+def overview_tax_return_export():
+    """CSV per il CAF: una riga per spesa, con separatori italiani e BOM perché Excel lo apra correttamente."""
+    if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
+    year = request.args.get('year', type=int) or datetime.now().year
+    si = StringIO()
+    writer = csv.writer(si, delimiter=';')
+    writer.writerow([_('Section'), _('Date'), _('Category'), _('Account'), _('Description'), _('Amount')])
+    for item in get_localized_tax_return(session['user_id'], year)['items']:
+        total_row = {'date': str(year), 'category': '', 'account': '', 'note': '', 'amount': item['amount']}
+        for t in item['transactions'] or ([total_row] if item['amount'] else []):
+            writer.writerow([item['label'], t['date'], t['category'], t['account'], t['note'], f"{t['amount']:.2f}".replace('.', ',')])
+
+    output = make_response('\ufeff' + si.getvalue())
+    output.headers['Content-Type'] = 'text/csv; charset=utf-8'
+    output.headers['Content-Disposition'] = f'attachment; filename=730_{year}.csv'
+    return output
 
 # --- ROTTE RESOCONTO ANNUALE ---
 @app.route('/api/reports/annual/preview', methods=['GET'])

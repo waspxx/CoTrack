@@ -99,6 +99,7 @@ function ottieniTabIdDaHash(hash) {
     if (h === 'stipendi' || h === 'salaries' || h === 'tab-stipendi') return 'tab-stipendi';
     if (h === 'fondopensione' || h === 'pension' || h === 'tab-fondopensione') return 'tab-fondopensione';
     if (h === 'partitaiva' || h === 'vat' || h === 'piva' || h === 'tab-partitaiva') return 'tab-partitaiva';
+    if (h === 'panoramica' || h === 'overview' || h === 'tab-panoramica') return 'tab-panoramica';
     if (h === 'settings' || h === 'tab-settings') return 'tab-settings';
     return null;
 }
@@ -161,7 +162,7 @@ window.onload = () => {
     if (!isTabActive && activeTab !== 'tab-settings') {
         // Fall back to default tab if enabled, or first active tab
         const tabs = [
-            'tab-investimenti', 'tab-wallet', 'tab-bollette', 'tab-veicoli', 'tab-prestiti', 'tab-stipendi', 'tab-fondopensione', 'tab-partitaiva'
+            'tab-investimenti', 'tab-wallet', 'tab-bollette', 'tab-veicoli', 'tab-prestiti', 'tab-stipendi', 'tab-fondopensione', 'tab-partitaiva', 'tab-panoramica'
         ];
         const firstActive = tabs.find(t => localStorage.getItem(t.replace('tab-', 'tab_') + '_active') !== 'false') || 'tab-settings';
         activeTab = firstActive;
@@ -352,7 +353,10 @@ async function eseguiLogin() {
     let u = document.getElementById('login-email').value;
     let p = document.getElementById('login-password').value;
     let res = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
-    if (res.ok) { checkAuth(); } else { let err = await res.json(); alert(err.errore); }
+    if (res.ok) {
+        checkAuth();
+        if (document.getElementById('tab-panoramica').classList.contains('active')) window.caricaDatiPanoramica();
+    } else { let err = await res.json(); alert(err.errore); }
 }
 
 async function eseguiRegistrazione() {
@@ -2549,6 +2553,7 @@ function switchTab(tabId, btnElement) {
             'tab-stipendi': 'salaries',
             'tab-fondopensione': 'pension',
             'tab-partitaiva': 'vat',
+            'tab-panoramica': 'overview',
             'tab-settings': 'settings'
         };
         let cleanHash = hashMapping[tabId] || tabId.replace('tab-', '');
@@ -2580,6 +2585,8 @@ function switchTab(tabId, btnElement) {
         if (typeof window.caricaDatiPiva === 'function') {
             window.caricaDatiPiva();
         }
+    } else if (tabId === 'tab-panoramica') {
+        window.caricaDatiPanoramica();
     } else if (tabId === 'tab-settings') {
         if (typeof window.caricaDatiSettings === 'function') {
             window.caricaDatiSettings();
@@ -6751,7 +6758,8 @@ window.applyTabVisibility = function() {
         { id: 'tab-prestiti', btnId: 'btn-tab-prestiti', storageKey: 'tab_prestiti_active' },
         { id: 'tab-stipendi', btnId: 'btn-tab-stipendi', storageKey: 'tab_stipendi_active' },
         { id: 'tab-fondopensione', btnId: 'btn-tab-fondopensione', storageKey: 'tab_fondopensione_active' },
-        { id: 'tab-partitaiva', btnId: 'btn-tab-partitaiva', storageKey: 'tab_partitaiva_active' }
+        { id: 'tab-partitaiva', btnId: 'btn-tab-partitaiva', storageKey: 'tab_partitaiva_active' },
+        { id: 'tab-panoramica', btnId: 'btn-tab-panoramica', storageKey: 'tab_panoramica_active' }
     ];
 
     tabs.forEach(t => {
@@ -6789,7 +6797,7 @@ window.toggleTabSetting = function(storageKey, isChecked) {
     const tabs = [
         'tab_investimenti_active', 'tab_wallet_active', 'tab_bollette_active',
         'tab_veicoli_active', 'tab_prestiti_active', 'tab_stipendi_active', 'tab_fondopensione_active',
-        'tab_partitaiva_active'
+        'tab_partitaiva_active', 'tab_panoramica_active'
     ];
     
     if (!isChecked) {
@@ -6830,7 +6838,8 @@ window.caricaDatiSettings = function() {
         { id: 'setting-tab-prestiti', storageKey: 'tab_prestiti_active' },
         { id: 'setting-tab-stipendi', storageKey: 'tab_stipendi_active' },
         { id: 'setting-tab-fondopensione', storageKey: 'tab_fondopensione_active' },
-        { id: 'setting-tab-partitaiva', storageKey: 'tab_partitaiva_active' }
+        { id: 'setting-tab-partitaiva', storageKey: 'tab_partitaiva_active' },
+        { id: 'setting-tab-panoramica', storageKey: 'tab_panoramica_active' }
     ];
 
     tabs.forEach(t => {

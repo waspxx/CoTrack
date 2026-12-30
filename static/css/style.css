@@ -239,6 +239,11 @@
         .tab-button.active { color: #0d6efd; border-bottom: 3px solid #0d6efd; }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
+        /* Dieci voci: sotto i 1600px servono tab più compatti per restare nella pagina */
+        @media (max-width: 1600px) {
+            .tabs-container { gap: 4px; }
+            .tab-button { padding: 10px 12px; font-size: 1em; }
+        }
 
         #tab-settings {
             display: none !important;
