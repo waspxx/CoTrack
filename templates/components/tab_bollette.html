@@ -286,6 +286,30 @@
         </div>
     </div>
 
+    <!-- SECTION: SIMULATORE RITIRO DEDICATO (RID) -->
+    <div id="sezione-simulatore-rid" style="display: none; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 25px; border: 1px solid #e9ecef;">
+        <div style="font-size: 1.2em; font-weight: bold; color: #2c3e50;">🔄 {{ _('From net metering (SSP) to dedicated withdrawal (RID)') }}</div>
+        <p id="rid-flussi" style="font-size: 0.85em; color: #6c757d; margin: 6px 0 18px;"></p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+            <div style="display: grid; grid-template-columns: 1fr 165px; gap: 12px; align-items: center; align-content: start;">
+                {% for id, label, hint, type, step in [
+                    ('inizio', _('Start of RID'), '', 'month', ''),
+                    ('prezzoRid', _('Price paid for the energy fed in (€/kWh)'), _('Changes every month. Guaranteed minimum for 2026: 0.0475'), 'number', '0.005'),
+                    ('irpef', _('Income tax on RID revenue (%%)'), _('RID revenue is taxable, the SSP contribution was not'), 'number', '1'),
+                    ('prezzoEnergia', _('Variable part of the electricity bill (€/kWh)'), '', 'number', '0.01'),
+                    ('spostamento', _('Energy fed in that you could use right away (%%)'), _('For example by running appliances during the day'), 'number', '5'),
+                    ('batteria', _('Battery, usable capacity (kWh)'), '', 'number', '0.5'),
+                    ('costoBatteria', _('Battery cost, net of tax credits (€)'), '', 'number', '100')
+                ] %}
+                <label for="rid-{{ id }}" style="margin: 0;">{{ label }}<span id="rid-{{ id }}-hint" style="display: block; font-weight: normal; color: #6c757d;">{{ hint }}</span></label>
+                <input type="{{ type }}" id="rid-{{ id }}" min="0" step="{{ step }}" oninput="window.aggiornaSimulatoreRid()" onchange="window.salvaParametriRid()" style="width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ced4da; border-radius: 6px;">
+                {% endfor %}
+            </div>
+            <table class="tabella-pmc" style="align-self: start;"><tbody id="rid-risultati"></tbody></table>
+        </div>
+        <p style="font-size: 0.85em; color: #6c757d; margin: 15px 0 0;">{{ _('Yearly estimate. The battery figure is optimistic: with monthly data every day of the month counts as equal.') }}</p>
+    </div>
+
     <!-- History list table & CSV Management -->
     <div class="contenitore-dati">
         <div class="sezione-tabella" style="flex: 1; overflow-x: auto; background-color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e9ecef;">

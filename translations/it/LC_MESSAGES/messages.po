@@ -21,95 +21,95 @@ msgstr ""
 msgid "Too many requests. Please try again later."
 msgstr "Troppe richieste. Riprova più tardi."
 
-#: app.py:1731 app.py:5117 app.py:7266
+#: app.py:1736 app.py:5122 app.py:7281
 msgid "Record not found or unauthorized"
 msgstr "Elemento non trovato o non autorizzato"
 
-#: app.py:3677
+#: app.py:3682
 msgid "Login successful"
 msgstr "Login effettuato"
 
-#: app.py:3678
+#: app.py:3683
 msgid "Invalid credentials"
 msgstr "Credenziali non valide"
 
-#: app.py:3716
+#: app.py:3721
 msgid "Username must be a valid email address"
 msgstr "Il nome utente deve essere un indirizzo email valido"
 
-#: app.py:3718 app.py:3792 app.py:4994 app.py:5062 app.py:5919 app.py:6010
+#: app.py:3723 app.py:3797 app.py:4999 app.py:5067 app.py:5924 app.py:6015
 msgid "Missing data"
 msgstr "Dati mancanti"
 
-#: app.py:3728 app.py:3731
+#: app.py:3733 app.py:3736
 msgid "Registration completed"
 msgstr "Registrazione completata"
 
-#: app.py:3738
+#: app.py:3743
 msgid "Logout successful"
 msgstr "Logout effettuato"
 
-#: app.py:3772
+#: app.py:3777
 msgid "Valid email required"
 msgstr "È richiesta un'email valida"
 
-#: app.py:3785
+#: app.py:3790
 msgid "If the email exists, a reset link has been sent."
 msgstr "Se l'email esiste, è stato inviato un link di ripristino."
 
-#: app.py:3797
+#: app.py:3802
 msgid "Invalid or expired token"
 msgstr "Credenziali non valide"
 
-#: app.py:3802
+#: app.py:3807
 msgid "Password updated successfully"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:3808 app.py:3823 app.py:3834 app.py:3857 app.py:3890 app.py:3989
-#: app.py:4424 app.py:4515 app.py:4528 app.py:4556 app.py:4582 app.py:4589
-#: app.py:4609 app.py:4630 app.py:4662 app.py:4679 app.py:4701 app.py:4719
-#: app.py:4734 app.py:4752 app.py:4769 app.py:4800 app.py:4837 app.py:4852
-#: app.py:4870 app.py:4888 app.py:4903 app.py:4921 app.py:4938 app.py:4982
-#: app.py:5044 app.py:5054 app.py:5074 app.py:5107 app.py:5126 app.py:5184
-#: app.py:5226 app.py:5342 app.py:5419 app.py:5445 app.py:5620 app.py:5904
-#: app.py:5913 app.py:5966 app.py:5988 app.py:6051 app.py:6079 app.py:6089
-#: app.py:6113 app.py:6142 app.py:6338 app.py:6471 app.py:6491 app.py:6517
-#: app.py:6560 app.py:6635 app.py:6679 app.py:6704 app.py:6835 app.py:6864
-#: app.py:6927 app.py:6980 app.py:7055 app.py:7154 app.py:7254 app.py:7314
-#: app.py:7377 app.py:7948 app.py:8009 app.py:8071 app.py:8313 app.py:8430
-#: app.py:8483 app.py:8553 app.py:8582 app.py:8653 app.py:8682 app.py:8738
-#: app.py:8753 app.py:8771 app.py:8789 app.py:8843 app.py:8888 app.py:8940
-#: app.py:8980 app.py:9109 app.py:9355 app.py:9387 app.py:10194 app.py:10214
-#: app.py:10301 app.py:10417 app.py:10431 app.py:10445 app.py:10459
-#: app.py:10671 app.py:10691 app.py:10724 app.py:10762 app.py:10798
-#: app.py:10814 app.py:10848 app.py:10885 app.py:10914 app.py:10942
-#: app.py:10976 app.py:11008 app.py:11044
+#: app.py:3813 app.py:3828 app.py:3839 app.py:3862 app.py:3895 app.py:3994
+#: app.py:4429 app.py:4520 app.py:4533 app.py:4561 app.py:4587 app.py:4594
+#: app.py:4614 app.py:4635 app.py:4667 app.py:4684 app.py:4706 app.py:4724
+#: app.py:4739 app.py:4757 app.py:4774 app.py:4805 app.py:4842 app.py:4857
+#: app.py:4875 app.py:4893 app.py:4908 app.py:4926 app.py:4943 app.py:4987
+#: app.py:5049 app.py:5059 app.py:5079 app.py:5112 app.py:5131 app.py:5189
+#: app.py:5231 app.py:5347 app.py:5424 app.py:5450 app.py:5625 app.py:5909
+#: app.py:5918 app.py:5971 app.py:5993 app.py:6056 app.py:6084 app.py:6094
+#: app.py:6118 app.py:6147 app.py:6343 app.py:6476 app.py:6496 app.py:6522
+#: app.py:6565 app.py:6640 app.py:6684 app.py:6709 app.py:6840 app.py:6869
+#: app.py:6932 app.py:6985 app.py:7060 app.py:7169 app.py:7269 app.py:7329
+#: app.py:7392 app.py:7963 app.py:8024 app.py:8086 app.py:8328 app.py:8445
+#: app.py:8498 app.py:8568 app.py:8597 app.py:8668 app.py:8697 app.py:8753
+#: app.py:8768 app.py:8786 app.py:8804 app.py:8858 app.py:8903 app.py:8955
+#: app.py:8995 app.py:9124 app.py:9370 app.py:9402 app.py:10209 app.py:10229
+#: app.py:10316 app.py:10432 app.py:10446 app.py:10460 app.py:10474
+#: app.py:10686 app.py:10706 app.py:10739 app.py:10777 app.py:10813
+#: app.py:10829 app.py:10863 app.py:10900 app.py:10929 app.py:10957
+#: app.py:10991 app.py:11023 app.py:11059
 msgid "Not authenticated"
 msgstr "Non autenticato"
 
-#: app.py:3876
+#: app.py:3881
 msgid "Settings updated successfully"
 msgstr "Impostazioni aggiornate con successo"
 
-#: app.py:3901
+#: app.py:3906
 msgid "Invalid email address format"
 msgstr "Formato indirizzo email non valido"
 
-#: app.py:3908
+#: app.py:3913
 msgid "Email notification settings updated successfully"
 msgstr "Impostazioni notifiche email aggiornate con successo"
 
-#: app.py:3999
+#: app.py:4004
 msgid "Selected AI provider is not available or its API key is not configured."
 msgstr ""
 "Il provider AI selezionato non è disponibile o la relativa chiave API non"
 " è configurata."
 
-#: app.py:4014
+#: app.py:4019
 msgid "AI Provider updated successfully"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:4430
+#: app.py:4435
 msgid ""
 "Nessun provider AI configurato. Configura GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env per utilizzare l'assistente."
@@ -117,82 +117,82 @@ msgstr ""
 "Nessun provider AI configurato. Configura GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env per utilizzare l'assistente."
 
-#: app.py:4440
+#: app.py:4445
 msgid "La domanda non può essere vuota."
 msgstr "La domanda non può essere vuota."
 
-#: app.py:4458 app.py:4500
+#: app.py:4463 app.py:4505
 msgid "Errore durante l'interrogazione dell'assistente AI."
 msgstr "Errore durante l'interrogazione dell'assistente AI."
 
-#: app.py:4533
+#: app.py:4538
 msgid "Enter both Drivvo email and password, or leave both empty to remove them."
 msgstr ""
 "Inserisci sia l'email sia la password di Drivvo, oppure lascia vuoti "
 "entrambi i campi per rimuoverle."
 
-#: app.py:4540
+#: app.py:4545
 msgid "Unable to sign in to Drivvo. Check email and password."
 msgstr "Accesso a Drivvo non riuscito. Controlla email e password."
 
-#: app.py:4550
+#: app.py:4555
 msgid "Drivvo credentials saved successfully!"
 msgstr "Credenziali Drivvo salvate con successo!"
 
-#: app.py:4551
+#: app.py:4556
 msgid "Drivvo credentials removed."
 msgstr "Credenziali Drivvo rimosse."
 
-#: app.py:4568
+#: app.py:4573
 msgid "Medical expenses"
 msgstr "Spese mediche"
 
-#: app.py:4568
+#: app.py:4573
 #, python-format
 msgid "19%% on the part above %(limit)s"
 msgstr "19%% sulla parte oltre %(limit)s"
 
-#: app.py:4569
+#: app.py:4574
 msgid "School and education"
 msgstr "Scuola e istruzione"
 
-#: app.py:4569
+#: app.py:4574
 #, python-format
 msgid "19%%, up to %(limit)s per student"
 msgstr "19%%, fino a %(limit)s per studente"
 
-#: app.py:4570
+#: app.py:4575
 msgid "Children's sports"
 msgstr "Sport dei figli"
 
-#: app.py:4570
+#: app.py:4575
 #, python-format
 msgid "19%%, up to %(limit)s per child aged 5 to 18"
 msgstr "19%%, fino a %(limit)s per figlio tra 5 e 18 anni"
 
-#: app.py:4571
+#: app.py:4576
 msgid "Loan interest"
 msgstr "Interessi passivi"
 
-#: app.py:4571
+#: app.py:4576
 #, python-format
 msgid "19%%, up to %(limit)s, only for the mortgage on the main home"
 msgstr "19%%, fino a %(limit)s, solo per il mutuo dell'abitazione principale"
 
-#: app.py:4572
+#: app.py:4577
 msgid "Pension fund contributions"
 msgstr "Contributi al fondo pensione"
 
-#: app.py:4572
+#: app.py:4577
 #, python-format
 msgid "Deductible from income up to %(limit)s per person, employer share included"
 msgstr "Deducibili dal reddito fino a %(limit)s a persona, quota azienda inclusa"
 
-#: app.py:4593 app.py:11031 templates/components/tab_partitaiva.html:574
+#: app.py:4598 app.py:11046 templates/components/tab_partitaiva.html:574
 msgid "Section"
 msgstr "Sezione"
 
-#: app.py:4593 templates/components/tab_investimenti.html:436
+#: app.py:4598 templates/components/tab_investimenti.html:436
 #: templates/components/tab_investimenti.html:495
 #: templates/components/tab_partitaiva.html:184
 #: templates/components/tab_partitaiva.html:298
@@ -211,7 +211,7 @@ msgstr "Sezione"
 msgid "Date"
 msgstr "Data"
 
-#: app.py:4593 templates/components/tab_bollette.html:273
+#: app.py:4598 templates/components/tab_bollette.html:273
 #: templates/components/tab_partitaiva.html:302
 #: templates/components/tab_partitaiva.html:332
 #: templates/components/tab_settings.html:338
@@ -222,7 +222,7 @@ msgstr "Data"
 msgid "Category"
 msgstr "Categoria"
 
-#: app.py:4593 templates/components/tab_panoramica.html:31
+#: app.py:4598 templates/components/tab_panoramica.html:31
 #: templates/components/tab_settings.html:339
 #: templates/components/tab_wallet.html:223
 #: templates/components/tab_wallet.html:279
@@ -231,12 +231,12 @@ msgstr "Categoria"
 msgid "Account"
 msgstr "Conto"
 
-#: app.py:4593 templates/components/tab_partitaiva.html:185
+#: app.py:4598 templates/components/tab_partitaiva.html:185
 #: templates/components/tab_partitaiva.html:532
 msgid "Description"
 msgstr "Descrizione"
 
-#: app.py:4593 templates/components/tab_panoramica.html:49
+#: app.py:4598 templates/components/tab_panoramica.html:49
 #: templates/components/tab_partitaiva.html:333
 #: templates/components/tab_partitaiva.html:475
 #: templates/components/tab_partitaiva.html:498
@@ -249,187 +249,187 @@ msgstr "Descrizione"
 msgid "Amount"
 msgstr "Importo"
 
-#: app.py:4666 templates/components/tab_investimenti.html:7
+#: app.py:4671 templates/components/tab_investimenti.html:7
 msgid "New Portfolio"
 msgstr "Nuovo Portafoglio"
 
-#: app.py:4671
+#: app.py:4676
 msgid "Portfolio created"
 msgstr "Portafoglio creato"
 
-#: app.py:4683 app.py:4737 app.py:4855 app.py:4906 app.py:6949
+#: app.py:4688 app.py:4742 app.py:4860 app.py:4911 app.py:6954
 msgid "Name cannot be empty"
 msgstr "Il nome non può essere vuoto"
 
-#: app.py:4694 app.py:4707 app.py:5471
+#: app.py:4699 app.py:4712 app.py:5476
 msgid "Portfolio not found or unauthorized"
 msgstr "Portafoglio non trovato o non autorizzato"
 
-#: app.py:4697
+#: app.py:4702
 msgid "Portfolio renamed successfully"
 msgstr "Portafoglio rinominato con successo"
 
-#: app.py:4714
+#: app.py:4719
 msgid "Portfolio deleted successfully"
 msgstr "Portafoglio eliminato con successo"
 
-#: app.py:4722 templates/components/tab_wallet.html:7
+#: app.py:4727 templates/components/tab_wallet.html:7
 msgid "New Wallet"
 msgstr "Nuovo Wallet"
 
-#: app.py:4727
+#: app.py:4732
 msgid "Wallet created"
 msgstr "Wallet creato"
 
-#: app.py:4746 app.py:4757 app.py:4774 app.py:6529
+#: app.py:4751 app.py:4762 app.py:4779 app.py:6534
 msgid "Wallet not found or unauthorized"
 msgstr "Wallet non trovato o non autorizzato"
 
-#: app.py:4748
+#: app.py:4753
 msgid "Wallet renamed successfully"
 msgstr "Wallet rinominato con successo"
 
-#: app.py:4764
+#: app.py:4769
 msgid "Wallet deleted successfully"
 msgstr "Wallet eliminato con successo"
 
-#: app.py:4783 app.py:4823 app.py:6716 app.py:6992 app.py:7168 app.py:7289
-#: app.py:9369 app.py:9410
+#: app.py:4788 app.py:4828 app.py:6721 app.py:6997 app.py:7183 app.py:7304
+#: app.py:9384 app.py:9425
 msgid "Missing required fields"
 msgstr "Campi obbligatori mancanti"
 
-#: app.py:4808 app.py:9395
+#: app.py:4813 app.py:9410
 msgid "Event not found"
 msgstr "Evento non trovato"
 
-#: app.py:4840 templates/components/tab_bollette.html:8
+#: app.py:4845 templates/components/tab_bollette.html:8
 msgid "New Bills Group"
 msgstr "Nuovo Gruppo Bollette"
 
-#: app.py:4845
+#: app.py:4850
 msgid "Bills group created"
 msgstr "Gruppo Bollette creato"
 
-#: app.py:4864 app.py:4875 app.py:6722 app.py:6794 app.py:6882 app.py:6917
-#: app.py:6997 app.py:7030 app.py:7080 app.py:7119 app.py:7179 app.py:7204
-#: app.py:7321 app.py:7387
+#: app.py:4869 app.py:4880 app.py:6727 app.py:6799 app.py:6887 app.py:6922
+#: app.py:7002 app.py:7035 app.py:7085 app.py:7134 app.py:7194 app.py:7219
+#: app.py:7336 app.py:7402
 msgid "Bills group not found or unauthorized"
 msgstr "Gruppo Bollette non trovato o non autorizzato"
 
-#: app.py:4866
+#: app.py:4871
 msgid "Bills group renamed successfully"
 msgstr "Gruppo Bollette rinominato con successo"
 
-#: app.py:4883
+#: app.py:4888
 msgid "Bills group deleted successfully"
 msgstr "Gruppo Bollette eliminato con successo"
 
-#: app.py:4891 templates/components/tab_veicoli.html:6
+#: app.py:4896 templates/components/tab_veicoli.html:6
 msgid "New Garage"
 msgstr "Nuovo Garage"
 
-#: app.py:4896
+#: app.py:4901
 msgid "Garage created"
 msgstr "Garage creato"
 
-#: app.py:4915 app.py:4926 app.py:7958 app.py:8323 app.py:8493 app.py:8663
-#: app.py:8695
+#: app.py:4920 app.py:4931 app.py:7973 app.py:8338 app.py:8508 app.py:8678
+#: app.py:8710
 msgid "Garage not found or unauthorized"
 msgstr "Garage non trovato o non autorizzato"
 
-#: app.py:4917
+#: app.py:4922
 msgid "Garage renamed successfully"
 msgstr "Garage rinominato con successo"
 
-#: app.py:4934
+#: app.py:4939
 msgid "Garage deleted successfully"
 msgstr "Garage eliminato con successo"
 
-#: app.py:4972
+#: app.py:4977
 msgid "Transaction saved successfully!"
 msgstr "Transazione salvata con successo!"
 
-#: app.py:4988
+#: app.py:4993
 msgid "Transaction deleted!"
 msgstr "Transazione eliminata!"
 
-#: app.py:4999
+#: app.py:5004
 msgid "Instrument (ISIN) is required"
 msgstr "Lo strumento (ISIN) è obbligatorio"
 
-#: app.py:5015
+#: app.py:5020
 msgid "Invalid numeric values"
 msgstr "Valori numerici non validi"
 
-#: app.py:5031 app.py:6000
+#: app.py:5036 app.py:6005
 msgid "Transaction not found or unauthorized"
 msgstr "Transazione non trovata o non autorizzata"
 
-#: app.py:5040
+#: app.py:5045
 msgid "Transaction updated successfully!"
 msgstr "Transazione aggiornata con successo!"
 
-#: app.py:5050
+#: app.py:5055
 msgid "All transactions deleted!"
 msgstr "Tutte le transazioni eliminate!"
 
-#: app.py:5069
+#: app.py:5074
 msgid "Asset type updated successfully!"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:5110
+#: app.py:5115
 msgid "Database not found"
 msgstr "Database non trovato"
 
-#: app.py:5130 app.py:5187 app.py:5230 app.py:5346 app.py:5422 app.py:6144
-#: app.py:6342 app.py:7379 app.py:8990 app.py:10196 app.py:10221 app.py:10307
+#: app.py:5135 app.py:5192 app.py:5235 app.py:5351 app.py:5427 app.py:6149
+#: app.py:6347 app.py:7394 app.py:9005 app.py:10211 app.py:10236 app.py:10322
 msgid "No file uploaded"
 msgstr "Nessun file caricato"
 
-#: app.py:5136 app.py:5191 app.py:5352 app.py:5426 app.py:6147 app.py:7381
+#: app.py:5141 app.py:5196 app.py:5357 app.py:5431 app.py:6152 app.py:7396
 msgid "No file selected"
 msgstr "Nessun file selezionato"
 
-#: app.py:5175
+#: app.py:5180
 #, python-format
 msgid "CSV format error: %(err)s"
 msgstr "Errore formato CSV: %(err)s"
 
-#: app.py:5178
+#: app.py:5183
 msgid "Import completed successfully!"
 msgstr "Importazione completata con successo!"
 
-#: app.py:5180 app.py:5221 app.py:6334
+#: app.py:5185 app.py:5226 app.py:6339
 msgid "Invalid file format. Expected CSV."
 msgstr "Formato file non valido. Atteso CSV."
 
-#: app.py:5203 app.py:5247 app.py:6155 app.py:6359 app.py:7397 app.py:9013
-#: app.py:10238 app.py:10324
+#: app.py:5208 app.py:5252 app.py:6160 app.py:6364 app.py:7412 app.py:9028
+#: app.py:10253 app.py:10339
 msgid "The uploaded file is empty."
 msgstr "Il file caricato è vuoto."
 
-#: app.py:5215 app.py:10337
+#: app.py:5220 app.py:10352
 msgid "CSV format error."
 msgstr "Errore formato CSV: %(err)s"
 
-#: app.py:5235 app.py:6347 app.py:8996 app.py:10226 app.py:10312
+#: app.py:5240 app.py:6352 app.py:9011 app.py:10241 app.py:10327
 msgid "Missing column mapping"
 msgstr "Mappatura colonne mancante"
 
-#: app.py:5240 app.py:6352 app.py:9002 app.py:10231 app.py:10317
+#: app.py:5245 app.py:6357 app.py:9017 app.py:10246 app.py:10332
 msgid "Invalid mapping format"
 msgstr "Formato di mappatura non valido"
 
-#: app.py:5335
+#: app.py:5340
 #, python-format
 msgid "Import error: %(err)s"
 msgstr "Errore formato CSV: %(err)s"
 
-#: app.py:5337
+#: app.py:5342
 msgid "Custom import completed successfully!"
 msgstr "Importazione completata con successo!"
 
-#: app.py:5356
+#: app.py:5361
 msgid ""
 "PyPDF2 library not installed. Add it to the server with 'pip install "
 "PyPDF2'."
@@ -437,37 +437,37 @@ msgstr ""
 "Libreria PyPDF2 non installata. Aggiungila al server con 'pip install "
 "PyPDF2'."
 
-#: app.py:5375
+#: app.py:5380
 msgid "ISIN code not found in PDF"
 msgstr "Codice ISIN non trovato nel PDF"
 
-#: app.py:5394
+#: app.py:5399
 msgid "Execution data (quantity, price, total) not found in PDF"
 msgstr "Dati di esecuzione (quantità, prezzo, totale) non trovati nel PDF"
 
-#: app.py:5408
+#: app.py:5413
 #, python-format
 msgid "Transaction for %(name)s imported successfully!"
 msgstr "Transazione per %(name)s importata con successo!"
 
-#: app.py:5410
+#: app.py:5415
 msgid "This transaction has already been imported into the portfolio."
 msgstr "Questa transazione risulta già importata nel portafoglio."
 
-#: app.py:5413 app.py:5439
+#: app.py:5418 app.py:5444
 #, python-format
 msgid "Error reading PDF: %(err)s"
 msgstr "Errore durante la lettura del PDF: %(err)s"
 
-#: app.py:5415 app.py:5441
+#: app.py:5420 app.py:5446
 msgid "Invalid file format. Expected PDF."
 msgstr "Formato file non valido. Atteso PDF."
 
-#: app.py:5430
+#: app.py:5435
 msgid "PyPDF2 library not installed."
 msgstr "Libreria PyPDF2 non installata."
 
-#: app.py:5449
+#: app.py:5454
 msgid ""
 "Nessun provider AI configurato. Imposta GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env."
@@ -475,55 +475,55 @@ msgstr ""
 "Nessun provider AI configurato. Imposta GEMINI_API_KEY o "
 "OPENROUTER_API_KEY nel file .env."
 
-#: app.py:5513
+#: app.py:5518
 msgid "Errore durante l'analisi"
 msgstr "Errore durante l'analisi"
 
-#: app.py:5931 app.py:6022 app.py:7174 app.py:7295 app.py:10988
+#: app.py:5936 app.py:6027 app.py:7189 app.py:7310 app.py:11003
 msgid "Invalid amount"
 msgstr "Importo non valido"
 
-#: app.py:5934 app.py:6025
+#: app.py:5939 app.py:6030
 msgid "Date, account and category are required"
 msgstr "Data, conto e categoria sono obbligatori"
 
-#: app.py:5952
+#: app.py:5957
 msgid "Transaction added successfully"
 msgstr "Transazione aggiunta con successo"
 
-#: app.py:5972
+#: app.py:5977
 msgid "Missing category"
 msgstr "Dati mancanti"
 
-#: app.py:5979
+#: app.py:5984
 msgid "Category updated successfully"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:6005
+#: app.py:6010
 msgid "Transaction deleted successfully"
 msgstr "Transazione eliminata con successo"
 
-#: app.py:6042
+#: app.py:6047
 msgid "Transaction updated successfully"
 msgstr "Transazione aggiornata con successo"
 
-#: app.py:6070
+#: app.py:6075
 msgid "Configuration saved!"
 msgstr "Configurazione salvata!"
 
-#: app.py:6085
+#: app.py:6090
 msgid "All Wallet transactions deleted!"
 msgstr "Tutte le transazioni Wallet eliminate!"
 
-#: app.py:6096
+#: app.py:6101
 msgid "No transactions selected"
 msgstr "Transazione eliminata!"
 
-#: app.py:6104
+#: app.py:6109
 msgid "Selected transactions deleted!"
 msgstr "Tutte le transazioni eliminate!"
 
-#: app.py:6325 app.py:6458
+#: app.py:6330 app.py:6463
 #, python-format
 msgid ""
 "Imported %(count)s new transactions. (Ignored %(ignored)s already "
@@ -533,7 +533,7 @@ msgstr ""
 "presenti). ATTENZIONE: %(errors)s righe non sono state lette "
 "correttamente."
 
-#: app.py:6327 app.py:6460
+#: app.py:6332 app.py:6465
 #, python-format
 msgid ""
 "Imported %(count)s new transactions successfully! (Ignored %(ignored)s "
@@ -542,19 +542,19 @@ msgstr ""
 "Importate %(count)s nuove transazioni con successo! (Ignorate %(ignored)s"
 " già presenti)."
 
-#: app.py:6504
+#: app.py:6509
 msgid "BudgetBakers token saved successfully!"
 msgstr "Token BudgetBakers salvato con successo!"
 
-#: app.py:6534
+#: app.py:6539
 msgid "No wallet found for this user"
 msgstr "Nessun wallet trovato per questo utente"
 
-#: app.py:6541
+#: app.py:6546
 msgid "Sync failed"
 msgstr "Sincronizzazione non riuscita"
 
-#: app.py:6549
+#: app.py:6554
 #, python-format
 msgid ""
 "Sync completed! %(imported)s new transactions imported, %(ignored)s "
@@ -564,113 +564,113 @@ msgstr ""
 "%(ignored)s già presenti (totale scaricate: %(total)s dal %(start)s al "
 "%(end)s)."
 
-#: app.py:6576
+#: app.py:6581
 msgid "Name, match value and target tab are required"
 msgstr "Data, conto e categoria sono obbligatori"
 
-#: app.py:6642
+#: app.py:6647
 msgid "Trigger rule not found"
 msgstr "Database non trovato"
 
-#: app.py:6648
+#: app.py:6653
 msgid "Trigger rule deleted successfully"
 msgstr "Garage eliminato con successo"
 
-#: app.py:6697
+#: app.py:6702
 #, python-format
 msgid "Applied triggers: %(count)s transaction actions processed."
 msgstr "Trigger applicati: %(count)s azioni su transazioni elaborate."
 
-#: app.py:6778
+#: app.py:6783
 msgid "Bill saved successfully"
 msgstr "Transazione salvata con successo!"
 
-#: app.py:6789 app.py:6912 app.py:7025 app.py:7075 app.py:7114 app.py:7199
+#: app.py:6794 app.py:6917 app.py:7030 app.py:7080 app.py:7129 app.py:7214
 msgid "Missing bills_id"
 msgstr "Nuovo Portafoglio"
 
-#: app.py:6847
+#: app.py:6852
 msgid "Bill not found or unauthorized"
 msgstr "Portafoglio non trovato o non autorizzato"
 
-#: app.py:6853
+#: app.py:6858
 msgid "Bill deleted successfully"
 msgstr "Portafoglio eliminato con successo"
 
-#: app.py:6877
+#: app.py:6882
 msgid "Name and bills group are required"
 msgstr "Rinomina Gruppo Bollette"
 
-#: app.py:6892
+#: app.py:6897
 msgid "Appliance added successfully"
 msgstr "Wallet rinominato con successo"
 
-#: app.py:6938
+#: app.py:6943
 msgid "Appliance not found or unauthorized"
 msgstr "Prestito non trovato o non autorizzato"
 
-#: app.py:6957
+#: app.py:6962
 msgid "Appliance updated successfully"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: app.py:6969
+#: app.py:6974
 msgid "Appliance deleted successfully"
 msgstr "Wallet eliminato con successo"
 
-#: app.py:7011
+#: app.py:7016
 msgid "Appliance consumptions saved successfully"
 msgstr "Transazione salvata con successo!"
 
-#: app.py:7103
+#: app.py:7095 app.py:7118
 msgid "Config saved successfully"
 msgstr "Configurazione salvata con successo!"
 
-#: app.py:7189
+#: app.py:7204
 msgid "Payment saved successfully"
 msgstr "Configurazione salvata con successo!"
 
-#: app.py:7273
+#: app.py:7288
 msgid "Payment deleted successfully"
 msgstr "Wallet eliminato con successo"
 
-#: app.py:7305
+#: app.py:7320
 msgid "Payment updated successfully"
 msgstr "Impostazioni aggiornate con successo"
 
-#: app.py:7499
+#: app.py:7514
 #, python-format
 msgid "Imported %(count)s bills successfully!"
 msgstr "Importate %(count)s bollette con successo!"
 
-#: app.py:7507
+#: app.py:7522
 msgid "Invalid file type"
 msgstr "Formato file non valido. Atteso PDF."
 
-#: app.py:7952 app.py:8317 app.py:8487 app.py:8657 app.py:8689
+#: app.py:7967 app.py:8332 app.py:8502 app.py:8672 app.py:8704
 msgid "Missing garage_id"
 msgstr "Nuovo Portafoglio"
 
-#: app.py:8019 app.py:8084 app.py:10422
+#: app.py:8034 app.py:8099 app.py:10437
 msgid "Vehicle not found or unauthorized"
 msgstr "Veicolo non trovato o non autorizzato"
 
-#: app.py:8090
+#: app.py:8105
 msgid "Vehicle has no chassis number (VIN) registered"
 msgstr "Il veicolo non ha un numero di telaio (VIN) registrato"
 
-#: app.py:8441
+#: app.py:8456
 msgid "Activity not found or unauthorized"
 msgstr "Attività non trovata o non autorizzata"
 
-#: app.py:8849 app.py:8895 app.py:8986 app.py:10436
+#: app.py:8864 app.py:8910 app.py:9001 app.py:10451
 msgid "Loan not found or unauthorized"
 msgstr "Prestito non trovato o non autorizzato"
 
-#: app.py:8952
+#: app.py:8967
 msgid "Payment not found or unauthorized"
 msgstr "Pagamento non trovato o non autorizzato"
 
-#: app.py:9099
+#: app.py:9114
 #, python-format
 msgid ""
 "Import completed: %(imported)d payments imported, %(skipped)d skipped as "
@@ -679,52 +679,52 @@ msgstr ""
 "Importazione completata: %(imported)d pagamenti importati, %(skipped)d "
 "saltati come duplicati."
 
-#: app.py:9360 app.py:10696 app.py:10729
+#: app.py:9375 app.py:10711 app.py:10744
 msgid "Group not found"
 msgstr "Gruppo non trovato"
 
-#: app.py:10199
+#: app.py:10214
 msgid "The file must be a PDF"
 msgstr "Il file deve essere un PDF"
 
-#: app.py:10643 app.py:10644 app.py:10645 app.py:10646
+#: app.py:10658 app.py:10659 app.py:10660 app.py:10661
 msgid "Revenue"
 msgstr "Rinomina"
 
-#: app.py:10643 templates/components/tab_partitaiva.html:227
+#: app.py:10658 templates/components/tab_partitaiva.html:227
 msgid "Collected"
 msgstr "Incassati"
 
-#: app.py:10644
+#: app.py:10659
 msgid "Invoiced"
 msgstr "Invia"
 
-#: app.py:10645
+#: app.py:10660
 msgid "Relevant"
 msgstr "Rilevanti"
 
-#: app.py:10646
+#: app.py:10661
 msgid "Open receivables"
 msgstr "Crediti aperti"
 
-#: app.py:10647 app.py:10648 app.py:10649
+#: app.py:10662 app.py:10663 app.py:10664
 #: templates/components/tab_partitaiva.html:360
 msgid "Thresholds"
 msgstr "Soglie"
 
-#: app.py:10647
+#: app.py:10662
 msgid "Threshold"
 msgstr "Soglia"
 
-#: app.py:10648
+#: app.py:10663
 msgid "Progress %"
 msgstr "Dashboard Progressi"
 
-#: app.py:10649
+#: app.py:10664
 msgid "Projection"
 msgstr "Azioni"
 
-#: app.py:10650 app.py:10651 app.py:10652
+#: app.py:10665 app.py:10666 app.py:10667
 #: templates/components/tab_veicoli.html:273
 #: templates/components/tab_veicoli.html:604
 #: templates/components/tab_wallet.html:286
@@ -732,70 +732,70 @@ msgstr "Azioni"
 msgid "Income"
 msgstr "Entrate"
 
-#: app.py:10650
+#: app.py:10665
 msgid "Gross income"
 msgstr "Entrate lorde realizzate"
 
-#: app.py:10651
+#: app.py:10666
 msgid "Tax base"
 msgstr "Base imponibile"
 
-#: app.py:10652
+#: app.py:10667
 msgid "Tax due"
 msgstr "Imposta dovuta"
 
-#: app.py:10653 app.py:10654 app.py:10655
+#: app.py:10668 app.py:10669 app.py:10670
 #: templates/components/tab_fondopensione.html:75
 #: templates/components/tab_partitaiva.html:375
 msgid "Contributions"
 msgstr "Contributi"
 
-#: app.py:10653
+#: app.py:10668
 msgid "Due"
 msgstr "Dovuti"
 
-#: app.py:10654 templates/components/tab_partitaiva.html:444
+#: app.py:10669 templates/components/tab_partitaiva.html:444
 #: templates/components/tab_partitaiva.html:644
 msgid "Paid"
 msgstr "Versati"
 
-#: app.py:10655
+#: app.py:10670
 msgid "Remaining"
 msgstr "Dati mancanti"
 
-#: app.py:10656 app.py:10657
+#: app.py:10671 app.py:10672
 msgid "Advances"
 msgstr "SALDO"
 
-#: app.py:10656
+#: app.py:10671
 msgid "Advances due"
 msgstr "Acconti dovuti"
 
-#: app.py:10657
+#: app.py:10672
 msgid "Balance due"
 msgstr "SALDO"
 
-#: app.py:10658 app.py:10659 app.py:10660 app.py:10661
+#: app.py:10673 app.py:10674 app.py:10675 app.py:10676
 msgid "Accrual"
 msgstr "Gennaio"
 
-#: app.py:10658
+#: app.py:10673
 msgid "Fiscal load"
 msgstr "Salva"
 
-#: app.py:10659
+#: app.py:10674
 msgid "Effective rate %"
 msgstr "Tasso Fisso"
 
-#: app.py:10660
+#: app.py:10675
 msgid "Accrued"
 msgstr "TFR Maturato Versato"
 
-#: app.py:10661
+#: app.py:10676
 msgid "Gap"
 msgstr "Gas"
 
-#: app.py:10662 app.py:10663 app.py:10664
+#: app.py:10677 app.py:10678 app.py:10679
 #: templates/components/tab_stipendi.html:262
 #: templates/components/tab_stipendi.html:396
 #: templates/components/tab_stipendi.html:587
@@ -803,52 +803,52 @@ msgstr "Gas"
 msgid "Net"
 msgstr "Netto"
 
-#: app.py:10663
+#: app.py:10678
 msgid "Net monthly"
 msgstr "Mese"
 
-#: app.py:10664
+#: app.py:10679
 msgid "Margin %"
 msgstr "Margine %"
 
-#: app.py:10677 app.py:10713 app.py:10735
+#: app.py:10692 app.py:10728 app.py:10750
 msgid "Name is required"
 msgstr "Lo strumento (ISIN) è obbligatorio"
 
-#: app.py:10767 app.py:10803 app.py:10818 app.py:10852 app.py:10919
-#: app.py:10947 app.py:10981 app.py:11013
+#: app.py:10782 app.py:10818 app.py:10833 app.py:10867 app.py:10934
+#: app.py:10962 app.py:10996 app.py:11028
 msgid "Activity not found"
 msgstr "Evento non trovato"
 
-#: app.py:10825
+#: app.py:10840
 msgid "Invalid year"
 msgstr "Importo non valido"
 
-#: app.py:10888
+#: app.py:10903
 msgid "Unknown dataset"
 msgstr "Dati mancanti"
 
-#: app.py:10893
+#: app.py:10908
 msgid "Record not found"
 msgstr "Gruppo non trovato"
 
-#: app.py:10958
+#: app.py:10973
 #, python-format
 msgid "Advance installment %(n)s"
 msgstr "Valore Totale Attuale"
 
-#: app.py:10958 templates/components/tab_panoramica.html:31
+#: app.py:10973 templates/components/tab_panoramica.html:31
 #: templates/components/tab_partitaiva.html:436
 msgid "Balance"
 msgstr "Saldo"
 
-#: app.py:11031 templates/components/tab_panoramica.html:49
+#: app.py:11046 templates/components/tab_panoramica.html:49
 #: templates/components/tab_partitaiva.html:575
 #: templates/components/tab_stipendi.html:524
 msgid "Item"
 msgstr "Voce"
 
-#: app.py:11031 templates/components/tab_investimenti.html:176
+#: app.py:11046 templates/components/tab_investimenti.html:176
 #: templates/components/tab_investimenti.html:199
 #: templates/components/tab_partitaiva.html:576
 msgid "Value"
@@ -933,38 +933,94 @@ msgid "in 12 months"
 msgstr "in 12 mesi"
 
 #: templates/index.html:61
+msgid "Last 12 months with data"
+msgstr "Ultimi 12 mesi con dati"
+
+#: templates/index.html:62
+msgid "fed into the grid"
+msgstr "immessi in rete"
+
+#: templates/index.html:63
+msgid "drawn from the grid"
+msgstr "prelevati"
+
+#: templates/index.html:64
+msgid "Leave out fixed fees. Your average, fees included"
+msgstr "Escludi le quote fisse. La tua media, quote fisse comprese"
+
+#: templates/index.html:65
+msgid "SSP, yearly average of the last three years"
+msgstr "Scambio sul posto, media annua degli ultimi tre anni"
+
+#: templates/index.html:66
+msgid "RID, after tax"
+msgstr "Ritiro dedicato, al netto delle tasse"
+
+#: templates/index.html:67
+msgid "Yearly difference from"
+msgstr "Differenza all'anno dal"
+
+#: templates/index.html:68
+msgid "Energy used right away instead of fed in"
+msgstr "Energia usata subito invece che immessa"
+
+#: templates/index.html:69
+msgid "Battery"
+msgstr "Batteria"
+
+#: templates/index.html:70
+msgid "It never pays for itself"
+msgstr "Non si ripaga"
+
+#: templates/index.html:71
+msgid "Pays for itself in"
+msgstr "Si ripaga in"
+
+#: templates/index.html:72
+msgid "years"
+msgstr "anni"
+
+#: templates/index.html:73
+msgid "To do so in 10 years it should cost at most"
+msgstr "Per riuscirci in 10 anni dovrebbe costare al massimo"
+
+#: templates/index.html:74
+msgid "Final balance compared to today"
+msgstr "Saldo finale rispetto a oggi"
+
+#: templates/index.html:75
 msgid "Undefined"
 msgstr "Non definito"
 
-#: templates/index.html:62
+#: templates/index.html:76
 msgid "Delete transaction"
 msgstr "Aggiungi Transazione"
 
-#: templates/index.html:63
+#: templates/index.html:77
 msgid "Live update..."
 msgstr "Aggiornamento in tempo reale..."
 
-#: templates/index.html:64
+#: templates/index.html:78
 msgid "TOTAL"
 msgstr "Guadagno Totale"
 
-#: templates/index.html:65
+#: templates/index.html:79
 msgid "Asset Type Allocation"
 msgstr "Tipo Asset:"
 
-#: templates/index.html:66
+#: templates/index.html:80
 msgid "Analyzing portfolio..."
 msgstr "Rinomina Portafoglio"
 
-#: templates/index.html:67
+#: templates/index.html:81
 msgid "Error during import."
 msgstr "Errore durante l'importazione."
 
-#: templates/index.html:68
+#: templates/index.html:82
 msgid "Network error during Wallet import."
 msgstr "Errore di rete durante l'importazione del Wallet."
 
-#: templates/index.html:69
+#: templates/index.html:83
 msgid ""
 "WARNING! Are you sure you want to delete ALL imported Wallet "
 "transactions?\n"
@@ -976,205 +1032,205 @@ msgstr ""
 "\n"
 "Vuoi davvero continuare ed eliminare tutto?"
 
-#: templates/index.html:70
+#: templates/index.html:84
 msgid "All Wallet transactions have been deleted."
 msgstr "Tutte le transazioni Wallet eliminate!"
 
-#: templates/index.html:71
+#: templates/index.html:85
 msgid "Error during deletion."
 msgstr "Errore durante l'eliminazione."
 
-#: templates/index.html:72
+#: templates/index.html:86
 msgid "Network error."
 msgstr "Errore di rete."
 
 #: templates/components/tab_bollette.html:59
-#: templates/components/tab_bollette.html:297
-#: templates/components/tab_bollette.html:360
-#: templates/components/tab_bollette.html:581 templates/index.html:73
+#: templates/components/tab_bollette.html:321
+#: templates/components/tab_bollette.html:384
+#: templates/components/tab_bollette.html:605 templates/index.html:87
 msgid "Water"
 msgstr "Acqua"
 
-#: templates/components/tab_bollette.html:573 templates/index.html:74
+#: templates/components/tab_bollette.html:597 templates/index.html:88
 msgid "Electricity"
 msgstr "Luce"
 
 #: templates/components/tab_bollette.html:69
-#: templates/components/tab_bollette.html:299
-#: templates/components/tab_bollette.html:390
-#: templates/components/tab_bollette.html:577
-#: templates/components/tab_settings.html:401 templates/index.html:75
+#: templates/components/tab_bollette.html:323
+#: templates/components/tab_bollette.html:414
+#: templates/components/tab_bollette.html:601
+#: templates/components/tab_settings.html:401 templates/index.html:89
 msgid "Gas"
 msgstr "Gas"
 
-#: templates/index.html:76
+#: templates/index.html:90
 msgid "No portfolio data available."
 msgstr "Nessun dato del portafoglio disponibile."
 
-#: templates/index.html:77
+#: templates/index.html:91
 msgid "No bills inserted."
 msgstr "Nessuna bolletta ancora inserita."
 
-#: templates/components/tab_fondopensione.html:308 templates/index.html:78
+#: templates/components/tab_fondopensione.html:308 templates/index.html:92
 msgid "No contributions."
 msgstr "Nessun contributo."
 
-#: templates/index.html:79
+#: templates/index.html:93
 msgid "No pension funds. Add one with the button above."
 msgstr "Nessun fondo pensione. Aggiungine uno con il pulsante in alto."
 
-#: templates/index.html:80
+#: templates/index.html:94
 msgid "-- No Loans --"
 msgstr "-- Nessun Prestito --"
 
-#: templates/index.html:81
+#: templates/index.html:95
 msgid "No Loans"
 msgstr "Nessun Prestito"
 
-#: templates/components/tab_bollette.html:282 templates/index.html:82
+#: templates/components/tab_bollette.html:282 templates/index.html:96
 msgid "No payments registered."
 msgstr "Nessun pagamento registrato."
 
-#: templates/index.html:83
+#: templates/index.html:97
 msgid "No loans registered. Click on \"New Loan\" to start!"
 msgstr "Nessuna attività registrata. Clicca su \"Aggiungi\" per iniziare."
 
-#: templates/index.html:84
+#: templates/index.html:98
 msgid "No active loan selected."
 msgstr "Nessun prestito attivo selezionato."
 
-#: templates/index.html:85
+#: templates/index.html:99
 msgid "No loans to export."
 msgstr "Nessun prestito da esportare."
 
-#: templates/index.html:86
+#: templates/index.html:100
 msgid "No payment or repayment detected in the PDF file."
 msgstr "Nessun pagamento o rimborso rilevato nel file PDF."
 
-#: templates/index.html:87
+#: templates/index.html:101
 msgid "No payslips."
 msgstr "Nessuna busta paga."
 
-#: templates/index.html:88
+#: templates/index.html:102
 msgid "Entire group"
 msgstr "Tutto il gruppo"
 
-#: templates/index.html:89
+#: templates/index.html:103
 msgid "No people. Add a payslip to create a person."
 msgstr "Nessuna persona. Aggiungi una busta paga per creare una persona."
 
 #: templates/components/tab_stipendi.html:447
-#: templates/components/tab_wallet.html:528 templates/index.html:90
+#: templates/components/tab_wallet.html:528 templates/index.html:104
 msgid "No events registered."
 msgstr "Nessun evento registrato."
 
 #: templates/components/tab_stipendi.html:433
 #: templates/components/tab_stipendi.html:482
-#: templates/components/tab_wallet.html:508 templates/index.html:91
+#: templates/components/tab_wallet.html:508 templates/index.html:105
 msgid "New Event"
 msgstr "Nuovo Evento"
 
-#: templates/index.html:92
+#: templates/index.html:106
 msgid "Edit Event"
 msgstr "Modifica Evento"
 
-#: templates/index.html:93
+#: templates/index.html:107
 msgid "Are you sure you want to delete this event?"
 msgstr "Sei sicuro di voler eliminare questo evento?"
 
-#: templates/index.html:94
+#: templates/index.html:108
 msgid "All accounts"
 msgstr "Conto"
 
-#: templates/index.html:95
+#: templates/index.html:109
 msgid "No items."
 msgstr "Nessuna voce."
 
-#: templates/components/tab_veicoli.html:240 templates/index.html:96
+#: templates/components/tab_veicoli.html:240 templates/index.html:110
 msgid "No activities registered. Click on \"Add\" to start."
 msgstr "Nessuna attività registrata. Clicca su \"Aggiungi\" per iniziare."
 
-#: templates/components/tab_veicoli.html:251 templates/index.html:97
+#: templates/components/tab_veicoli.html:251 templates/index.html:111
 msgid "No active reminders."
 msgstr "Nessun promemoria attivo."
 
-#: templates/index.html:98
+#: templates/index.html:112
 msgid "No activities found for selected filters."
 msgstr "Nessuna attività trovata per i filtri selezionati."
 
-#: templates/index.html:99
+#: templates/index.html:113
 msgid "No refuelings registered."
 msgstr "Nessun rifornimento registrato."
 
-#: templates/index.html:100
+#: templates/index.html:114
 msgid "No expenses registered."
 msgstr "Nessuna spesa registrata."
 
-#: templates/index.html:101
+#: templates/index.html:115
 msgid "No incomes registered."
 msgstr "Nessuna entrata registrata."
 
-#: templates/index.html:102
+#: templates/index.html:116
 msgid "No maintenances registered."
 msgstr "Nessuna manutenzione registrata."
 
-#: templates/index.html:103
+#: templates/index.html:117
 msgid "No tire set changes registered."
 msgstr "Nessun cambio gomme registrato."
 
-#: templates/index.html:104
+#: templates/index.html:118
 msgid "No reminders registered."
 msgstr "Nessun promemoria registrato."
 
-#: templates/index.html:105
+#: templates/index.html:119
 msgid "No odometer data available."
 msgstr "Nessun dato odometro disponibile."
 
-#: templates/index.html:106
+#: templates/index.html:120
 msgid "No expenses registered to generate chart."
 msgstr "Nessuna spesa registrata per generare il grafico."
 
-#: templates/index.html:107
+#: templates/index.html:121
 msgid "No consecutive fills registered."
 msgstr "Nessun pieno consecutivo registrato."
 
-#: templates/index.html:108
+#: templates/index.html:122
 msgid "No data available."
 msgstr "Nessun dato disponibile."
 
-#: templates/index.html:109
+#: templates/index.html:123
 msgid "12-month average"
 msgstr "Media ultimi 12 mesi"
 
-#: templates/index.html:110
+#: templates/index.html:124
 msgid "Loading..."
 msgstr "Caricamento in corso..."
 
-#: templates/index.html:111
+#: templates/index.html:125
 msgid "No amortization plan available."
 msgstr "Piano di ammortamento non disponibile."
 
-#: templates/index.html:112
+#: templates/index.html:126
 msgid "No transactions found."
 msgstr "Nessuna transazione trovata."
 
-#: templates/index.html:113
+#: templates/index.html:127
 msgid "No assets in portfolio."
 msgstr "Nessun asset nel portafoglio."
 
-#: templates/components/tab_prestiti.html:388 templates/index.html:114
+#: templates/components/tab_prestiti.html:388 templates/index.html:128
 msgid "Interest Rate Change (TAN)"
 msgstr "Variazione Tasso (TAN)"
 
-#: templates/index.html:115
+#: templates/index.html:129
 msgid "Interest Rate Change"
 msgstr "Variazione Tasso"
 
-#: templates/index.html:116
+#: templates/index.html:130
 msgid "Fixed"
 msgstr "Fisso"
 
-#: templates/index.html:117
+#: templates/index.html:131
 msgid "Variable"
 msgstr "Variabile"
 
@@ -1183,50 +1239,50 @@ msgstr "Variabile"
 #: templates/components/tab_partitaiva.html:289
 #: templates/components/tab_veicoli.html:80
 #: templates/components/tab_veicoli.html:315
-#: templates/components/tab_wallet.html:160 templates/index.html:118
+#: templates/components/tab_wallet.html:160 templates/index.html:132
 msgid "Expenses"
 msgstr "Spese"
 
 #: templates/components/tab_bollette.html:79
-#: templates/components/tab_bollette.html:107 templates/index.html:119
+#: templates/components/tab_bollette.html:107 templates/index.html:133
 msgid "Solar Production"
 msgstr "Produzione Fotovoltaica"
 
-#: templates/index.html:120
+#: templates/index.html:134
 msgid "Grid Feed-in"
 msgstr "Immissione in Rete"
 
 #: templates/components/tab_bollette.html:132
-#: templates/components/tab_bollette.html:136 templates/index.html:121
+#: templates/components/tab_bollette.html:136 templates/index.html:135
 msgid "Grid Withdrawal"
 msgstr "Prelievo da Rete"
 
-#: templates/index.html:122
+#: templates/index.html:136
 msgid "Self-Consumption"
 msgstr "Consumo"
 
-#: templates/components/tab_bollette.html:123 templates/index.html:123
+#: templates/components/tab_bollette.html:123 templates/index.html:137
 msgid "Total Home Consumption"
 msgstr "Consumo Totale Casa"
 
-#: templates/components/tab_bollette.html:131 templates/index.html:124
+#: templates/components/tab_bollette.html:131 templates/index.html:138
 msgid "Solar Autonomy"
 msgstr "Autonomia Solare"
 
-#: templates/index.html:125
+#: templates/index.html:139
 msgid "solar coverage"
 msgstr "copertura solare"
 
 #: templates/components/tab_bollette.html:154
-#: templates/components/tab_bollette.html:302 templates/index.html:126
+#: templates/components/tab_bollette.html:326 templates/index.html:140
 msgid "Appliances"
 msgstr "Elettrodomestici"
 
-#: templates/components/tab_bollette.html:203 templates/index.html:127
+#: templates/components/tab_bollette.html:203 templates/index.html:141
 msgid "No appliances added yet."
 msgstr "Nessun elettrodomestico aggiunto."
 
-#: templates/index.html:128
+#: templates/index.html:142
 msgid ""
 "Are you sure you want to delete this appliance and all its recorded "
 "consumptions?"
@@ -1234,28 +1290,28 @@ msgstr ""
 "Sei sicuro di voler eliminare questo elettrodomestico e tutti i relativi "
 "consumi registrati?"
 
-#: templates/index.html:129
+#: templates/index.html:143
 msgid "Are you sure you want to delete this bill and its associated energy data?"
 msgstr ""
 "Sei sicuro di voler eliminare questa bolletta e i relativi dati "
 "energetici?"
 
-#: templates/index.html:130
+#: templates/index.html:144
 msgid "No AI providers configured in .env"
 msgstr "Nessun provider AI configurato nel file .env"
 
-#: templates/index.html:131
+#: templates/index.html:145
 msgid "AI Provider updated successfully!"
 msgstr "Tipo asset aggiornato con successo!"
 
-#: templates/index.html:137
+#: templates/index.html:151
 msgid "Map Pension Fund CSV Columns"
 msgstr "Mappa Colonne CSV Fondo Pensione"
 
 #: templates/components/tab_investimenti.html:467
 #: templates/components/tab_prestiti.html:717
 #: templates/components/tab_stipendi.html:559
-#: templates/components/tab_wallet.html:437 templates/index.html:138
+#: templates/components/tab_wallet.html:437 templates/index.html:152
 msgid ""
 "Select the corresponding column from your CSV file for each required "
 "field."
@@ -1263,11 +1319,11 @@ msgstr ""
 "Seleziona la colonna corrispondente dal tuo file CSV per ciascun campo "
 "richiesto."
 
-#: templates/components/tab_bollette.html:451
-#: templates/components/tab_bollette.html:504
-#: templates/components/tab_bollette.html:548
-#: templates/components/tab_bollette.html:637
-#: templates/components/tab_bollette.html:683
+#: templates/components/tab_bollette.html:475
+#: templates/components/tab_bollette.html:528
+#: templates/components/tab_bollette.html:572
+#: templates/components/tab_bollette.html:661
+#: templates/components/tab_bollette.html:707
 #: templates/components/tab_fondopensione.html:256
 #: templates/components/tab_fondopensione.html:378
 #: templates/components/tab_fondopensione.html:413
@@ -1299,7 +1355,7 @@ msgstr ""
 #: templates/components/tab_wallet.html:442
 #: templates/components/tab_wallet.html:465
 #: templates/components/tab_wallet.html:493
-#: templates/components/tab_wallet.html:566 templates/index.html:143
+#: templates/components/tab_wallet.html:566 templates/index.html:157
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -1310,7 +1366,7 @@ msgstr "Annulla"
 #: templates/components/tab_prestiti.html:723
 #: templates/components/tab_stipendi.html:565
 #: templates/components/tab_stipendi.html:679
-#: templates/components/tab_wallet.html:443 templates/index.html:144
+#: templates/components/tab_wallet.html:443 templates/index.html:158
 msgid "Confirm and Import"
 msgstr "Conferma e Importa"
 
@@ -1613,7 +1669,7 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: templates/components/tab_bollette.html:48
-#: templates/components/tab_bollette.html:462
+#: templates/components/tab_bollette.html:486
 msgid "Add Appliance"
 msgstr "Aggiungi Elettrodomestico"
 
@@ -1622,14 +1678,14 @@ msgid "Add Bill / Energy Data"
 msgstr "Aggiungi Bolletta / Dati Energia"
 
 #: templates/components/tab_bollette.html:64
-#: templates/components/tab_bollette.html:298
+#: templates/components/tab_bollette.html:322
 msgid "Electricity (Grid)"
 msgstr "Luce (Rete)"
 
 #: templates/components/tab_bollette.html:74
-#: templates/components/tab_bollette.html:300
-#: templates/components/tab_bollette.html:405
-#: templates/components/tab_bollette.html:585
+#: templates/components/tab_bollette.html:324
+#: templates/components/tab_bollette.html:429
+#: templates/components/tab_bollette.html:609
 msgid "Waste / TARI"
 msgstr "Spazzatura / TARI"
 
@@ -1650,7 +1706,7 @@ msgid "Latest recorded month"
 msgstr "Ultimo mese registrato"
 
 #: templates/components/tab_bollette.html:111
-#: templates/components/tab_bollette.html:426
+#: templates/components/tab_bollette.html:450
 msgid "Grid Feed-in (Immissione)"
 msgstr "Immissione in Rete"
 
@@ -1659,7 +1715,7 @@ msgid "Self-Consumption (Autoconsumo)"
 msgstr "Autoconsumo"
 
 #: templates/components/tab_bollette.html:119
-#: templates/components/tab_bollette.html:382
+#: templates/components/tab_bollette.html:406
 msgid "Grid Withdrawal (Prelievo)"
 msgstr "Prelievo da Rete"
 
@@ -1689,7 +1745,7 @@ msgid "Consumptions"
 msgstr "Consumi"
 
 #: templates/components/tab_bollette.html:153
-#: templates/components/tab_bollette.html:301
+#: templates/components/tab_bollette.html:325
 msgid "Solar & Energy"
 msgstr "Fotovoltaico & Energia"
 
@@ -1749,7 +1805,7 @@ msgstr "Scambio sul Posto"
 
 #: templates/components/tab_bollette.html:224
 #: templates/components/tab_bollette.html:252
-#: templates/components/tab_bollette.html:609
+#: templates/components/tab_bollette.html:633
 msgid "Ritiro Dedicato (RID)"
 msgstr "Ritiro Dedicato (RID)"
 
@@ -1758,7 +1814,7 @@ msgid "New Payment"
 msgstr "Nuovo Pagamento"
 
 #: templates/components/tab_bollette.html:244
-#: templates/components/tab_bollette.html:605
+#: templates/components/tab_bollette.html:629
 msgid "Scambio sul Posto (SSP)"
 msgstr "Scambio sul Posto (SSP)"
 
@@ -1767,14 +1823,14 @@ msgid "Total GSE Received"
 msgstr "Totale Incassato GSE"
 
 #: templates/components/tab_bollette.html:272
-#: templates/components/tab_bollette.html:663
+#: templates/components/tab_bollette.html:687
 #: templates/components/tab_partitaiva.html:418
 #: templates/components/tab_partitaiva.html:495
 msgid "Payment Date"
 msgstr "Data Pagamento"
 
 #: templates/components/tab_bollette.html:274
-#: templates/components/tab_bollette.html:668
+#: templates/components/tab_bollette.html:692
 msgid "Fee Type / Description"
 msgstr "Tipo Corrispettivo / Descrizione"
 
@@ -1789,7 +1845,7 @@ msgid "Note"
 msgstr "Nota"
 
 #: templates/components/tab_bollette.html:277
-#: templates/components/tab_bollette.html:304
+#: templates/components/tab_bollette.html:328
 #: templates/components/tab_fondopensione.html:304
 #: templates/components/tab_investimenti.html:435
 #: templates/components/tab_partitaiva.html:258
@@ -1809,33 +1865,87 @@ msgstr "Nota"
 msgid "Actions"
 msgstr "Azioni"
 
-#: templates/components/tab_bollette.html:292
+#: templates/components/tab_bollette.html:291
+msgid "From net metering (SSP) to dedicated withdrawal (RID)"
+msgstr "Dallo scambio sul posto al ritiro dedicato (RID)"
+
+#: templates/components/tab_bollette.html:296
+msgid "Start of RID"
+msgstr "Inizio del RID"
+
+#: templates/components/tab_bollette.html:297
+msgid "Price paid for the energy fed in (€/kWh)"
+msgstr "Prezzo riconosciuto per l'energia immessa (€/kWh)"
+
+#: templates/components/tab_bollette.html:297
+msgid "Changes every month. Guaranteed minimum for 2026: 0.0475"
+msgstr "Varia ogni mese. Minimo garantito 2026: 0,0475"
+
+#: templates/components/tab_bollette.html:298
+#, python-format
+msgid "Income tax on RID revenue (%%)"
+msgstr "IRPEF sui ricavi RID (%%)"
+
+#: templates/components/tab_bollette.html:298
+msgid "RID revenue is taxable, the SSP contribution was not"
+msgstr "I ricavi RID sono tassati, il contributo SSP no"
+
+#: templates/components/tab_bollette.html:299
+msgid "Variable part of the electricity bill (€/kWh)"
+msgstr "Quota variabile della bolletta (€/kWh)"
+
+#: templates/components/tab_bollette.html:300
+#, python-format
+msgid "Energy fed in that you could use right away (%%)"
+msgstr "Energia immessa che potresti usare subito (%%)"
+
+#: templates/components/tab_bollette.html:300
+msgid "For example by running appliances during the day"
+msgstr "Ad esempio usando gli elettrodomestici di giorno"
+
+#: templates/components/tab_bollette.html:301
+msgid "Battery, usable capacity (kWh)"
+msgstr "Batteria, capacità utile (kWh)"
+
+#: templates/components/tab_bollette.html:302
+msgid "Battery cost, net of tax credits (€)"
+msgstr "Costo batteria al netto delle detrazioni (€)"
+
+#: templates/components/tab_bollette.html:310
+msgid ""
+"Yearly estimate. The battery figure is optimistic: with monthly data "
+"every day of the month counts as equal."
+msgstr ""
+"Stima annua. Il dato della batteria è ottimistico: con dati mensili ogni "
+"giorno del mese conta come gli altri."
+
+#: templates/components/tab_bollette.html:316
 msgid "Bills & Energy History"
 msgstr "Storico Bollette"
 
-#: templates/components/tab_bollette.html:296
+#: templates/components/tab_bollette.html:320
 msgid "Month/Year"
 msgstr "Mese/Anno"
 
-#: templates/components/tab_bollette.html:303
+#: templates/components/tab_bollette.html:327
 msgid "Total Cost"
 msgstr "Costo Totale"
 
-#: templates/components/tab_bollette.html:309
+#: templates/components/tab_bollette.html:333
 msgid "No bills added yet."
 msgstr "Nessuna bolletta ancora inserita."
 
-#: templates/components/tab_bollette.html:316
+#: templates/components/tab_bollette.html:340
 msgid "Bills Management"
 msgstr "Gestione Bollette"
 
-#: templates/components/tab_bollette.html:318
+#: templates/components/tab_bollette.html:342
 #: templates/components/tab_investimenti.html:392
 #: templates/components/tab_wallet.html:297
 msgid "Import CSV"
 msgstr "Importa CSV"
 
-#: templates/components/tab_bollette.html:319
+#: templates/components/tab_bollette.html:343
 #: templates/components/tab_investimenti.html:393
 #: templates/components/tab_panoramica.html:44
 #: templates/components/tab_partitaiva.html:246
@@ -1845,18 +1955,18 @@ msgstr "Importa CSV"
 msgid "Export CSV"
 msgstr "Esporta CSV"
 
-#: templates/components/tab_bollette.html:329
+#: templates/components/tab_bollette.html:353
 msgid "Add Bill / Energy Entry"
 msgstr "Aggiungi Bolletta / Voce Energia"
 
-#: templates/components/tab_bollette.html:336
-#: templates/components/tab_bollette.html:521
+#: templates/components/tab_bollette.html:360
+#: templates/components/tab_bollette.html:545
 #: templates/components/tab_partitaiva.html:438
 msgid "Year"
 msgstr "Anno"
 
-#: templates/components/tab_bollette.html:340
-#: templates/components/tab_bollette.html:525
+#: templates/components/tab_bollette.html:364
+#: templates/components/tab_bollette.html:549
 #: templates/components/tab_fondopensione.html:193
 #: templates/components/tab_fondopensione.html:296
 #: templates/components/tab_fondopensione.html:398
@@ -1870,117 +1980,117 @@ msgstr "Anno"
 msgid "Month"
 msgstr "Mese"
 
-#: templates/components/tab_bollette.html:342
-#: templates/components/tab_bollette.html:527
+#: templates/components/tab_bollette.html:366
+#: templates/components/tab_bollette.html:551
 msgid "January"
 msgstr "Gennaio"
 
-#: templates/components/tab_bollette.html:343
-#: templates/components/tab_bollette.html:528
+#: templates/components/tab_bollette.html:367
+#: templates/components/tab_bollette.html:552
 msgid "February"
 msgstr "Febbraio"
 
-#: templates/components/tab_bollette.html:344
-#: templates/components/tab_bollette.html:529
+#: templates/components/tab_bollette.html:368
+#: templates/components/tab_bollette.html:553
 msgid "March"
 msgstr "Marzo"
 
-#: templates/components/tab_bollette.html:345
-#: templates/components/tab_bollette.html:530
+#: templates/components/tab_bollette.html:369
+#: templates/components/tab_bollette.html:554
 msgid "April"
 msgstr "Aprile"
 
-#: templates/components/tab_bollette.html:346
-#: templates/components/tab_bollette.html:531
+#: templates/components/tab_bollette.html:370
+#: templates/components/tab_bollette.html:555
 msgid "May"
 msgstr "Maggio"
 
-#: templates/components/tab_bollette.html:347
-#: templates/components/tab_bollette.html:532
+#: templates/components/tab_bollette.html:371
+#: templates/components/tab_bollette.html:556
 msgid "June"
 msgstr "Giugno"
 
-#: templates/components/tab_bollette.html:348
-#: templates/components/tab_bollette.html:533
+#: templates/components/tab_bollette.html:372
+#: templates/components/tab_bollette.html:557
 msgid "July"
 msgstr "Luglio"
 
-#: templates/components/tab_bollette.html:349
-#: templates/components/tab_bollette.html:534
+#: templates/components/tab_bollette.html:373
+#: templates/components/tab_bollette.html:558
 msgid "August"
 msgstr "Agosto"
 
-#: templates/components/tab_bollette.html:350
-#: templates/components/tab_bollette.html:535
+#: templates/components/tab_bollette.html:374
+#: templates/components/tab_bollette.html:559
 msgid "September"
 msgstr "Settembre"
 
-#: templates/components/tab_bollette.html:351
-#: templates/components/tab_bollette.html:536
+#: templates/components/tab_bollette.html:375
+#: templates/components/tab_bollette.html:560
 msgid "October"
 msgstr "Ottobre"
 
-#: templates/components/tab_bollette.html:352
-#: templates/components/tab_bollette.html:537
+#: templates/components/tab_bollette.html:376
+#: templates/components/tab_bollette.html:561
 msgid "November"
 msgstr "Novembre"
 
-#: templates/components/tab_bollette.html:353
-#: templates/components/tab_bollette.html:538
+#: templates/components/tab_bollette.html:377
+#: templates/components/tab_bollette.html:562
 msgid "December"
 msgstr "Dicembre"
 
-#: templates/components/tab_bollette.html:363
-#: templates/components/tab_bollette.html:393
-#: templates/components/tab_bollette.html:408
+#: templates/components/tab_bollette.html:387
+#: templates/components/tab_bollette.html:417
+#: templates/components/tab_bollette.html:432
 msgid "Price (€)"
 msgstr "Prezzo (€)"
 
-#: templates/components/tab_bollette.html:367
-#: templates/components/tab_bollette.html:397
+#: templates/components/tab_bollette.html:391
+#: templates/components/tab_bollette.html:421
 #: templates/components/tab_veicoli.html:345
 msgid "Consumption"
 msgstr "Consumo"
 
-#: templates/components/tab_bollette.html:375
+#: templates/components/tab_bollette.html:399
 msgid "Electricity (Grid Withdrawal / Prelievo)"
 msgstr "Elettricità (Prelievo da Rete)"
 
-#: templates/components/tab_bollette.html:378
+#: templates/components/tab_bollette.html:402
 msgid "Bill Price (€)"
 msgstr "Importo Bolletta (€)"
 
-#: templates/components/tab_bollette.html:410
+#: templates/components/tab_bollette.html:434
 msgid "Cost only (no consumption unit)"
 msgstr "Solo costo (senza unità di consumo)"
 
-#: templates/components/tab_bollette.html:418
+#: templates/components/tab_bollette.html:442
 msgid "Photovoltaic & Solar Energy"
 msgstr "Fotovoltaico ed Energia Solare"
 
-#: templates/components/tab_bollette.html:422
+#: templates/components/tab_bollette.html:446
 msgid "Solar Production (Produzione FV)"
 msgstr "Produzione Fotovoltaica"
 
-#: templates/components/tab_bollette.html:432
+#: templates/components/tab_bollette.html:456
 msgid "Self-consumption:"
 msgstr "Autoconsumo:"
 
-#: templates/components/tab_bollette.html:433
+#: templates/components/tab_bollette.html:457
 msgid "Total Home:"
 msgstr "Totale Casa:"
 
-#: templates/components/tab_bollette.html:440
+#: templates/components/tab_bollette.html:464
 msgid "Appliances Consumption (Month)"
 msgstr "Consumi Elettrodomestici (Mese)"
 
-#: templates/components/tab_bollette.html:442
+#: templates/components/tab_bollette.html:466
 msgid "Add new appliance"
 msgstr "Aggiungi nuovo elettrodomestico"
 
-#: templates/components/tab_bollette.html:452
-#: templates/components/tab_bollette.html:638
-#: templates/components/tab_bollette.html:684
+#: templates/components/tab_bollette.html:476
+#: templates/components/tab_bollette.html:662
+#: templates/components/tab_bollette.html:708
 #: templates/components/tab_fondopensione.html:379
 #: templates/components/tab_partitaiva.html:238
 #: templates/components/tab_partitaiva.html:317
@@ -1998,63 +2108,63 @@ msgstr "Aggiungi nuovo elettrodomestico"
 msgid "Save"
 msgstr "Salva"
 
-#: templates/components/tab_bollette.html:468
+#: templates/components/tab_bollette.html:492
 msgid "Appliance Name"
 msgstr "Nome Elettrodomestico"
 
-#: templates/components/tab_bollette.html:473
+#: templates/components/tab_bollette.html:497
 msgid "Type & Icon"
 msgstr "Tipo e Icona"
 
-#: templates/components/tab_bollette.html:475
+#: templates/components/tab_bollette.html:499
 msgid "Heat Pump / Air Conditioning"
 msgstr "Pompa di Calore / Climatizzatore"
 
-#: templates/components/tab_bollette.html:476
+#: templates/components/tab_bollette.html:500
 msgid "Washing Machine"
 msgstr "Lavatrice"
 
-#: templates/components/tab_bollette.html:477
+#: templates/components/tab_bollette.html:501
 msgid "Dishwasher"
 msgstr "Lavastoviglie"
 
-#: templates/components/tab_bollette.html:478
+#: templates/components/tab_bollette.html:502
 msgid "Induction Cooktop / Kitchen"
 msgstr "Piano a Induzione / Cucina"
 
-#: templates/components/tab_bollette.html:479
+#: templates/components/tab_bollette.html:503
 msgid "Refrigerator / Freezer"
 msgstr "Frigorifero / Congelatore"
 
-#: templates/components/tab_bollette.html:480
+#: templates/components/tab_bollette.html:504
 msgid "Oven"
 msgstr "Forno"
 
-#: templates/components/tab_bollette.html:481
+#: templates/components/tab_bollette.html:505
 msgid "Dryer"
 msgstr "Asciugatrice"
 
-#: templates/components/tab_bollette.html:482
+#: templates/components/tab_bollette.html:506
 msgid "Water Heater / Boiler"
 msgstr "Scaldabagno / Boiler"
 
-#: templates/components/tab_bollette.html:483
+#: templates/components/tab_bollette.html:507
 msgid "Electric Vehicle / Wallbox"
 msgstr "Veicolo Elettrico / Wallbox"
 
-#: templates/components/tab_bollette.html:484
+#: templates/components/tab_bollette.html:508
 msgid "PC / Server / Home Lab"
 msgstr "PC / Server / Home Lab"
 
-#: templates/components/tab_bollette.html:485
+#: templates/components/tab_bollette.html:509
 msgid "Other Device"
 msgstr "Altro dispositivo"
 
-#: templates/components/tab_bollette.html:494
+#: templates/components/tab_bollette.html:518
 msgid "Sum values for total consumption"
 msgstr "Somma valori per il consumo totale"
 
-#: templates/components/tab_bollette.html:497
+#: templates/components/tab_bollette.html:521
 msgid ""
 "If selected, the consumption of this appliance will be counted in the "
 "total energy breakdown."
@@ -2062,43 +2172,43 @@ msgstr ""
 "Se selezionato, i consumi di questo elettrodomestico verranno conteggiati"
 " nel totale della ripartizione energetica."
 
-#: templates/components/tab_bollette.html:505
+#: templates/components/tab_bollette.html:529
 msgid "Save Appliance"
 msgstr "Salva Elettrodomestico"
 
-#: templates/components/tab_bollette.html:515
+#: templates/components/tab_bollette.html:539
 msgid "Quick Monthly Appliances Consumptions"
 msgstr "Consumi Mensili Rapidi Elettrodomestici"
 
-#: templates/components/tab_bollette.html:516
+#: templates/components/tab_bollette.html:540
 msgid "Enter recorded kWh consumptions for each appliance for the selected month."
 msgstr ""
 "Inserisci i consumi in kWh rilevati per ciascun elettrodomestico nel mese"
 " selezionato."
 
-#: templates/components/tab_bollette.html:549
+#: templates/components/tab_bollette.html:573
 msgid "Save Consumptions"
 msgstr "Salva Consumi"
 
-#: templates/components/tab_bollette.html:559
+#: templates/components/tab_bollette.html:583
 msgid "Bills Settings"
 msgstr "Impostazioni Bollette"
 
-#: templates/components/tab_bollette.html:565
+#: templates/components/tab_bollette.html:589
 msgid "Active Categories"
 msgstr "Categorie Attive"
 
-#: templates/components/tab_bollette.html:568
+#: templates/components/tab_bollette.html:592
 msgid "Choose which categories to display in the dashboard, charts and tables."
 msgstr ""
 "Scegli quali categorie visualizzare nella dashboard, nei grafici e nelle "
 "tabelle."
 
-#: templates/components/tab_bollette.html:593
+#: templates/components/tab_bollette.html:617
 msgid "Fotovoltaico & Pagamenti GSE"
 msgstr "Fotovoltaico & Pagamenti GSE"
 
-#: templates/components/tab_bollette.html:596
+#: templates/components/tab_bollette.html:620
 msgid ""
 "Seleziona quali incentivi o corrispettivi GSE visualizzare nella sezione "
 "fotovoltaico."
@@ -2106,60 +2216,60 @@ msgstr ""
 "Seleziona quali incentivi o corrispettivi GSE visualizzare nella sezione "
 "fotovoltaico."
 
-#: templates/components/tab_bollette.html:601
+#: templates/components/tab_bollette.html:625
 msgid "Conto Energia (CE)"
 msgstr "Conto Energia (CE)"
 
-#: templates/components/tab_bollette.html:617
+#: templates/components/tab_bollette.html:641
 msgid "Units of Measurement"
 msgstr "Unità di Misura"
 
-#: templates/components/tab_bollette.html:621
+#: templates/components/tab_bollette.html:645
 msgid "Electricity Consumption Unit"
 msgstr "Unità Consumo Luce"
 
-#: templates/components/tab_bollette.html:626
+#: templates/components/tab_bollette.html:650
 msgid "Gas Consumption Unit"
 msgstr "Unità Consumo Gas"
 
-#: templates/components/tab_bollette.html:631
+#: templates/components/tab_bollette.html:655
 msgid "Water Consumption Unit"
 msgstr "Unità Consumo Acqua"
 
-#: templates/components/tab_bollette.html:648
+#: templates/components/tab_bollette.html:672
 msgid "New GSE Payment"
 msgstr "Nuovo Pagamento GSE"
 
-#: templates/components/tab_bollette.html:654
+#: templates/components/tab_bollette.html:678
 msgid "Payment Category"
 msgstr "Categoria Pagamento"
 
-#: templates/components/tab_bollette.html:656
+#: templates/components/tab_bollette.html:680
 msgid "Conto Energia (PV Incentive)"
 msgstr "Conto Energia (Incentivo Fotovoltaico)"
 
-#: templates/components/tab_bollette.html:657
+#: templates/components/tab_bollette.html:681
 msgid "Scambio sul Posto (SSP - Contribution / Settlement / Surplus)"
 msgstr "Scambio sul Posto (SSP - Contributo / Conguaglio / Eccedenze)"
 
-#: templates/components/tab_bollette.html:658
+#: templates/components/tab_bollette.html:682
 msgid "Ritiro Dedicato (RID - Sale of fed-in energy)"
 msgstr "Ritiro Dedicato (RID - Vendita energia immessa)"
 
-#: templates/components/tab_bollette.html:669
+#: templates/components/tab_bollette.html:693
 msgid "e.g. 2023 settlement, SSP advance, etc."
 msgstr "es. Conguaglio 2023, acconto Contributo in conto scambio, ecc."
 
-#: templates/components/tab_bollette.html:673
+#: templates/components/tab_bollette.html:697
 msgid "Amount Received (€)"
 msgstr "Importo Incassato (€)"
 
-#: templates/components/tab_bollette.html:678
+#: templates/components/tab_bollette.html:702
 #: templates/components/tab_wallet.html:562
 msgid "Notes (Optional)"
 msgstr "Note (opzionale)"
 
-#: templates/components/tab_bollette.html:679
+#: templates/components/tab_bollette.html:703
 msgid "Any additional notes..."
 msgstr "Eventuali annotazioni..."
 

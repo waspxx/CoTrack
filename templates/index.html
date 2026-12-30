@@ -58,6 +58,20 @@
             debts: {{ _('Debts') | tojson }},
             updatedTo: {{ _('Data up to') | tojson }},
             in12Months: {{ _('in 12 months') | tojson }},
+            ridLast12Months: {{ _('Last 12 months with data') | tojson }},
+            ridFedIn: {{ _('fed into the grid') | tojson }},
+            ridDrawn: {{ _('drawn from the grid') | tojson }},
+            ridAverageCost: {{ _('Leave out fixed fees. Your average, fees included') | tojson }},
+            ridSspAverage: {{ _('SSP, yearly average of the last three years') | tojson }},
+            ridAfterTax: {{ _('RID, after tax') | tojson }},
+            ridDifferenceFrom: {{ _('Yearly difference from') | tojson }},
+            ridShiftedUse: {{ _('Energy used right away instead of fed in') | tojson }},
+            ridBattery: {{ _('Battery') | tojson }},
+            ridNeverPaysBack: {{ _('It never pays for itself') | tojson }},
+            ridPaysBackIn: {{ _('Pays for itself in') | tojson }},
+            ridYears: {{ _('years') | tojson }},
+            ridTenYearCost: {{ _('To do so in 10 years it should cost at most') | tojson }},
+            ridFinalBalance: {{ _('Final balance compared to today') | tojson }},
             undefinedAsset: {{ _('Undefined') | tojson }},
             deleteTransaction: {{ _('Delete transaction') | tojson }},
             liveUpdate: {{ _('Live update...') | tojson }},
@@ -147,12 +161,13 @@
     </div>
 
     <!-- JAVASCRIPT -->
-    <script src="{{ url_for('static', filename='js/app.js') }}?v=1.0.3"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=1.0.4"></script>
     <script src="{{ url_for('static', filename='js/veicoli.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/prestiti.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/stipendi.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/fondopensione.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/partitaiva.js') }}?v=1.0.0"></script>
     <script src="{{ url_for('static', filename='js/panoramica.js') }}?v=1.0.0"></script>
+    <script src="{{ url_for('static', filename='js/fotovoltaico.js') }}?v=1.0.0"></script>
 </body>
 </html>

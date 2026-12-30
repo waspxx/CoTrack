@@ -636,6 +636,11 @@ def init_db():
             conn.execute(f"ALTER TABLE bills_config ADD COLUMN {col} INTEGER DEFAULT 1")
         except sqlite3.OperationalError:
             pass
+    try:
+        # Parametri del simulatore RID, in JSON
+        conn.execute("ALTER TABLE bills_config ADD COLUMN rid_params TEXT")
+    except sqlite3.OperationalError:
+        pass
     conn.execute('''
         CREATE TABLE IF NOT EXISTS bills_solar_incentives (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -7078,7 +7083,17 @@ def manage_bills_config():
         if not p:
             conn.close()
             return jsonify({"errore": _("Bills group not found or unauthorized")}), 404
-            
+
+        if 'rid_params' in data:
+            # Salvataggio dal simulatore: non tocca unità e visibilità
+            conn.execute('''
+                INSERT INTO bills_config (bills_id, rid_params) VALUES (?, ?)
+                ON CONFLICT(bills_id) DO UPDATE SET rid_params = excluded.rid_params
+            ''', (bills_id, json.dumps(data['rid_params'])))
+            conn.commit()
+            conn.close()
+            return jsonify({"messaggio": _("Config saved successfully")}), 200
+
         try:
             conn.execute('''
                 INSERT INTO bills_config (bills_id, water_unit, electricity_unit, gas_unit,

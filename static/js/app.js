@@ -5040,6 +5040,7 @@ function aggiornaTuttoTabBollette() {
     popolaSelectMeseElettrodomestici(filteredBills);
     popolaSezioneElettrodomestici();
     aggiornaSezioneSolarIncentives();
+    window.inizializzaSimulatoreRid();
 }
 
 function cambiaVisualizzazioneBollette(tipo) {
