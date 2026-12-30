@@ -15,6 +15,8 @@ import os
 import yfinance as yf
 from datetime import datetime
 import json
+import math
+import statistics
 import csv
 from io import StringIO
 import smtplib
@@ -45,7 +47,7 @@ except ImportError:
 from drivvo_sync import DrivvoSyncService, get_drivvo_service, hash_password
 from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
-from scraping.scrape_engine import check_vin_recall, parse_price
+from scraping.scrape_engine import check_vin_recall, fetch_fuel_prices, fetch_fuel_stations, parse_price
 from annual_report import (
     get_annual_report_data, get_net_worth_history, get_pension_deductible_limit, get_pension_fund_history,
     get_pension_value, get_tax_return_summary, render_annual_report_html, send_annual_report_email
@@ -4605,6 +4607,58 @@ def overview_tax_return_export():
     output.headers['Content-Type'] = 'text/csv; charset=utf-8'
     output.headers['Content-Disposition'] = f'attachment; filename=730_{year}.csv'
     return output
+
+# --- DATI APERTI: CARBURANTI ---
+FUEL_NAMES = {'Metano': 'Metano', 'GPL': 'GPL', 'Benzina': 'Benzina', 'Diesel': 'Gasolio'}
+FUEL_CACHE_SECONDS = 6 * 3600
+_fuel_cache = {'time': 0}
+_fuel_lock = threading.Lock()
+
+def get_fuel_data(fuel=None):
+    """Distributori e prezzi MIMIT, tenuti in memoria per qualche ora: i file escono una volta al giorno."""
+    global _fuel_cache
+    with _fuel_lock:
+        if time.time() - _fuel_cache['time'] > FUEL_CACHE_SECONDS:
+            _fuel_cache = {'time': time.time(), 'stations': fetch_fuel_stations(), 'prices': {}}
+        if fuel and fuel not in _fuel_cache['prices']:
+            _fuel_cache['prices'][fuel] = fetch_fuel_prices(fuel)
+        return _fuel_cache['stations'], _fuel_cache['prices'].get(fuel, {})
+
+def distance_km(lat1, lon1, lat2, lon2):
+    """Distanza in linea d'aria."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (lat1, lon1, lat2, lon2))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
+
+@app.route('/api/fuel_prices/places', methods=['GET'])
+def fuel_price_places():
+    if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
+    try:
+        stations, _prices = get_fuel_data()
+    except requests.RequestException:
+        return jsonify({"errore": _("Fuel prices are not available right now. Please try again later.")}), 502
+    return jsonify(sorted({s['place'] for s in stations.values()}))
+
+@app.route('/api/fuel_prices', methods=['GET'])
+def fuel_prices():
+    """I distributori più economici entro un raggio dal comune scelto."""
+    if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
+    fuel = FUEL_NAMES.get(request.args.get('fuel'))
+    if not fuel:
+        return jsonify({"errore": _("Fuel not supported")}), 400
+    try:
+        stations, prices = get_fuel_data(fuel)
+    except requests.RequestException:
+        return jsonify({"errore": _("Fuel prices are not available right now. Please try again later.")}), 502
+    # Il comune è rappresentato dalla posizione mediana dei suoi distributori
+    in_place = [s for s in stations.values() if s['place'] == (request.args.get('place') or '').strip().upper()]
+    if not in_place:
+        return jsonify({"errore": _("Municipality not found: choose one from the list")}), 404
+    lat, lon = statistics.median(s['lat'] for s in in_place), statistics.median(s['lon'] for s in in_place)
+    nearby = [{**stations[i], **price, 'distance': round(distance_km(lat, lon, stations[i]['lat'], stations[i]['lon']), 1)}
+              for i, price in prices.items() if i in stations]
+    nearby = [s for s in nearby if s['distance'] <= request.args.get('radius', 20, type=int)]
+    return jsonify(sorted(nearby, key=lambda s: (s['price'], s['distance']))[:15])
 
 # --- ROTTE RESOCONTO ANNUALE ---
 @app.route('/api/reports/annual/preview', methods=['GET'])

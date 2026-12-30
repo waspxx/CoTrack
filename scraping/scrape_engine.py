@@ -662,3 +662,46 @@ def check_vin_recall(brand, vin):
         "details": f"Verifica automatica richiami online non ancora disponibile per la marca {brand or 'specificata'}."
     }
 
+
+# ── DATI APERTI: CARBURANTI (MIMIT) ───────────────────────────────────────────
+
+MIMIT_CSV_URL = 'https://www.mimit.gov.it/images/exportCSV/'
+
+
+def _fetch_mimit_rows(name):
+    """Righe di un CSV del MIMIT, senza le prime due (data di estrazione e intestazioni)."""
+    res = requests.get(MIMIT_CSV_URL + name, headers={'User-Agent': 'Mozilla/5.0'}, timeout=30)
+    res.raise_for_status()
+    res.encoding = 'utf-8'
+    return [line.rstrip('\r').split('|') for line in res.text.split('\n')[2:]]
+
+
+def fetch_fuel_stations():
+    """Distributori attivi: id -> insegna, indirizzo, comune e coordinate."""
+    stations = {}
+    for row in _fetch_mimit_rows('anagrafica_impianti_attivi.csv'):
+        try:
+            lat, lon = float(row[-2]), float(row[-1])
+        except (IndexError, ValueError):
+            continue
+        # Alcune righe hanno campi spezzati o coordinate fuori dall'Italia
+        if len(row) >= 10 and 35 < lat < 48 and 6 < lon < 19:
+            stations[row[0]] = {'brand': row[2].strip(), 'address': row[5].strip(), 'place': f"{row[-4].strip()} ({row[-3].strip()})",
+                                'lat': lat, 'lon': lon}
+    return stations
+
+
+def fetch_fuel_prices(fuel):
+    """Prezzo più basso di ogni distributore per un carburante, tra quelli comunicati negli ultimi 30 giorni."""
+    oldest = datetime.date.today() - datetime.timedelta(days=30)
+    prices = {}
+    for row in _fetch_mimit_rows('prezzo_alle_8.csv'):
+        if len(row) < 5 or row[1] != fuel:
+            continue
+        try:
+            price, updated = float(row[2]), datetime.datetime.strptime(row[4][:10], '%d/%m/%Y').date()
+        except ValueError:
+            continue
+        if price > 0 and updated >= oldest and (row[0] not in prices or price < prices[row[0]]['price']):
+            prices[row[0]] = {'price': price, 'self_service': row[3] == '1', 'updated': updated.isoformat()}
+    return prices

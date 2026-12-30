@@ -552,6 +552,7 @@ function router() {
         renderTimeline();
     } else if (tabName === 'refuel') {
         renderRefuelsTable();
+        renderFuelPrices();
     } else if (tabName === 'expenses') {
         renderExpensesTable();
     } else if (tabName === 'income') {
@@ -1604,6 +1605,57 @@ function renderRefuelsTable() {
 }
 
 // 4. EXPENSES TABLE
+// Distributori più economici vicino al comune scelto (open data MIMIT)
+async function renderFuelPrices() {
+    const T = window.Translations, veh = getActiveVehicle(), fuel = veh ? veh.fuel : '';
+    const summary = document.getElementById('fuel-prices-summary'), table = document.getElementById('fuel-prices-table');
+    document.getElementById('fuel-prices-card').style.display = ['Metano', 'GPL', 'Benzina', 'Diesel'].includes(fuel) ? '' : 'none';
+    document.getElementById('fuel-prices-fuel').innerText = fuel;
+    table.style.display = 'none';
+    const place = localStorage.getItem('fuel_place') || '', radius = localStorage.getItem('fuel_radius') || '20';
+    document.getElementById('fuel-place').value = place;
+    document.getElementById('fuel-radius').value = radius;
+    summary.innerText = place ? T.loading : T.fuelChoosePlace;
+    if (!place || !fuel || fuel === 'Elettrico') return;
+
+    let stations;
+    try {
+        const res = await fetch(`/api/fuel_prices?${new URLSearchParams({ fuel, place, radius })}`);
+        stations = await res.json();
+        if (!res.ok) { summary.innerText = stations.errore; return; }
+    } catch (e) { summary.innerText = T.networkError; return; }
+
+    // Confronto con l'ultimo prezzo pagato e la quantità media degli ultimi dieci pieni
+    const unit = fuel === 'Metano' ? '€/kg' : '€/L';
+    const price = v => `${v.toLocaleString('it-IT', { minimumFractionDigits: 3 })} ${unit}`;
+    const mine = state.entries.filter(e => e.type === 'refuel' && e.vehicleId === veh.id && e.fuelType === fuel && e.priceUnit > 0 && e.liters > 0)
+        .sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 10);
+    const quantity = mine.reduce((tot, e) => tot + parseFloat(e.liters), 0) / (mine.length || 1);
+    const last = mine.length ? parseFloat(mine[0].priceUnit) : null;
+    summary.innerText = [last ? `${T.fuelLastPaid}: ${price(last)} (${formatDate(mine[0].date)}).` : '', stations.length ? '' : T.fuelNoStations].join(' ').trim();
+    if (!stations.length) return;
+    document.getElementById('fuel-prices-body').innerHTML = stations.map(s => `<tr>
+        <td><strong>${price(s.price)}</strong>${s.self_service ? ' self' : ''}</td>
+        <td>${escapeHtml(s.brand)}<br><span style="font-size: 0.85em; color: var(--text-muted);">${escapeHtml(s.address)}, ${escapeHtml(s.place)}</span></td>
+        <td>${s.distance.toLocaleString('it-IT')} km</td>
+        <td>${last ? formatEuro((last - s.price) * quantity) : '–'}</td>
+        <td>${formatDate(s.updated)}</td></tr>`).join('');
+    table.style.display = '';
+}
+
+window.loadFuelPlaces = async function() {
+    const list = document.getElementById('fuel-places');
+    if (list.options.length) return;
+    const res = await fetch('/api/fuel_prices/places');
+    if (res.ok) list.innerHTML = (await res.json()).map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
+};
+
+window.saveFuelSearch = function() {
+    localStorage.setItem('fuel_place', document.getElementById('fuel-place').value.trim());
+    localStorage.setItem('fuel_radius', document.getElementById('fuel-radius').value);
+    renderFuelPrices();
+};
+
 function renderExpensesTable() {
     const tbody = document.getElementById('expenses-table-body');
     tbody.innerHTML = '';

@@ -72,6 +72,9 @@
             ridYears: {{ _('years') | tojson }},
             ridTenYearCost: {{ _('To do so in 10 years it should cost at most') | tojson }},
             ridFinalBalance: {{ _('Final balance compared to today') | tojson }},
+            fuelChoosePlace: {{ _('Choose a municipality to see the cheapest stations around it.') | tojson }},
+            fuelLastPaid: {{ _('Last price you paid') | tojson }},
+            fuelNoStations: {{ _('No station found within this distance.') | tojson }},
             undefinedAsset: {{ _('Undefined') | tojson }},
             deleteTransaction: {{ _('Delete transaction') | tojson }},
             liveUpdate: {{ _('Live update...') | tojson }},
@@ -162,7 +165,7 @@
 
     <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/app.js') }}?v=1.0.4"></script>
-    <script src="{{ url_for('static', filename='js/veicoli.js') }}?v=1.0.2"></script>
+    <script src="{{ url_for('static', filename='js/veicoli.js') }}?v=1.0.3"></script>
     <script src="{{ url_for('static', filename='js/prestiti.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/stipendi.js') }}?v=1.0.2"></script>
     <script src="{{ url_for('static', filename='js/fondopensione.js') }}?v=1.0.2"></script>

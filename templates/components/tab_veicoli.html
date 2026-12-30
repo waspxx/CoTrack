@@ -326,6 +326,33 @@
 </section>
 <!-- Rifornimenti Tab -->
 <section class="tab-content" id="tab-refuel">
+<div class="card" id="fuel-prices-card" style="margin-bottom: 20px;">
+<div class="card-header-actions" style="flex-wrap: wrap; gap: 10px;">
+<h3>{{ _('Prices near you') }}: <span id="fuel-prices-fuel"></span></h3>
+<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+<input id="fuel-place" list="fuel-places" placeholder="{{ _('Choose a municipality') }}" onfocus="window.loadFuelPlaces()" onchange="window.saveFuelSearch()" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); color: var(--text-primary);"/>
+<datalist id="fuel-places"></datalist>
+<select id="fuel-radius" onchange="window.saveFuelSearch()" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); color: var(--text-primary);">
+{% for km in [5, 10, 20, 30, 50] %}<option value="{{ km }}">{{ km }} km</option>{% endfor %}
+</select>
+</div>
+</div>
+<p id="fuel-prices-summary" style="font-size: 0.85em; color: var(--text-muted);"></p>
+<div class="table-container" id="fuel-prices-table" style="display: none;">
+<table class="data-table">
+<thead>
+<tr>
+<th>{{ _('Price') }}</th>
+<th>{{ _('Station') }}</th>
+<th>{{ _('Distance') }}</th>
+<th>{{ _('Savings per fill-up') }}</th>
+<th>{{ _('Updated') }}</th>
+</tr>
+</thead>
+<tbody id="fuel-prices-body"></tbody>
+</table>
+</div>
+</div>
 <div class="card">
 <div class="card-header-actions">
 <h3>{{ _('Refuelings Register') }}</h3>

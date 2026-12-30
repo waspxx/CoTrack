@@ -148,7 +148,11 @@ def test_cannot_read_or_change_data_of_another_user(two_users, client, rule, met
             assert _victim_rows() == before, url
 
 
-@pytest.mark.parametrize("rule", [r for r, m in PRIVATE_ROUTES if m == "GET" and r != "/api/resolve_ticker"])
+# Interrogano fonti esterne: hanno test propri con le risposte simulate
+EXTERNAL_ROUTES = ("/api/resolve_ticker", "/api/fuel_prices", "/api/fuel_prices/places")
+
+
+@pytest.mark.parametrize("rule", [r for r, m in PRIVATE_ROUTES if m == "GET" and r not in EXTERNAL_ROUTES])
 def test_owner_can_read_own_data(two_users, client, rule):
     _login(client, ATTACKER)
     url = re.sub(r"<(\w+:)?\w+>", str(ATTACKER), rule)
