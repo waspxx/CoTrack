@@ -7831,7 +7831,7 @@ const AI_SUGGESTIONS_MAP = {
     ],
     pension: [
         "Quanto ho versato al fondo pensione quest'anno?",
-        "A che punto sono rispetto alla deducibilità fiscale dei 5.164,57 €?",
+        "A che punto sono rispetto al tetto di deducibilità fiscale di quest'anno?",
         "Qual è la suddivisione tra quota lavoratore, azienda e TFR?",
         "Qual è il controvalore totale maturato?"
     ],

@@ -46,7 +46,10 @@ from drivvo_sync import DrivvoSyncService, get_drivvo_service, hash_password
 from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
 from scraping.scrape_engine import check_vin_recall, parse_price
-from annual_report import get_annual_report_data, render_annual_report_html, send_annual_report_email
+from annual_report import (
+    get_annual_report_data, get_pension_deductible_limit, get_pension_fund_history, get_pension_value,
+    render_annual_report_html, send_annual_report_email
+)
 from partitaiva import (
     PARAM_DEFS, PAYMENT_TYPES, REGIMES,
     coerce_params, compute_summary, default_params, generate_deadlines, params_for_year,
@@ -518,6 +521,11 @@ def init_db():
             FOREIGN KEY (wallet_id) REFERENCES wallets (id)
         )
     ''')
+    try:
+        # NULL = scelta automatica (vedi get_cash_accounts in annual_report.py)
+        conn.execute("ALTER TABLE wallet_account_config ADD COLUMN in_net_worth INTEGER")
+    except sqlite3.OperationalError:
+        pass
     conn.execute('''
         CREATE TABLE IF NOT EXISTS wallet_events (
             id          TEXT PRIMARY KEY,
@@ -2470,36 +2478,15 @@ def get_salaries_summary(conn, salary_group_id):
     }
 
 def get_pension_summary(conn, fund_id):
-    rows = conn.execute(
-        "SELECT * FROM pension_contributions WHERE fund_id = ? ORDER BY month DESC",
-        (fund_id,)
-    ).fetchall()
-    
-    if not rows:
+    history = get_pension_fund_history(conn, fund_id)
+    months = history['trend_months']
+    if not months:
         return None
-        
-    c_curr = rows[0]
-    
-    c_prev = None
-    if len(rows) > 1:
-        c_prev = rows[1]
-        
-    c_year_ago = None
-    try:
-        curr_y, curr_m = map(int, c_curr['month'].split('-'))
-        target_month_str = f"{curr_y - 1:04d}-{curr_m:02d}"
-        for r in rows:
-            if r['month'] == target_month_str:
-                c_year_ago = r
-                break
-    except Exception:
-        pass
-        
     return {
-        'curr_month': c_curr['month'],
-        'curr_val': c_curr['total_value'],
-        'prev_val': c_prev['total_value'] if c_prev else None,
-        'year_ago_val': c_year_ago['total_value'] if c_year_ago else None
+        'curr_month': months[-1],
+        'curr_val': get_pension_value(history, months[-1]),
+        'prev_val': get_pension_value(history, months[-2]) if len(months) > 1 else None,
+        'year_ago_val': get_pension_value(history, months[-13]) if len(months) > 12 else None
     }
 
 def get_gemini_holistic_analysis(compiled_data_text, user_id=None):
@@ -4371,7 +4358,7 @@ def build_ai_tab_context(conn, user_id, tab):
                 ).fetchall()
                 for c in c_rows:
                     deductible = (c['worker'] or 0.0) + (c['employer'] or 0.0)
-                    fp_text.append(f"    - Anno {c['y']}: Versato Totale = {c['tot'] or 0:,.2f} € (TFR: {c['tfr'] or 0:,.2f} €, Aderente: {c['worker'] or 0:,.2f} €, Azienda: {c['employer'] or 0:,.2f} € | Deducibile: {deductible:,.2f} € / 5.164,57 €)")
+                    fp_text.append(f"    - Anno {c['y']}: Versato Totale = {c['tot'] or 0:,.2f} € (TFR: {c['tfr'] or 0:,.2f} €, Aderente: {c['worker'] or 0:,.2f} €, Azienda: {c['employer'] or 0:,.2f} € | Deducibile: {deductible:,.2f} € / {get_pension_deductible_limit(c['y']):,.2f} €)")
             sections.append('\n'.join(fp_text))
 
     # --- PARTITA IVA ---
@@ -6017,13 +6004,16 @@ def manage_wallet_account_config():
     if request.method == 'POST':
         data = request.json
         account = data.get('account')
-        initial_balance = data.get('initial_balance', 0)
-        excluded = 1 if data.get('excluded') else 0
-        
-        conn.execute('''
-            INSERT OR REPLACE INTO wallet_account_config (wallet_id, account, initial_balance, excluded)
-            VALUES (?, ?, ?, ?)
-        ''', (wallet_id, account, float(initial_balance), excluded))
+        if 'in_net_worth' in data:
+            conn.execute('''
+                INSERT INTO wallet_account_config (wallet_id, account, in_net_worth) VALUES (?, ?, ?)
+                ON CONFLICT (wallet_id, account) DO UPDATE SET in_net_worth = excluded.in_net_worth
+            ''', (wallet_id, account, 1 if data['in_net_worth'] else 0))
+        else:
+            conn.execute('''
+                INSERT INTO wallet_account_config (wallet_id, account, initial_balance, excluded) VALUES (?, ?, ?, ?)
+                ON CONFLICT (wallet_id, account) DO UPDATE SET initial_balance = excluded.initial_balance, excluded = excluded.excluded
+            ''', (wallet_id, account, float(data.get('initial_balance', 0)), 1 if data.get('excluded') else 0))
         conn.commit()
         conn.close()
         return jsonify({"messaggio": _("Configuration saved!")}), 200
@@ -9949,194 +9939,10 @@ def pension_fund_valuation_data(fund_id):
     if not f:
         conn.close()
         return jsonify({"errore": "Fondo non trovato"}), 404
-        
-    contributions = conn.execute("SELECT * FROM pension_contributions WHERE fund_id=? ORDER BY month ASC", (fund_id,)).fetchall()
-    compartments = conn.execute("SELECT * FROM pension_fund_compartments WHERE fund_id=? ORDER BY start_date ASC", (fund_id,)).fetchall()
-    
-    # fetch all prices for these compartments
-    prices_raw = conn.execute("""
-        SELECT p.* FROM pension_fund_prices p
-        JOIN pension_fund_compartments c ON p.compartment_id=c.id
-        WHERE c.fund_id=?
-        ORDER BY p.date ASC
-    """, (fund_id,)).fetchall()
+
+    history = get_pension_fund_history(conn, fund_id)
     conn.close()
-    
-    # Organize prices by compartment_id
-    prices_by_comp = {}
-    for c in compartments:
-        prices_by_comp[c['id']] = []
-    for p in prices_raw:
-        if p['compartment_id'] in prices_by_comp:
-            prices_by_comp[p['compartment_id']].append((p['date'], p['price']))
-            
-    # helper to find active compartment at month (format: YYYY-MM)
-    def get_active_compartment(month_str):
-        active = None
-        for c in compartments:
-            if c['start_date'] is None or c['start_date'] <= month_str:
-                active = c
-        return active
-
-    # helper to find price of a compartment in a given month (YYYY-MM)
-    def get_price_for_month(comp_id, month_str):
-        comp_prices = prices_by_comp.get(comp_id, [])
-        if not comp_prices:
-            return 0.0
-        # prices in this month
-        month_prices = [p for p in comp_prices if p[0].startswith(month_str)]
-        if month_prices:
-            return month_prices[-1][1] # latest in month
-        # latest before this month
-        prev_prices = [p for p in comp_prices if p[0] < month_str]
-        if prev_prices:
-            return prev_prices[-1][1]
-        # fallback to earliest after this month
-        next_prices = [p for p in comp_prices if p[0] > month_str]
-        if next_prices:
-            return next_prices[0][1]
-        return 0.0
-
-    # If no contributions, return empty
-    if not contributions:
-        return jsonify({
-            "current_val": 0.0,
-            "current_price_details": [],
-            "trend_months": [],
-            "trend_valuation": [],
-            "trend_invested": []
-        })
-        
-    start_month = contributions[0]['month']
-    import datetime
-    now_month = datetime.datetime.now().strftime("%Y-%m")
-    
-    if len(start_month) != 7 or '-' not in start_month:
-        start_month = "2020-01"
-        
-    months = []
-    curr_y, curr_m = map(int, start_month.split('-'))
-    end_y, end_m = map(int, now_month.split('-'))
-    loop_guard = 0
-    while (curr_y < end_y or (curr_y == end_y and curr_m <= end_m)) and loop_guard < 1200:
-        months.append(f"{curr_y}-{curr_m:02d}")
-        curr_m += 1
-        if curr_m > 12:
-            curr_m = 1
-            curr_y += 1
-        loop_guard += 1
-
-    # Track accumulated quotes per compartment
-    accumulated_quotes = {}
-    for c in compartments:
-        accumulated_quotes[c['id']] = 0.0
-        
-    trend_valuation = []
-    trend_invested = []
-    cumulative_invested = 0.0
-    
-    contrib_by_month = {}
-    for cb in contributions:
-        if cb['month'] not in contrib_by_month:
-            contrib_by_month[cb['month']] = []
-        contrib_by_month[cb['month']].append(cb)
-
-    for m in months:
-        # Check if the user has manually registered the switch/conversion in this month
-        # via a negative quote transaction (liquidation/sale)
-        has_manual_switch = False
-        if m in contrib_by_month:
-            for cb in contrib_by_month[m]:
-                if cb['numero_quote'] < 0:
-                    has_manual_switch = True
-                    break
-
-        # 1. Handle Compartment Switch (Conversion) - only if not manually registered
-        if not has_manual_switch:
-            for c in compartments:
-                if c['start_date'] == m:
-                    P_new = get_price_for_month(c['id'], m)
-                    if P_new > 0:
-                        for c_old_id, quotes in list(accumulated_quotes.items()):
-                            if c_old_id != c['id'] and quotes > 0:
-                                P_old = get_price_for_month(c_old_id, m)
-                                if P_old > 0:
-                                    converted = quotes * P_old / P_new
-                                    accumulated_quotes[c['id']] += converted
-                                    accumulated_quotes[c_old_id] = 0.0
-
-        # 2. Process Contributions in month m (if any)
-        if m in contrib_by_month:
-            for cb in contrib_by_month[m]:
-                gross_contrib = cb['tfr'] + cb['worker_contrib'] + cb['employer_contrib']
-                net_contrib = gross_contrib - cb['spese']
-                cumulative_invested += net_contrib
-                
-                c_active = get_active_compartment(m)
-                if c_active:
-                    quotes_bought = cb['numero_quote']
-                    
-                    if quotes_bought < 0:
-                        # Manual switch liquidation: associate with the compartment active BEFORE this month
-                        y_p, m_p = map(int, m.split('-'))
-                        m_p -= 1
-                        if m_p == 0:
-                            m_p = 12
-                            y_p -= 1
-                        prev_month_str = f"{y_p}-{m_p:02d}"
-                        c_prev = get_active_compartment(prev_month_str)
-                        comp_id = c_prev['id'] if c_prev else c_active['id']
-                    else:
-                        comp_id = c_active['id']
-                        
-                    if quotes_bought == 0 and net_contrib > 0:
-                        price_m = get_price_for_month(comp_id, m)
-                        if price_m > 0:
-                            quotes_bought = net_contrib / price_m
-                    accumulated_quotes[comp_id] += quotes_bought
-
-        # 3. Calculate Valuation in month m
-        val_m = 0.0
-        for comp_id, quotes in accumulated_quotes.items():
-            if quotes > 0:
-                price_m = get_price_for_month(comp_id, m)
-                val_m += quotes * price_m
-                
-        trend_valuation.append(round(val_m, 2))
-        trend_invested.append(round(cumulative_invested, 2))
-
-    current_details = []
-    latest_val = 0.0
-    conn = get_db_connection()
-    for c in compartments:
-        quotes = accumulated_quotes.get(c['id'], 0.0)
-        latest_price_row = conn.execute("SELECT price, date FROM pension_fund_prices WHERE compartment_id=? ORDER BY date DESC LIMIT 1", (c['id'],)).fetchone()
-        
-        price = latest_price_row['price'] if latest_price_row else 0.0
-        date_str = latest_price_row['date'] if latest_price_row else None
-        
-        val = quotes * price
-        latest_val += val
-        
-        current_details.append({
-            "id": c['id'],
-            "name": c['name'],
-            "quotes": round(quotes, 4),
-            "latest_price": price,
-            "latest_date": date_str,
-            "value": round(val, 2),
-            "investing_link": c['investing_link'],
-            "start_date": c['start_date']
-        })
-    conn.close()
-
-    return jsonify({
-        "current_val": round(latest_val, 2),
-        "current_price_details": current_details,
-        "trend_months": months,
-        "trend_valuation": trend_valuation,
-        "trend_invested": trend_invested
-    })
+    return jsonify(history)
 
 @app.route('/api/pension_funds/<fund_id>/update_historical_data', methods=['POST'])
 def force_update_pension_fund_prices(fund_id):

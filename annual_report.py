@@ -15,6 +15,9 @@ from email.mime.text import MIMEText
 
 from wallet_taxonomy import get_category_group
 
+# Stessa regola del tab Wallet (app.js) per riconoscere i movimenti tra conti
+TRANSFER_RE = re.compile(r'transfer|trasferiment|trasferisci|preleva|giroconto')
+
 def calculate_amortization_schedule(principal, annual_rate, term_months, start_date_str, custom_monthly_payment=None, payments=None, additional_charges=0.0, payment_day='last', strategy='term'):
     """Calcola il piano di ammortamento di un prestito/mutuo compatibile con app.py e prestiti.js."""
     if payments is None:
@@ -131,6 +134,324 @@ def calculate_amortization_schedule(principal, annual_rate, term_months, start_d
     return schedule
 
 
+def get_loan_schedule(conn, loan):
+    """Piano di ammortamento di un prestito registrato, con rimborsi anticipati e variazioni di tasso."""
+    payments = conn.execute("SELECT * FROM loan_payments WHERE loan_id = ?", (loan['id'],)).fetchall()
+    return calculate_amortization_schedule(
+        loan['principal'], loan['interest_rate'], loan['term_months'], loan['start_date'],
+        custom_monthly_payment=loan['monthly_payment'],
+        payments=[dict(p) for p in payments],
+        additional_charges=loan['additional_charges'] or 0.0,
+        payment_day=loan['payment_day'] or 'last'
+    )
+
+
+def get_remaining_debt(loan, schedule, target_date):
+    """Debito residuo di un prestito alla data indicata."""
+    if (loan['start_date'] or '') > target_date:
+        return 0.0
+    paid = [s for s in schedule if s['date'] <= target_date]
+    return paid[-1]['remaining'] if paid else loan['principal']
+
+
+def get_portfolio_value(conn, portfolio_id, target_date):
+    """Capitale investito, valore di mercato e dividendi di un portafoglio alla data indicata."""
+    all_txs_to_date = conn.execute('''
+        SELECT * FROM transactions
+        WHERE portfolio_id = ? AND date <= ?
+        ORDER BY date ASC
+    ''', (portfolio_id, target_date)).fetchall()
+
+    portfolio_positions = {}
+    total_divs_portfolio = 0.0
+    isin_to_ticker = {}
+
+    for t in all_txs_to_date:
+        isin = (t['asset_name'] or '').strip().upper()
+        ticker = (t['ticker'].strip().upper() if 'ticker' in t.keys() and t['ticker'] else isin)
+        isin_to_ticker[isin] = ticker
+
+        if isin not in portfolio_positions:
+            portfolio_positions[isin] = {'shares': 0.0, 'cost': 0.0}
+
+        op = t['operation_type']
+        if op in ('Buy', 'Acquisto'):
+            portfolio_positions[isin]['shares'] += (t['quantity'] or 0.0)
+            portfolio_positions[isin]['cost'] += (t['total_value'] or 0.0)
+        elif op in ('Sell', 'Vendita'):
+            if portfolio_positions[isin]['shares'] > 0:
+                pmc = portfolio_positions[isin]['cost'] / portfolio_positions[isin]['shares']
+                qty = t['quantity'] or 0.0
+                portfolio_positions[isin]['shares'] -= qty
+                portfolio_positions[isin]['cost'] = max(0.0, portfolio_positions[isin]['shares'] * pmc)
+        elif op in ('Dividend', 'Dividendo'):
+            total_divs_portfolio += (t['total_value'] or 0.0)
+
+    p_invested = 0.0
+    p_current_val = 0.0
+    for isin, pos in portfolio_positions.items():
+        if pos['shares'] <= 0.000001:
+            continue
+        p_invested += pos['cost']
+        fetch_ticker = isin_to_ticker.get(isin, isin)
+
+        pr_row = conn.execute('''
+            SELECT price FROM price_history
+            WHERE ticker = ? AND date <= ?
+            ORDER BY date DESC LIMIT 1
+        ''', (fetch_ticker, target_date)).fetchone()
+
+        if pr_row and pr_row['price'] is not None:
+            asset_price = float(pr_row['price'])
+        else:
+            asset_price = (pos['cost'] / pos['shares']) if pos['shares'] > 0 else 0.0
+
+        p_current_val += (asset_price * pos['shares'])
+
+    return p_invested, p_current_val, total_divs_portfolio
+
+
+def get_pension_deductible_limit(year):
+    """Tetto annuo di deducibilità dei contributi ai fondi pensione: 5.300 € dal periodo d'imposta 2026 (L. 199/2025)."""
+    return 5300.0 if int(year) >= 2026 else 5164.57
+
+
+def get_pension_fund_history(conn, fund_id):
+    """Quote, controvalore e versato netto di un fondo pensione mese per mese, dal primo versamento a oggi."""
+    contributions = conn.execute("SELECT * FROM pension_contributions WHERE fund_id=? ORDER BY month ASC", (fund_id,)).fetchall()
+    compartments = conn.execute("SELECT * FROM pension_fund_compartments WHERE fund_id=? ORDER BY start_date ASC", (fund_id,)).fetchall()
+    
+    # fetch all prices for these compartments
+    prices_raw = conn.execute("""
+        SELECT p.* FROM pension_fund_prices p
+        JOIN pension_fund_compartments c ON p.compartment_id=c.id
+        WHERE c.fund_id=?
+        ORDER BY p.date ASC
+    """, (fund_id,)).fetchall()
+    
+    # Organize prices by compartment_id
+    prices_by_comp = {}
+    for c in compartments:
+        prices_by_comp[c['id']] = []
+    for p in prices_raw:
+        if p['compartment_id'] in prices_by_comp:
+            prices_by_comp[p['compartment_id']].append((p['date'], p['price']))
+            
+    # helper to find active compartment at month (format: YYYY-MM)
+    def get_active_compartment(month_str):
+        active = None
+        for c in compartments:
+            if c['start_date'] is None or c['start_date'] <= month_str:
+                active = c
+        return active
+
+    # helper to find price of a compartment in a given month (YYYY-MM)
+    def get_price_for_month(comp_id, month_str):
+        comp_prices = prices_by_comp.get(comp_id, [])
+        if not comp_prices:
+            return 0.0
+        # prices in this month
+        month_prices = [p for p in comp_prices if p[0].startswith(month_str)]
+        if month_prices:
+            return month_prices[-1][1] # latest in month
+        # latest before this month
+        prev_prices = [p for p in comp_prices if p[0] < month_str]
+        if prev_prices:
+            return prev_prices[-1][1]
+        # fallback to earliest after this month
+        next_prices = [p for p in comp_prices if p[0] > month_str]
+        if next_prices:
+            return next_prices[0][1]
+        return 0.0
+
+    # If no contributions, return empty
+    if not contributions:
+        return {
+            "current_val": 0.0,
+            "current_price_details": [],
+            "trend_months": [],
+            "trend_valuation": [],
+            "trend_invested": []
+        }
+        
+    start_month = contributions[0]['month']
+    now_month = datetime.now().strftime("%Y-%m")
+    
+    if len(start_month) != 7 or '-' not in start_month:
+        start_month = "2020-01"
+        
+    months = []
+    curr_y, curr_m = map(int, start_month.split('-'))
+    end_y, end_m = map(int, now_month.split('-'))
+    loop_guard = 0
+    while (curr_y < end_y or (curr_y == end_y and curr_m <= end_m)) and loop_guard < 1200:
+        months.append(f"{curr_y}-{curr_m:02d}")
+        curr_m += 1
+        if curr_m > 12:
+            curr_m = 1
+            curr_y += 1
+        loop_guard += 1
+
+    # Track accumulated quotes per compartment
+    accumulated_quotes = {}
+    for c in compartments:
+        accumulated_quotes[c['id']] = 0.0
+        
+    trend_valuation = []
+    trend_invested = []
+    cumulative_invested = 0.0
+    
+    contrib_by_month = {}
+    for cb in contributions:
+        if cb['month'] not in contrib_by_month:
+            contrib_by_month[cb['month']] = []
+        contrib_by_month[cb['month']].append(cb)
+
+    for m in months:
+        # Check if the user has manually registered the switch/conversion in this month
+        # via a negative quote transaction (liquidation/sale)
+        has_manual_switch = False
+        if m in contrib_by_month:
+            for cb in contrib_by_month[m]:
+                if cb['numero_quote'] < 0:
+                    has_manual_switch = True
+                    break
+
+        # 1. Handle Compartment Switch (Conversion) - only if not manually registered
+        if not has_manual_switch:
+            for c in compartments:
+                if c['start_date'] == m:
+                    P_new = get_price_for_month(c['id'], m)
+                    if P_new > 0:
+                        for c_old_id, quotes in list(accumulated_quotes.items()):
+                            if c_old_id != c['id'] and quotes > 0:
+                                P_old = get_price_for_month(c_old_id, m)
+                                if P_old > 0:
+                                    converted = quotes * P_old / P_new
+                                    accumulated_quotes[c['id']] += converted
+                                    accumulated_quotes[c_old_id] = 0.0
+
+        # 2. Process Contributions in month m (if any)
+        if m in contrib_by_month:
+            for cb in contrib_by_month[m]:
+                gross_contrib = cb['tfr'] + cb['worker_contrib'] + cb['employer_contrib']
+                net_contrib = gross_contrib - cb['spese']
+                cumulative_invested += net_contrib
+                
+                c_active = get_active_compartment(m)
+                if c_active:
+                    quotes_bought = cb['numero_quote']
+                    
+                    if quotes_bought < 0:
+                        # Manual switch liquidation: associate with the compartment active BEFORE this month
+                        y_p, m_p = map(int, m.split('-'))
+                        m_p -= 1
+                        if m_p == 0:
+                            m_p = 12
+                            y_p -= 1
+                        prev_month_str = f"{y_p}-{m_p:02d}"
+                        c_prev = get_active_compartment(prev_month_str)
+                        comp_id = c_prev['id'] if c_prev else c_active['id']
+                    else:
+                        comp_id = c_active['id']
+                        
+                    if quotes_bought == 0 and net_contrib > 0:
+                        price_m = get_price_for_month(comp_id, m)
+                        if price_m > 0:
+                            quotes_bought = net_contrib / price_m
+                    accumulated_quotes[comp_id] += quotes_bought
+
+        # 3. Calculate Valuation in month m
+        val_m = 0.0
+        for comp_id, quotes in accumulated_quotes.items():
+            if quotes > 0:
+                price_m = get_price_for_month(comp_id, m)
+                val_m += quotes * price_m
+                
+        trend_valuation.append(round(val_m, 2))
+        trend_invested.append(round(cumulative_invested, 2))
+
+    current_details = []
+    latest_val = 0.0
+    for c in compartments:
+        quotes = accumulated_quotes.get(c['id'], 0.0)
+        latest_price_row = conn.execute("SELECT price, date FROM pension_fund_prices WHERE compartment_id=? ORDER BY date DESC LIMIT 1", (c['id'],)).fetchone()
+        
+        price = latest_price_row['price'] if latest_price_row else 0.0
+        date_str = latest_price_row['date'] if latest_price_row else None
+        
+        val = quotes * price
+        latest_val += val
+        
+        current_details.append({
+            "id": c['id'],
+            "name": c['name'],
+            "quotes": round(quotes, 4),
+            "latest_price": price,
+            "latest_date": date_str,
+            "value": round(val, 2),
+            "investing_link": c['investing_link'],
+            "start_date": c['start_date']
+        })
+
+    return {
+        "current_val": round(latest_val, 2),
+        "current_price_details": current_details,
+        "trend_months": months,
+        "trend_valuation": trend_valuation,
+        "trend_invested": trend_invested
+    }
+
+
+def get_pension_value(history, month):
+    """Controvalore di un fondo nel mese (YYYY-MM). Senza quotazioni vale il versato netto."""
+    if month not in history['trend_months']:
+        return 0.0
+    index = history['trend_months'].index(month)
+    return history['trend_valuation'][index] or history['trend_invested'][index]
+
+
+def get_cash_accounts(conn, user_id):
+    """
+    Conti dei wallet con saldo iniziale e movimenti, calcolati come nel tab Wallet.
+    'included' è la scelta dell'utente (in_net_worth). In sua assenza restano fuori i conti esclusi nel Wallet e,
+    se esistono portafogli, i conti investimenti: contengono gli stessi soldi e conterebbero due volte.
+    """
+    has_portfolio = conn.execute(
+        "SELECT 1 FROM transactions t JOIN portfolios p ON t.portfolio_id = p.id WHERE p.user_id = ? LIMIT 1", (user_id,)
+    ).fetchone()
+    config = {(c['wallet_id'], c['account']): c for c in conn.execute(
+        "SELECT c.* FROM wallet_account_config c JOIN wallets w ON c.wallet_id = w.id WHERE w.user_id = ?", (user_id,))}
+    rows = conn.execute('''
+        SELECT t.wallet_id, w.name AS wallet, t.account, t.date, t.amount, t.type, t.category
+        FROM wallet_transactions t JOIN wallets w ON t.wallet_id = w.id
+        WHERE w.user_id = ? AND t.date != '' ORDER BY t.date
+    ''', (user_id,)).fetchall()
+
+    accounts = {}
+    for t in rows:
+        key = (t['wallet_id'], t['account'] or 'Sconosciuto')
+        if key not in accounts:
+            cfg = config.get(key)
+            choice = cfg['in_net_worth'] if cfg else None
+            if choice is None:
+                choice = not (cfg and cfg['excluded']) and not (has_portfolio and 'invest' in key[1].lower())
+            accounts[key] = {
+                'wallet_id': key[0], 'wallet': t['wallet'], 'account': key[1], 'included': bool(choice),
+                'initial_balance': (cfg['initial_balance'] or 0.0) if cfg else 0.0, 'movements': []
+            }
+        amount = t['amount'] or 0.0
+        if t['type'] == 'Income' or TRANSFER_RE.search(f"{t['type'] or ''} {t['category'] or ''}".lower()):
+            accounts[key]['movements'].append((t['date'], amount))
+        elif t['type'] == 'Expense':
+            accounts[key]['movements'].append((t['date'], -abs(amount)))
+    return list(accounts.values())
+
+
+def get_account_balance(account, target_date):
+    return account['initial_balance'] + sum(amount for date, amount in account['movements'] if date <= target_date)
+
+
 def get_annual_report_data(conn, user_id, year, include_prev=True):
     """
     Raccoglie ed elabora tutti i dati numerici dalle varie tabelle del database per un dato anno.
@@ -141,6 +462,7 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
     months_count = now.month if is_current_year else 12
     if months_count <= 0:
         months_count = 12
+    target_date = f"{year}-12-31" if not is_current_year else now.strftime('%Y-%m-%d')
 
     # Verifica tab attivi per l'utente
     tabs_keys = [
@@ -503,17 +825,9 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
     }
 
     if active_tabs.get('tab_prestiti_active', True):
-        target_date = f"{year}-12-31" if not is_current_year else now.strftime('%Y-%m-%d')
         loans = conn.execute("SELECT * FROM loans WHERE user_id = ?", (user_id,)).fetchall()
         for l in loans:
-            pmts = conn.execute("SELECT * FROM loan_payments WHERE loan_id = ?", (l['id'],)).fetchall()
-            sched = calculate_amortization_schedule(
-                l['principal'], l['interest_rate'], l['term_months'], l['start_date'],
-                custom_monthly_payment=l['monthly_payment'],
-                payments=[dict(p) for p in pmts],
-                additional_charges=l['additional_charges'] or 0.0,
-                payment_day=l['payment_day'] or 'last'
-            )
+            sched = get_loan_schedule(conn, l)
 
             yr_sched = [s for s in sched if s['date'].startswith(str(year)) and s['date'] <= target_date]
             yr_extra = sum(s.get('extra', 0.0) for s in yr_sched)
@@ -522,14 +836,7 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
             int_paid = sum(s['interest'] for s in yr_sched)
 
             # Debito residuo alla data target (fine anno o oggi)
-            if (l['start_date'] or '') > target_date:
-                rem_end = 0.0
-            else:
-                past_inst = [s for s in sched if s['date'] <= target_date]
-                if past_inst:
-                    rem_end = past_inst[-1]['remaining']
-                else:
-                    rem_end = l['principal']
+            rem_end = get_remaining_debt(l, sched, target_date)
 
             pct_done = ((l['principal'] - rem_end) / l['principal'] * 100) if l['principal'] > 0 else 0.0
 
@@ -570,11 +877,12 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
         'total_tfr': 0.0,
         'total_fees': 0.0,
         'total_deductible': 0.0,
-        'deductible_limit': 5164.57,
+        'deductible_limit': get_pension_deductible_limit(year),
         'deductible_pct': 0.0,
-        'remaining_deductible_margin': 5164.57,
+        'remaining_deductible_margin': get_pension_deductible_limit(year),
         'tax_saving_estimate_23': 0.0,
-        'tax_saving_estimate_35': 0.0,
+        'tax_saving_estimate_mid': 0.0,
+        'mid_tax_rate': 33 if year >= 2026 else 35,  # secondo scaglione IRPEF, ridotto dal 2026 (L. 199/2025)
         'total_fund_value': 0.0,
         'funds': []
     }
@@ -599,13 +907,8 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
             fees = sum(r['spese'] or 0.0 for r in c_rows)
             tot_contrib = worker + employer + tfr
 
-            # Ultimo valore posizione registrato per il fondo
-            last_c = conn.execute('''
-                SELECT total_value, month FROM pension_contributions
-                WHERE fund_id = ? AND month <= ?
-                ORDER BY month DESC LIMIT 1
-            ''', (f['id'], f"{year}-12")).fetchone()
-            val = last_c['total_value'] if last_c and last_c['total_value'] else 0.0
+            # Controvalore della posizione (quote x prezzo) alla data target
+            val = get_pension_value(get_pension_fund_history(conn, f['id']), target_date[:7])
 
             pension_data['funds'].append({
                 'id': f['id'],
@@ -631,7 +934,7 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
         pension_data['deductible_pct'] = min(100.0, (pension_data['total_deductible'] / pension_data['deductible_limit']) * 100)
         pension_data['remaining_deductible_margin'] = max(0.0, pension_data['deductible_limit'] - pension_data['total_deductible'])
         pension_data['tax_saving_estimate_23'] = pension_data['total_deductible'] * 0.23
-        pension_data['tax_saving_estimate_35'] = pension_data['total_deductible'] * 0.35
+        pension_data['tax_saving_estimate_mid'] = pension_data['total_deductible'] * pension_data['mid_tax_rate'] / 100
 
     # -------------------------------------------------------------
     # 7. INVESTIMENTI & PORTAFOGLI
@@ -652,7 +955,6 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
     }
 
     if active_tabs.get('tab_investimenti_active', True):
-        target_date = f"{year}-12-31" if not is_current_year else now.strftime('%Y-%m-%d')
         portfolios = conn.execute("SELECT * FROM portfolios WHERE user_id = ?", (user_id,)).fetchall()
         for p in portfolios:
             txs = conn.execute('''
@@ -669,59 +971,7 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
             divs_cnt = sum(1 for t in txs if t['operation_type'] in ('Dividend', 'Dividendo'))
             fees = sum(t['fees'] or 0.0 for t in txs)
 
-            # Calcolo posizione a fine anno (o data odierna) per singolo strumento finanziario
-            all_txs_to_date = conn.execute('''
-                SELECT * FROM transactions
-                WHERE portfolio_id = ? AND date <= ?
-                ORDER BY date ASC
-            ''', (p['id'], target_date)).fetchall()
-
-            portfolio_positions = {}
-            total_divs_portfolio = 0.0
-            isin_to_ticker = {}
-
-            for t in all_txs_to_date:
-                isin = (t['asset_name'] or '').strip().upper()
-                ticker = (t['ticker'].strip().upper() if 'ticker' in t.keys() and t['ticker'] else isin)
-                isin_to_ticker[isin] = ticker
-
-                if isin not in portfolio_positions:
-                    portfolio_positions[isin] = {'shares': 0.0, 'cost': 0.0}
-
-                op = t['operation_type']
-                if op in ('Buy', 'Acquisto'):
-                    portfolio_positions[isin]['shares'] += (t['quantity'] or 0.0)
-                    portfolio_positions[isin]['cost'] += (t['total_value'] or 0.0)
-                elif op in ('Sell', 'Vendita'):
-                    if portfolio_positions[isin]['shares'] > 0:
-                        pmc = portfolio_positions[isin]['cost'] / portfolio_positions[isin]['shares']
-                        qty = t['quantity'] or 0.0
-                        portfolio_positions[isin]['shares'] -= qty
-                        portfolio_positions[isin]['cost'] = max(0.0, portfolio_positions[isin]['shares'] * pmc)
-                elif op in ('Dividend', 'Dividendo'):
-                    total_divs_portfolio += (t['total_value'] or 0.0)
-
-            p_invested = 0.0
-            p_current_val = 0.0
-            for isin, pos in portfolio_positions.items():
-                if pos['shares'] <= 0.000001:
-                    continue
-                p_invested += pos['cost']
-                fetch_ticker = isin_to_ticker.get(isin, isin)
-
-                pr_row = conn.execute('''
-                    SELECT price FROM price_history
-                    WHERE ticker = ? AND date <= ?
-                    ORDER BY date DESC LIMIT 1
-                ''', (fetch_ticker, target_date)).fetchone()
-
-                if pr_row and pr_row['price'] is not None:
-                    asset_price = float(pr_row['price'])
-                else:
-                    asset_price = (pos['cost'] / pos['shares']) if pos['shares'] > 0 else 0.0
-
-                p_current_val += (asset_price * pos['shares'])
-
+            p_invested, p_current_val, total_divs_portfolio = get_portfolio_value(conn, p['id'], target_date)
             p_capital_gain = p_current_val - p_invested
             p_gain = p_capital_gain + total_divs_portfolio
             p_ret_pct = (p_capital_gain / p_invested * 100) if p_invested > 0 else 0.0
@@ -770,15 +1020,10 @@ def get_annual_report_data(conn, user_id, year, include_prev=True):
     net_cash_savings = tot_inflow - tot_outflow
     savings_rate = (net_cash_savings / tot_inflow * 100) if tot_inflow > 0 else 0.0
 
-    # Liquidità conti registrata in saldi_conto (tabella presente solo nei DB meno recenti): ultimo saldo
-    # dell'anno per conto. Non indica il proprietario, quindi e' attribuibile solo se l'utente e' unico.
+    # Liquidità dei conti del Wallet alla data target
     cash_balance = 0.0
-    if conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'saldi_conto'").fetchone():
-        cash_balance = conn.execute("""
-            SELECT SUM(s.saldo) FROM saldi_conto s
-            WHERE s.data = (SELECT MAX(l.data) FROM saldi_conto l WHERE l.account_id = s.account_id AND l.data LIKE ?)
-              AND (SELECT COUNT(*) FROM users) = 1
-        """, (f"{year}-%",)).fetchone()[0] or 0.0
+    if active_tabs.get('tab_wallet_active', True):
+        cash_balance = sum(get_account_balance(a, target_date) for a in get_cash_accounts(conn, user_id) if a['included'])
 
     # Patrimonio netto stimato
     # (Attivi: Investimenti + Fondi Pensione + Liquidità) - (Passivi: Debito Residuo Prestiti)
@@ -1165,7 +1410,7 @@ def render_annual_report_html(data):
                             <div class="kpi-val accent">{fmt_eur(s['net_worth'])}</div>
                             <div class="kpi-sub">
                                 {fmt_diff(s['net_worth'], ps.get('net_worth'), prev_label=str(prev_year))}<br>
-                                <span style="font-size:10px; color:#64748b;">Investimenti + Pensione - Debito</span>
+                                <span style="font-size:10px; color:#64748b;">Liquidità + Investimenti + Pensione - Debito</span>
                             </div>
                         </div>
                     </div>
@@ -1689,19 +1934,19 @@ def render_annual_report_html(data):
                             🎯 Monitoraggio Vantaggio Fiscale (Deducibilità IRPEF)
                         </div>
                         <div style="font-size:12px; color:#1e3a8a; line-height:1.5;">
-                            La legge italiana consente di dedurre dal proprio reddito imponibile fino a <strong>5.164,57 € all'anno</strong> per i contributi versati (quota lavoratore + quota azienda).
+                            La legge italiana consente di dedurre dal proprio reddito imponibile fino a <strong>{fmt_eur(p['deductible_limit'])} all'anno</strong> per i contributi versati (quota lavoratore + quota azienda).
                         </div>
                         <div style="margin:10px 0 4px;">
                             <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:#1e40af; margin-bottom:4px;">
                                 <span>Importo Dedotto {year}: <strong>{fmt_eur(p['total_deductible'])}</strong> ({tot_deduct_diff})</span>
-                                <span>Tetto: 5.164,57 € ({fmt_num(p['deductible_pct'])}%)</span>
+                                <span>Tetto: {fmt_eur(p['deductible_limit'])} ({fmt_num(p['deductible_pct'])}%)</span>
                             </div>
                             <div class="bar-container">
                                 <div class="bar-fill bar-fill-blue" style="width:{p['deductible_pct']}%;"></div>
                             </div>
                         </div>
                         <div style="font-size:11.5px; color:#3b82f6; margin-top:6px;">
-                            💰 <strong>Risparmio stimato sulle tasse (IRPEF):</strong> Da <strong>{fmt_eur(p['tax_saving_estimate_23'])}</strong> (scaglione base 23%) fino a <strong>{fmt_eur(p['tax_saving_estimate_35'])}</strong> (scaglione 35%) che ti sono rimasti in tasca invece di andare in tasse!
+                            💰 <strong>Risparmio stimato sulle tasse (IRPEF):</strong> Da <strong>{fmt_eur(p['tax_saving_estimate_23'])}</strong> (scaglione base 23%) fino a <strong>{fmt_eur(p['tax_saving_estimate_mid'])}</strong> (scaglione {p['mid_tax_rate']}%) che ti sono rimasti in tasca invece di andare in tasse!
                             <br>Margine ancora deducibile disponibile: <strong>{fmt_eur(p['remaining_deductible_margin'])}</strong>.
                         </div>
                     </div>
