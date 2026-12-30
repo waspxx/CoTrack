@@ -150,7 +150,43 @@ window.caricaDatiStipendi = async function() {
     renderSalaryHistoryTable();
     renderPersonsGrid();
     renderSalaryEventsTable();
+
+    // L'indice dei prezzi arriva dopo, senza rallentare l'apertura del tab
+    if (!stipState.inflation) {
+        try {
+            const resInflation = await fetch('/api/inflation');
+            stipState.inflation = resInflation.ok ? await resInflation.json() : null;
+            if (stipState.inflation) renderStipDashboard();
+        } catch (e) {
+            console.warn("Indice dei prezzi non disponibile:", e);
+        }
+    }
 };
+
+// Valore di un importo del mese indicato in euro dell'ultimo mese con indice disponibile
+function inEuroDiOggi(valore, mese, indice) {
+    const ultimo = indice[Object.keys(indice).sort().pop()];
+    return valore * ultimo / (indice[mese] || ultimo);
+}
+
+// Crescita del netto da lavoro tra il primo e l'ultimo anno con 12 mesi di buste paga, contro i prezzi medi degli stessi anni
+function crescitaReale(salari, indice) {
+    const anni = {};
+    salari.forEach(s => {
+        const anno = anni[s.month.slice(0, 4)] ||= { netto: 0, mesi: new Set() };
+        anno.netto += calcolaNettoLavoro(s);
+        anno.mesi.add(s.month);
+    });
+    const prezzi = (anno) => {
+        const valori = [...anni[anno].mesi].map(m => indice[m]).filter(Boolean);
+        return valori.reduce((tot, v) => tot + v, 0) / valori.length;
+    };
+    const completi = Object.keys(anni).filter(a => anni[a].mesi.size === 12 && anni[a].netto > 0 && prezzi(a)).sort();
+    if (completi.length < 2) return null;
+    const da = completi[0], a = completi[completi.length - 1];
+    const netto = anni[a].netto / anni[da].netto, inflazione = prezzi(a) / prezzi(da);
+    return { da, a, netto: netto - 1, prezzi: inflazione - 1, reale: netto / inflazione - 1 };
+}
 
 function initStipSettingsTags() {
     const stipMonthInput = document.getElementById('setting-stip-month-tags');
@@ -651,6 +687,15 @@ function renderStipCharts(data) {
     const lineEventsPlugin = createSalaryEventsPlugin(relevantEvents, false);
     const annualEventsPlugin = createSalaryEventsPlugin(relevantEvents, true);
 
+    const indice = stipState.inflation && Object.keys(stipState.inflation).length ? stipState.inflation : null;
+    const riepilogo = document.getElementById('stip-inflation-summary');
+    const pct = v => (v >= 0 ? '+' : '') + (v * 100).toLocaleString('it-IT', { maximumFractionDigits: 0 }) + '%';
+    riepilogo.innerHTML = !indice ? '' : [...new Set(data.map(s => s.person_name))].map(nome => {
+        const c = crescitaReale(data.filter(s => s.person_name === nome), indice);
+        const T = window.Translations;
+        return c ? `<div><strong>${escapeHtml(nome)}</strong>, ${c.da}–${c.a}: ${T.netPay} ${pct(c.netto)}, ${T.prices} ${pct(c.prezzi)}, ${T.purchasingPower} <strong style="color: ${c.reale >= 0 ? 'var(--success-color)' : 'var(--danger-color, #ef4444)'};">${pct(c.reale)}</strong></div>` : '';
+    }).join('');
+
     const lineCtx = document.getElementById('chart-stip-line');
     if (lineCtx) {
         if (chartStipLine) chartStipLine.destroy();
@@ -663,14 +708,19 @@ function renderStipCharts(data) {
                     label: 'Netto', data: sorted.map(s => s.net),
                     borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.08)',
                     fill: true, tension: 0.4, pointBackgroundColor: '#8b5cf6', pointRadius: 4
-                }]
+                }, ...(indice ? [{
+                    label: window.Translations.netInTodaysMoney, data: sorted.map(s => inEuroDiOggi(s.net, s.month, indice)),
+                    borderColor: '#64748b', backgroundColor: '#64748b', borderWidth: 2, tension: 0.4, pointRadius: 0
+                }] : [])]
             },
             options: {
                 responsive: true, maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
                 plugins: {
-                    legend: { display: false },
+                    legend: { display: !!indice, labels: { color: '#64748b', boxWidth: 12 } },
                     tooltip: {
                         callbacks: {
+                            label: ctx => `${ctx.dataset.label}: ${fmtEur(ctx.parsed.y)}`,
                             afterBody: function(tooltipItems) {
                                 if (!tooltipItems || !tooltipItems.length) return '';
                                 const month = tooltipItems[0].label;

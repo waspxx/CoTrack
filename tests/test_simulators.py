@@ -1,5 +1,6 @@
-"""Simulatore del ritiro dedicato: il calcolo in JavaScript e il salvataggio dei parametri."""
+"""Calcoli in JavaScript: simulatore del ritiro dedicato e stipendio al netto dell'inflazione."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,9 @@ WINTER = {"giorni": 31, "immessa": 30, "prelevata": 500}
 def run():
     context = quickjs.Context()
     context.eval("var window = {};" + (JS / "fotovoltaico.js").read_text(encoding="utf-8"))
+    salaries = (JS / "stipendi.js").read_text(encoding="utf-8")
+    for name in ("calcolaNettoLavoro", "inEuroDiOggi", "crescitaReale"):
+        context.eval(re.search(rf"^function {name}\(.*?^}}", salaries, re.S | re.M).group())
     return lambda name, *args: json.loads(context.eval(f"JSON.stringify({name}(...{json.dumps(args)}))"))
 
 
@@ -41,6 +45,21 @@ def test_net_metering_average_uses_the_three_years_before_the_switch(run):
     items = [dict(zip(("type", "payment_date", "amount"), p)) for p in payments]
     assert run("mediaScambioSulPosto", items, "2027-01") == 200
     assert run("mediaScambioSulPosto", [], "2027-01") == 0
+
+
+def payslips(year, months, net):
+    return [{"month": f"{year}-{m:02d}", "net": net} for m in range(1, months + 1)]
+
+
+def test_real_growth_compares_full_years_only(run):
+    index = {f"{y}-{m:02d}": v for y, v in ((2019, 90), (2020, 100), (2021, 105), (2022, 120)) for m in range(1, 13)}
+    data = payslips(2019, 5, 500) + payslips(2020, 12, 1000) + payslips(2021, 12, 1100) + payslips(2022, 3, 2000)
+    growth = run("crescitaReale", data, index)
+    assert (growth["da"], growth["a"]) == ("2020", "2021")
+    assert (growth["netto"], growth["prezzi"], growth["reale"]) == (pytest.approx(0.10), pytest.approx(0.05), pytest.approx(1.10 / 1.05 - 1))
+    assert run("crescitaReale", payslips(2020, 12, 1000), index) is None
+    assert run("inEuroDiOggi", 1000, "2020-06", index) == pytest.approx(1200)
+    assert run("inEuroDiOggi", 1000, "2023-01", index) == 1000  # indice non ancora pubblicato
 
 
 def test_simulator_settings_do_not_touch_the_other_bill_settings(owner):

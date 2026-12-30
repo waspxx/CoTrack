@@ -663,9 +663,11 @@ def check_vin_recall(brand, vin):
     }
 
 
-# ── DATI APERTI: CARBURANTI (MIMIT) ───────────────────────────────────────────
+# ── DATI APERTI: CARBURANTI (MIMIT) E INFLAZIONE (EUROSTAT) ───────────────────
 
 MIMIT_CSV_URL = 'https://www.mimit.gov.it/images/exportCSV/'
+EUROSTAT_HICP_URL = ('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr'
+                     '?format=JSON&geo=IT&coicop18=TOTAL&unit=I25&sinceTimePeriod=2000-01')
 
 
 def _fetch_mimit_rows(name):
@@ -705,3 +707,12 @@ def fetch_fuel_prices(fuel):
         if price > 0 and updated >= oldest and (row[0] not in prices or price < prices[row[0]]['price']):
             prices[row[0]] = {'price': price, 'self_service': row[3] == '1', 'updated': updated.isoformat()}
     return prices
+
+
+def fetch_inflation_index():
+    """Indice mensile dei prezzi al consumo in Italia (IPCA, base 2025 = 100): 'YYYY-MM' -> valore."""
+    res = requests.get(EUROSTAT_HICP_URL, timeout=20)
+    res.raise_for_status()
+    data = res.json()
+    positions = data['dimension']['time']['category']['index']
+    return {month: data['value'][str(i)] for month, i in positions.items() if str(i) in data['value']}

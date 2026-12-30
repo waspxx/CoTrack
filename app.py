@@ -47,7 +47,7 @@ except ImportError:
 from drivvo_sync import DrivvoSyncService, get_drivvo_service, hash_password
 from budgetbakers_sync import budgetbakers_service, execute_wallet_triggers
 from wallet_taxonomy import get_macro_category, get_category_group, WALLET_TAXONOMY, MACRO_CATEGORIES, CATEGORY_TO_GROUP, get_taxonomy_hierarchy
-from scraping.scrape_engine import check_vin_recall, fetch_fuel_prices, fetch_fuel_stations, parse_price
+from scraping.scrape_engine import check_vin_recall, fetch_fuel_prices, fetch_fuel_stations, fetch_inflation_index, parse_price
 from annual_report import (
     get_annual_report_data, get_net_worth_history, get_pension_deductible_limit, get_pension_fund_history,
     get_pension_value, get_tax_return_summary, render_annual_report_html, send_annual_report_email
@@ -643,6 +643,12 @@ def init_db():
         conn.execute("ALTER TABLE bills_config ADD COLUMN rid_params TEXT")
     except sqlite3.OperationalError:
         pass
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS inflation_index (
+            month TEXT PRIMARY KEY,
+            value REAL NOT NULL
+        )
+    ''')
     conn.execute('''
         CREATE TABLE IF NOT EXISTS bills_solar_incentives (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -4608,11 +4614,12 @@ def overview_tax_return_export():
     output.headers['Content-Disposition'] = f'attachment; filename=730_{year}.csv'
     return output
 
-# --- DATI APERTI: CARBURANTI ---
+# --- DATI APERTI: CARBURANTI E INFLAZIONE ---
 FUEL_NAMES = {'Metano': 'Metano', 'GPL': 'GPL', 'Benzina': 'Benzina', 'Diesel': 'Gasolio'}
 FUEL_CACHE_SECONDS = 6 * 3600
 _fuel_cache = {'time': 0}
 _fuel_lock = threading.Lock()
+_inflation_next_check = 0
 
 def get_fuel_data(fuel=None):
     """Distributori e prezzi MIMIT, tenuti in memoria per qualche ora: i file escono una volta al giorno."""
@@ -4659,6 +4666,26 @@ def fuel_prices():
               for i, price in prices.items() if i in stations]
     nearby = [s for s in nearby if s['distance'] <= request.args.get('radius', 20, type=int)]
     return jsonify(sorted(nearby, key=lambda s: (s['price'], s['distance']))[:15])
+
+@app.route('/api/inflation', methods=['GET'])
+def inflation_index():
+    """Indice mensile dei prezzi al consumo. Chiede i mesi mancanti a Eurostat al massimo una volta al giorno."""
+    global _inflation_next_check
+    if 'user_id' not in session: return jsonify({"errore": _("Not authenticated")}), 401
+    conn = get_db_connection()
+    last_month = conn.execute("SELECT MAX(month) FROM inflation_index").fetchone()[0] or ''
+    previous_month = (datetime.now().replace(day=1) - timedelta(days=1)).strftime('%Y-%m')
+    if last_month < previous_month and time.time() > _inflation_next_check:
+        _inflation_next_check = time.time() + 86400
+        try:
+            conn.executemany("INSERT OR REPLACE INTO inflation_index (month, value) VALUES (?, ?)", list(fetch_inflation_index().items()))
+            conn.commit()
+        except (requests.RequestException, KeyError, ValueError) as e:
+            _inflation_next_check = time.time() + 600
+            print(f"[INFLATION] Indice Eurostat non aggiornato: {e}")
+    rows = conn.execute("SELECT month, value FROM inflation_index").fetchall()
+    conn.close()
+    return jsonify({r['month']: r['value'] for r in rows})
 
 # --- ROTTE RESOCONTO ANNUALE ---
 @app.route('/api/reports/annual/preview', methods=['GET'])

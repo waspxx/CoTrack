@@ -149,7 +149,7 @@ def test_cannot_read_or_change_data_of_another_user(two_users, client, rule, met
 
 
 # Interrogano fonti esterne: hanno test propri con le risposte simulate
-EXTERNAL_ROUTES = ("/api/resolve_ticker", "/api/fuel_prices", "/api/fuel_prices/places")
+EXTERNAL_ROUTES = ("/api/resolve_ticker", "/api/fuel_prices", "/api/fuel_prices/places", "/api/inflation")
 
 
 @pytest.mark.parametrize("rule", [r for r, m in PRIVATE_ROUTES if m == "GET" and r not in EXTERNAL_ROUTES])

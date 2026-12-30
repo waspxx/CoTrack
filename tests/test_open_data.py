@@ -1,4 +1,4 @@
-"""Prezzi dei carburanti (MIMIT): la fonte esterna è simulata."""
+"""Prezzi dei carburanti (MIMIT) e inflazione (Eurostat): le fonti esterne sono simulate."""
 import datetime
 
 import pytest
@@ -30,17 +30,20 @@ PRICES = HEADER + f"""idImpianto|descCarburante|prezzo|isSelf|dtComu
 
 @pytest.fixture
 def web(monkeypatch):
-    """Risponde al posto del MIMIT e conta le richieste; web['down'] simula un sito irraggiungibile."""
+    """Risponde alle fonti esterne e conta le richieste; web['down'] simula un sito irraggiungibile."""
     state = {"calls": [], "down": False}
 
     def get(url, **kwargs):
         state["calls"].append(url)
         if state["down"]:
             raise requests.ConnectionError("irraggiungibile")
+        if "eurostat" in url:
+            return Reply({"dimension": {"time": {"category": {"index": {"2025-01": 0, "2025-02": 1, "2025-03": 2}}}}, "value": {"0": 99.5, "1": 100.1}})
         return Reply(STATIONS if "anagrafica" in url else PRICES)
 
     monkeypatch.setattr(requests, "get", get)
     monkeypatch.setattr(cotrack, "_fuel_cache", {"time": 0})
+    monkeypatch.setattr(cotrack, "_inflation_next_check", 0)
     return state
 
 
@@ -72,6 +75,20 @@ def test_source_down_is_reported_and_retried(owner, web):
     assert search(owner).status_code == 200
 
 
-@pytest.mark.parametrize("url", ["/api/fuel_prices", "/api/fuel_prices/places"])
+def test_inflation_is_stored_and_fetched_once_a_day(owner, web):
+    expected = {"2025-01": 99.5, "2025-02": 100.1}
+    assert owner.get("/api/inflation").get_json() == expected
+    assert owner.get("/api/inflation").get_json() == expected
+    assert len(web["calls"]) == 1
+
+
+def test_inflation_survives_a_source_failure(owner, web, db):
+    db.execute("INSERT INTO inflation_index VALUES ('2024-12', 98)")
+    db.commit()
+    web["down"] = True
+    assert owner.get("/api/inflation").get_json() == {"2024-12": 98}
+
+
+@pytest.mark.parametrize("url", ["/api/fuel_prices", "/api/fuel_prices/places", "/api/inflation"])
 def test_login_required(client, url):
     assert client.get(url).status_code == 401
